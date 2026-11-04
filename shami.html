@@ -3,11 +3,140 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Case study: Shami, a production-oriented WhatsApp AI intake system for vehicle appraisal workflows with structured and unstructured intake, AI enrichment, validation and a human operations dashboard.">
+  <meta name="description" content="Case study: Shami, case management for a vehicle appraisal firm. Missed calls become WhatsApp intakes, the assessor opens cases in a field app, and everything stays on one Case ID until the report and the case are closed.">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#070913">
-  <title> Shami — WhatsApp AI Intake System — Joyce Bessis</title>
+  <title>Shami — Case Management for Vehicle Appraisal — Joyce Bessis</title>
   <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Shami case study — page-specific layer on top of the site's tokens and shami13 components */
+    .s15-sec{padding:72px 0;border-bottom:1px solid var(--line)}
+    .s15-head{display:grid;grid-template-columns:1fr .8fr;gap:60px;align-items:end;margin-bottom:30px}
+    .s15-head h2{font-size:clamp(32px,3.4vw,46px);line-height:1.04;letter-spacing:-.04em;margin:8px 0 0}
+    .s15-head p{margin:0;color:#9f9aa7;font-size:14.5px;line-height:1.6;max-width:480px}
+    .s15-label{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#77758a;margin-bottom:8px}
+    .s15-card{border:1px solid rgba(220,205,255,.1);border-radius:18px;background:#0d111d;padding:20px}
+    .s15-card h3{font-size:17px;letter-spacing:-.02em;margin:0 0 6px}
+    .s15-card p{font-size:13px;line-height:1.55;color:#9d98a6;margin:0}
+
+    /* hero */
+    .s15-hero-copy h1 em{font-style:normal;background:linear-gradient(90deg,#b98cff,#e3cdff);-webkit-background-clip:text;background-clip:text;color:transparent}
+    .s15-switch{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);margin-bottom:16px}
+    .s15-switch button{border:0;background:none;color:#a7a2b0;font-size:12px;padding:7px 14px;border-radius:999px;cursor:pointer}
+    .s15-switch button[aria-pressed="true"]{background:linear-gradient(135deg,#7355e8,#936dff);color:#fff}
+    .s15-switch button:focus-visible{outline:2px solid #d7b8ff;outline-offset:2px}
+    .shami13-phone-stage{flex-direction:column}
+    .s15-field{display:none;flex-direction:column;gap:10px;padding:16px 0;flex:1;overflow:hidden}
+    .s15-phone[data-view="field"] .shami13-chat,.s15-phone[data-view="field"] .shami13-compose,.s15-phone[data-view="field"] .s15-bar-wa{display:none}
+    .s15-phone[data-view="field"] .s15-field{display:flex}.s15-phone[data-view="field"] .s15-bar-field{display:grid}
+    .s15-bar-field{display:none}
+    .s15-day{display:flex;justify-content:space-between;color:#8e8998;font-size:11px}
+    .s15-insp{border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:11px 12px;background:#121625}
+    .s15-insp.on{border-color:rgba(181,139,246,.45);background:rgba(146,108,255,.1)}
+    .s15-insp b{display:block;font-size:12.5px}.s15-insp small{display:block;color:#8e8998;font-size:10.5px;margin-top:2px}
+    .s15-insp .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
+    .s15-pill{font-size:9.5px;border-radius:999px;padding:3px 8px;background:rgba(255,255,255,.06);color:#bfb9c8;white-space:nowrap}
+    .s15-pill.v{background:rgba(146,108,255,.2);color:#e0ccff}
+    .s15-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
+    .s15-actions span{border-radius:12px;padding:10px;text-align:center;font-size:11px;background:#171a25;color:#cfc9d8}
+    .s15-actions span.p{background:linear-gradient(135deg,#7355e8,#936dff);color:#fff}
+
+    /* fact strip */
+    .s15-facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+    .s15-facts>div{display:flex;gap:14px;align-items:center;padding:22px 26px;border-right:1px solid var(--line)}
+    .s15-facts>div:last-child{border-right:0}
+    .s15-ico{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;border:1px solid rgba(177,130,255,.34);color:#bd8dff;font-size:15px}
+    .s15-facts b{display:block;font-size:14px}.s15-facts small{color:#8e8998;font-size:12px}
+
+    /* entry → case file */
+    .s15-merge{display:grid;grid-template-columns:1fr 70px 1fr;align-items:center;gap:0}
+    .s15-entries{display:grid;gap:12px}
+    .s15-entries .s15-card{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:16px 18px}
+    .s15-wire{height:100%;min-height:240px}
+    .s15-wire svg{width:100%;height:100%;display:block}
+    .s15-file{border:1px solid rgba(181,139,246,.38);border-radius:22px;padding:24px;background:linear-gradient(160deg,rgba(146,108,255,.14),#0d111d 62%);box-shadow:0 0 60px rgba(146,108,255,.08)}
+    .s15-file h3{font-size:22px;letter-spacing:-.03em;margin:0 0 4px}
+    .s15-file>p{color:#a39eac;font-size:13px;margin:0 0 16px}
+    .s15-fields{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+    .s15-fields span{border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:5px 10px;font-size:11px;color:#c9c3d2}
+    .s15-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;color:#77758a}
+    .s15-flow .s15-pill{font-size:10.5px}
+
+    /* journey */
+    .s15-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;align-items:stretch}
+    .s15-step{position:relative;margin-right:28px}
+    .s15-step:last-child{margin-right:0}
+    .s15-step:not(:last-child):after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:#aa7ff5;font-size:16px}
+    .s15-step .s15-card{height:100%;display:flex;flex-direction:column;gap:6px}
+    .s15-step .num{font-size:11px;color:#aa7ff5}
+    .s15-step .where{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.05);font-size:11px;color:#bca4e5}
+
+    /* scope */
+    .s15-scope{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .s15-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+    .s15-list li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:13.5px;line-height:1.5;color:#c9c3d2}
+    .s15-list li i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:rgba(146,108,255,.18);color:#d7b8ff}
+    .s15-list.out li i{background:rgba(255,255,255,.05);color:#8e8998}
+    .s15-list li small{display:block;color:#8e8998;font-size:12px;margin-top:2px}
+    .s15-edge{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+
+    /* architecture */
+    .s15-arch{display:grid;grid-template-columns:1fr 34px 1.25fr 34px 1fr;align-items:stretch}
+    .s15-arrow{display:grid;place-items:center;color:#aa7ff5}
+    .s15-arch .core{border-color:rgba(181,139,246,.38);background:linear-gradient(160deg,rgba(146,108,255,.12),#0d111d 65%)}
+    .s15-layer{border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;background:#101421;margin-top:8px}
+    .s15-layer b{display:block;font-size:12.5px;font-weight:600}
+    .s15-layer small{color:#8e8998;font-size:11px}
+    .s15-note{margin-top:16px;border-left:2px solid #8f67e8;padding:2px 0 2px 13px;color:#908b98;font-size:12.5px}
+    .s15-note strong{color:#c8c2d0}
+
+    /* progress */
+    .s15-track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding-top:30px}
+    .s15-track:before{content:"";position:absolute;top:9px;left:9px;right:9px;height:2px;background:rgba(255,255,255,.08)}
+    .s15-track:after{content:"";position:absolute;top:9px;left:9px;width:calc(50% - 9px);height:2px;background:linear-gradient(90deg,#7355e8,#d7b8ff)}
+    .s15-node{position:relative}
+    .s15-node:before{content:"";position:absolute;top:-30px;left:0;width:16px;height:16px;border-radius:50%;background:#0d111d;border:2px solid rgba(255,255,255,.18);z-index:1}
+    .s15-node.done:before{background:#8f67e8;border-color:#8f67e8}
+    .s15-node.now:before{background:#d7b8ff;border-color:#d7b8ff;box-shadow:0 0 0 6px rgba(215,184,255,.14)}
+    .s15-node small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#77758a;margin-bottom:5px}
+    .s15-node.done small{color:#aa7ff5}.s15-node.now small{color:#d7b8ff}
+    .s15-node b{display:block;font-size:14px;margin-bottom:3px}
+    .s15-node p{margin:0;font-size:12px;line-height:1.5;color:#9d98a6}
+    .s15-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+    .s15-metrics .s15-card p{color:#c9c3d2;font-size:13.5px}
+
+    @media(max-width:1000px){
+      .s15-head{grid-template-columns:1fr;gap:12px}
+      .s15-facts{grid-template-columns:1fr 1fr}.s15-facts>div:nth-child(2){border-right:0}.s15-facts>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
+      .s15-merge{grid-template-columns:1fr}.s15-wire{min-height:0;height:42px}.s15-wire svg{display:none}.s15-wire:before{content:"↓";display:grid;place-items:center;height:100%;color:#aa7ff5;font-size:18px}
+      .s15-steps{grid-template-columns:1fr 1fr;gap:14px}.s15-step{margin-right:0}.s15-step:after{display:none}
+      .s15-arch{grid-template-columns:1fr}.s15-arrow{height:34px;transform:rotate(90deg)}
+      .s15-edge,.s15-metrics{grid-template-columns:1fr}
+      .s15-track{grid-template-columns:1fr;padding-top:0;padding-left:34px;gap:18px}
+      .s15-track:before{top:0;bottom:0;left:7px;right:auto;width:2px;height:auto}
+      .s15-track:after{top:0;left:7px;width:2px;height:48%}
+      .s15-node:before{top:2px;left:-34px}
+    }
+    @media(max-width:650px){
+      .s15-sec{padding:44px 0}.s15-facts{grid-template-columns:1fr}.s15-facts>div{border-right:0;border-bottom:1px solid var(--line)}
+      .s15-steps,.s15-scope{grid-template-columns:1fr}
+    }
+    /* lifecycle with owners */
+    .s16-life{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
+    .s16-life .s15-card{padding:16px;display:flex;flex-direction:column;gap:4px;position:relative}
+    .s16-life .s15-card:not(:last-child):after{content:"→";position:absolute;right:-10px;top:50%;transform:translate(50%,-50%);color:#aa7ff5;font-size:13px;z-index:1}
+    .s16-life .num{font-size:11px;color:#aa7ff5}
+    .s16-life h3{font-size:15px;margin:6px 0 2px}
+    .s16-life p{font-size:12px}
+    .own{align-self:flex-start;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 8px}
+    .own.c{background:rgba(255,196,110,.12);color:#f2c88a}
+    .own.a{background:rgba(146,108,255,.2);color:#e0ccff}
+    .own.s{background:rgba(120,160,255,.14);color:#b9cbff}
+    .own.o{background:rgba(90,210,150,.13);color:#9fe3bf}
+    .s15-flow{line-height:1.6}
+    @media(max-width:1100px){.s16-life{grid-template-columns:repeat(4,1fr)}.s16-life .s15-card:after{display:none}}
+    @media(max-width:650px){.s16-life{grid-template-columns:1fr 1fr}}
+  </style>
 </head>
 <body data-page="projects">
 <header class="nav">
@@ -29,145 +158,278 @@
 </header>
 
 <main>
+  <!-- HERO -->
   <section class="shami13-hero">
     <div class="wrap shami13-hero-grid">
-      <div class="shami13-copy">
+      <div class="shami13-copy s15-hero-copy">
         <a class="lab-back" href="projects.html">← Projects</a>
         <div class="kicker">Case study · V1 in progress</div>
-        <h1>Shami —<br>WhatsApp AI Intake System</h1>
-        <p>A production-oriented AI intake assistant for vehicle appraisal and accident cases. It captures structured and unstructured input, validates required information, uses AI to interpret free text, and prepares cases for human review.</p>
-        <div class="shami13-tags"><span>FastAPI</span><span>PostgreSQL</span><span>WhatsApp Business</span><span>Structured LLM output</span></div>
+        <h1>Shami.<br>From first call to closed report, <em>one case.</em></h1>
+        <p>Case management for a vehicle appraisal firm. Shami doesn't replace the assessor: it connects the business phone line, WhatsApp, the assessor's field app, the office and the existing tools around a single Case ID.</p>
+        <div class="shami13-tags"><span>Product discovery</span><span>FastAPI</span><span>PostgreSQL</span><span>WhatsApp Business</span><span>Field app</span><span>Dropbox sync</span><span>Structured LLM output</span></div>
       </div>
 
-      <div class="shami13-phone-stage" aria-label="Shami conversation preview">
-        <div class="shami13-phone">
+      <div class="shami13-phone-stage">
+        <div class="s15-switch" role="group" aria-label="Choose a surface">
+          <button type="button" data-view="wa" aria-pressed="true">Client · WhatsApp</button>
+          <button type="button" data-view="field" aria-pressed="false">Assessor · Field app</button>
+        </div>
+        <div class="shami13-phone s15-phone" data-view="wa">
           <div class="shami13-island"></div>
           <div class="shami13-screen">
-            <div class="shami13-appbar">
+            <div class="shami13-appbar s15-bar-wa">
               <div class="shami13-avatar">S</div>
-              <div><strong>Shami</strong><small>AI intake assistant</small></div>
+              <div><strong>Shami</strong><small>Vehicle appraisal · business</small></div>
+              <span>•••</span>
+            </div>
+            <div class="shami13-appbar s15-bar-field">
+              <div class="shami13-avatar">✓</div>
+              <div><strong>Field app</strong><small>Assessor · today</small></div>
               <span>•••</span>
             </div>
             <div class="shami13-chat">
-              <div class="shami13-bubble bot">Hi, I'm Shami, I’ll help your report an incident in a few short steps.</div>
-              <div class="shami13-bubble bot"> Could you please briefly describe what happened.</div>
-              <div class="shami13-bubble user">I was stopped at a red light when another car hit me from behind. The rear bumper was damaged.</div>
-              <div class="shami13-bubble bot">Thanks, I’ve saved our incident description. Now I will collect your details.</div>
-              <div class="shami13-bubble bot short">What is your name?</div>
+              <div class="shami13-bubble bot">Hi, we couldn't take your call. Would you like to open a case for vehicle damage?</div>
+              <div class="shami13-bubble user short">Yes</div>
+              <div class="shami13-bubble bot short">Great. Your full name?</div>
               <div class="shami13-bubble user short">Daniel Karman</div>
-              <div class="shami13-bubble bot short">What is your license plate number?</div>
-              <div class="shami13-bubble user short">8ABC123</div>
+              <div class="shami13-bubble bot short">Plate number?</div>
+              <div class="shami13-bubble user short">26-014-77</div>
+              <div class="shami13-bubble bot">✓ Case opened · SH-2026-0142. The assessor will call you back shortly.</div>
             </div>
-            <div class="shami13-compose">Message Shami… <span>↑</span></div>
+            <div class="shami13-compose">Message… <span>↑</span></div>
+            <div class="s15-field">
+              <div class="s15-day"><span>Today's inspections</span><span>3</span></div>
+              <div class="s15-insp on"><div class="row"><b>SH-2026-0142 · Corolla</b><span class="s15-pill v">10:30</span></div><small>From WhatsApp · photos 5 / 7</small></div>
+              <div class="s15-insp"><div class="row"><b>SH-2026-0145 · Mazda 3</b><span class="s15-pill">12:00</span></div><small>New Case after a phone call</small></div>
+              <div class="s15-insp"><div class="row"><b>SH-2026-0148 · Kia Sportage</b><span class="s15-pill">15:30</span></div><small>Opened on site · plate scanned</small></div>
+              <div class="s15-actions"><span>＋ New Case</span><span class="p">Start inspection</span></div>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="shami13-how">
+  <!-- FACTS -->
+  <div class="wrap s15-facts" aria-label="Project facts">
+    <div><span class="s15-ico">◇</span><div><b>My role</b><small>Discovery, spec, UX, architecture, build</small></div></div>
+    <div><span class="s15-ico">◎</span><div><b>Users</b><small>Clients, assessor, office</small></div></div>
+    <div><span class="s15-ico">▦</span><div><b>Stack</b><small>FastAPI · PostgreSQL · WhatsApp · Dropbox</small></div></div>
+    <div><span class="s15-ico">↻</span><div><b>Status</b><small>V1 in progress, since Sept 2026</small></div></div>
+  </div>
+
+  <!-- PROBLEM / ENTRY DOORS -->
+  <section class="s15-sec">
     <div class="wrap">
-      <h2>How it works</h2>
-      <div class="shami13-steps">
-        <article>
-          <span class="step-no">01</span>
-          <div class="step-icon">☰</div>
-          <div><h3>Structured + unstructured intake</h3><p>Short guided questions collect required fields, while free text lets the customer describe the incident naturally.</p></div>
-        </article>
-        <article>
-          <span class="step-no">02</span>
-          <div class="step-icon">◫</div>
-          <div><h3>Validation + AI enrichment</h3><p>Business rules validate required data. AI interprets free text and turns it into structured, reviewable context.</p></div>
-        </article>
-        <article>
-          <span class="step-no">03</span>
-          <div class="step-icon">↗</div>
-          <div><h3>Operations dashboard</h3><p>The human team receives a clear dashboard with every case, status, completeness and next action.</p></div>
-        </article>
+      <div class="s15-head">
+        <div><div class="kicker">The problem</div><h2>Missed calls, scattered files, no single source of truth.</h2></div>
+        <p>A call the assessor couldn't take was often a lost request. Client details, photos, documents and report status lived in different places. I mapped the full lifecycle with the firm's owner, then closed every open decision with him in a written questionnaire before building.</p>
+      </div>
+      <div class="s15-merge">
+        <div class="s15-entries">
+          <div class="s15-card"><span class="s15-ico">☏</span><div><h3>Missed call → WhatsApp</h3><p>An unanswered call to the business number triggers a short WhatsApp intake.</p></div></div>
+          <div class="s15-card"><span class="s15-ico">＋</span><div><h3>Answered call → New Case</h3><p>The assessor opens the case directly in his app while talking to the client.</p></div></div>
+          <div class="s15-card"><span class="s15-ico">⌖</span><div><h3>On site → match or create</h3><p>Shami suggests an open case by plate or phone; the assessor confirms or creates one.</p></div></div>
+        </div>
+        <div class="s15-wire" aria-hidden="true">
+          <svg viewBox="0 0 70 300" preserveAspectRatio="none"><path d="M0 50 C40 50 30 150 70 150 M0 150 L70 150 M0 250 C40 250 30 150 70 150" fill="none" stroke="#8f67e8" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".8"/></svg>
+        </div>
+        <div class="s15-file">
+          <span class="s15-label">One Case ID · single source of truth</span>
+          <h3>SH-2026-0142</h3>
+          <p>Every message, photo, document, status and report is attached to the same case. No request is left without one.</p>
+          <div class="s15-fields"><span>Client &amp; phone</span><span>Plate · make · model</span><span>Event date</span><span>Description + AI summary</span><span>Photos &amp; documents</span><span>Report PDF</span><span>Audit trail</span></div>
+          <div class="s15-flow"><span class="s15-pill v">Rule</span>Plate, VIN, phone and date are used to search and suggest matches, never to merge cases automatically.</div>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- LIFECYCLE -->
+  <section class="s15-sec">
+    <div class="wrap">
+      <div class="s15-head">
+        <div><div class="kicker">How it works</div><h2>Seven steps, a clear owner for each.</h2></div>
+        <p>The inspection isn't the end of the process: the case follows the full appraisal report cycle, up to an explicit close.</p>
+      </div>
+      <div class="s16-life">
+        <div class="s15-card"><span class="num">01</span><span class="own c">Client</span><h3>First contact</h3><p>Call or WhatsApp.</p></div>
+        <div class="s15-card"><span class="num">02</span><span class="own a">Shami</span><h3>Short intake</h3><p>Name, phone, plate, date, description.</p></div>
+        <div class="s15-card"><span class="num">03</span><span class="own a">Shami</span><h3>Case ID</h3><p>Case opened, client notified.</p></div>
+        <div class="s15-card"><span class="num">04</span><span class="own s">Assessor</span><h3>Schedule</h3><p>Calls the client back.</p></div>
+        <div class="s15-card"><span class="num">05</span><span class="own s">Assessor</span><h3>Inspect</h3><p>Photo checklist, voice note.</p></div>
+        <div class="s15-card"><span class="num">06</span><span class="own s">Assessor</span><h3>Report</h3><p>In the existing appraisal software.</p></div>
+        <div class="s15-card"><span class="num">07</span><span class="own o">Office</span><h3>Send &amp; close</h3><p>Sent, documented, then closed.</p></div>
+      </div>
+      <div class="s15-note"><strong>"Report closed" and "case closed" are two different events.</strong> Closing the report is an explicit human action; the case closes only when its closing conditions are met. A PDF landing in Dropbox never closes anything by itself.</div>
+    </div>
+  </section>
+
+  <!-- DASHBOARD -->
   <section class="shami13-dashboard-section">
     <div class="wrap">
-      <div class="shami13-section-head">
-        <div><div class="kicker">Operations dashboard</div><h2>From conversation to case operations.</h2></div>
-        <p>Every WhatsApp conversation becomes a structured case the team can review, track and move forward quickly.</p>
+      <div class="s15-head">
+        <div><div class="kicker">Office dashboard</div><h2>What needs attention, right now.</h2></div>
+        <p>Who to call back, which inspection is today, what's missing, which report is being written, what's ready to send and what can be closed.</p>
       </div>
 
-      <div class="shami13-dashboard shami-console" aria-label="Sample Shami case review dashboard">
+      <div class="shami13-dashboard shami-console" aria-label="Sample Shami office dashboard">
         <aside class="shami-console-sidebar">
-          <div class="shami-console-brand"><span class="shami-mark">S</span><div><strong>Shami</strong><small>Case review</small></div></div>
+          <div class="shami-console-brand"><span class="shami-mark">S</span><div><strong>Shami</strong><small>Case management</small></div></div>
           <nav class="shami-console-nav" aria-label="Dashboard sample navigation">
-            <span class="active">Cases <b>12</b></span>
-            <span>Review queue <b>5</b></span>
-            <span>Customers</span>
-            <span>Analytics</span>
+            <span>New requests <b>3</b></span>
+            <span class="active">Call back <b>5</b></span>
+            <span>Today's inspections <b>4</b></span>
+            <span>Missing details <b>2</b></span>
+            <span>Report writing <b>6</b></span>
+            <span>Ready to send <b>2</b></span>
+            <span>To close <b>7</b></span>
           </nav>
         </aside>
 
         <section class="shami-console-list">
           <div class="shami-console-list-head">
-            <div><strong>Cases</strong><small>Last 30 days</small></div>
-            <span class="shami-console-search">Search cases…</span>
+            <div><strong>All cases</strong><small>Newest first</small></div>
+            <span class="shami-console-search">Case ID, name, phone, plate…</span>
           </div>
           <div class="shami-case-row selected">
-            <span class="case-icon">▣</span><div><strong>#AC-1042</strong><small>Daniel K. · Toyota Corolla 2022</small></div><span class="case-status ready">Ready for review</span>
+            <span class="case-icon">▣</span><div><strong>SH-2026-0142</strong><small>Daniel K. · Toyota Corolla · WhatsApp</small></div><span class="case-status ready">Call back</span>
           </div>
           <div class="shami-case-row">
-            <span class="case-icon">▣</span><div><strong>#AC-1041</strong><small>Sarah M. · Honda Civic 2021</small></div><span class="case-status missing">Missing docs</span>
+            <span class="case-icon">▣</span><div><strong>SH-2026-0141</strong><small>Sarah L. · Mazda 3 · New Case</small></div><span class="case-status progress">Inspection today</span>
           </div>
           <div class="shami-case-row">
-            <span class="case-icon">▣</span><div><strong>#AC-1040</strong><small>Omar R. · Tesla Model 3 2023</small></div><span class="case-status progress">In progress</span>
+            <span class="case-icon">▣</span><div><strong>SH-2026-0140</strong><small>Avi C. · Hyundai i30 · On site</small></div><span class="case-status missing">Missing details</span>
           </div>
           <div class="shami-case-row">
-            <span class="case-icon">▣</span><div><strong>#AC-1039</strong><small>Emily T. · BMW X5 2020</small></div><span class="case-status ready">Ready for review</span>
+            <span class="case-icon">▣</span><div><strong>SH-2026-0139</strong><small>Omer S. · Toyota Yaris · WhatsApp</small></div><span class="case-status progress">Report writing</span>
           </div>
           <div class="shami-case-row">
-            <span class="case-icon">▣</span><div><strong>#AC-1038</strong><small>Michael B. · Honda Accord 2019</small></div><span class="case-status missing">Missing docs</span>
+            <span class="case-icon">▣</span><div><strong>SH-2026-0138</strong><small>Tamar R. · Renault Clio · New Case</small></div><span class="case-status ready">Ready to send</span>
           </div>
         </section>
 
         <section class="shami-console-detail">
           <div class="shami-console-detail-head">
-            <div><strong>#AC-1042</strong><small>Daniel K. · Toyota Corolla 2022 · 2h ago</small></div>
-            <span class="case-status ready">Ready for review</span>
+            <div><strong>SH-2026-0142</strong><small>Daniel K. · Toyota Corolla 2024 · opened via WhatsApp after a missed call</small></div>
+            <span class="case-status ready">Call back</span>
           </div>
-          <div class="shami-detail-tabs"><span class="active">Overview</span><span>Conversation</span><span>Documents</span><span>History</span></div>
+          <div class="shami-detail-tabs"><span class="active">Overview</span><span>Photos &amp; documents</span><span>AI summary</span><span>Notes</span><span>History</span></div>
           <div class="shami-summary-card">
             <div class="shami-summary-title"><strong>AI summary</strong><span>reviewable</span></div>
-            <p>Rear-end collision while stopped at a red light. Rear bumper damage reported. Customer requests vehicle appraisal and repair support.</p>
+            <p>Rear-ended while stopped at a red light. Rear bumper damage. Client not at fault: private report, handled by the assessor and the garage.</p>
           </div>
           <div class="shami-detail-grid">
             <div>
               <h4>Key details</h4>
               <dl>
-                <div><dt>Customer</dt><dd>Daniel Karman</dd></div>
-                <div><dt>Vehicle</dt><dd>Toyota Corolla 2022</dd></div>
-                <div><dt>Incident date</dt><dd>Mar 14, 2024</dd></div>
-                <div><dt>Location</dt><dd>San Francisco, CA</dd></div>
+                <div><dt>Client</dt><dd>Daniel Karman</dd></div>
+                <div><dt>Vehicle</dt><dd>Toyota Corolla · 26-014-77</dd></div>
+                <div><dt>Event date</dt><dd>30.09.2026</dd></div>
+                <div><dt>Third party</dt><dd>Plate to complete</dd></div>
               </dl>
             </div>
             <div>
-              <h4>Documents <span>3 / 4</span></h4>
+              <h4>Photo checklist <span>5 / 7</span></h4>
               <ul class="shami-doc-list">
-                <li><span>Damage photos</span><b>3 files</b><i>✓</i></li>
-                <li><span>Police report</span><b>Not provided</b><i>○</i></li>
-                <li><span>Driver’s license</span><b>Provided</b><i>✓</i></li>
-                <li><span>Insurance info</span><b>Provided</b><i>✓</i></li>
+                <li><span>Vehicle &amp; damage</span><b>4 photos</b><i>✓</i></li>
+                <li><span>Plate &amp; VIN</span><b>2 photos</b><i>✓</i></li>
+                <li><span>Insurance policy</span><b>Not yet</b><i>○</i></li>
+                <li><span>Odometer</span><b>Not yet</b><i>○</i></li>
               </ul>
             </div>
           </div>
-          <div class="shami-detail-actions"><button type="button">Add note</button><button type="button" class="primary">Move to human review</button></div>
+          <div class="shami-detail-actions"><button type="button">Add note</button><button type="button" class="primary">Schedule inspection</button></div>
         </section>
       </div>
+      <div class="shami13-human-note"><strong>Human judgment stays central.</strong> Shami organizes the work around the appraisal; the assessment, the report and every closing decision remain with the assessor and the office.</div>
+    </div>
+  </section>
 
-      <div class="shami13-proof-grid">
-        <article><span>My role</span><p>Product design, conversation flow, AI workflow design and production-oriented system architecture.</p></article>
-        <article><span>Tech stack</span><p>FastAPI, PostgreSQL, WhatsApp Business API, validation layer, LLM structured enrichment and private media storage.</p></article>
-        <article><span>AI capabilities</span><p>Free-text understanding, structured case summaries and missing-data support. Optional future extension: multimodal photo analysis.</p></article>
+  <!-- SCOPE -->
+  <section class="s15-sec">
+    <div class="wrap">
+      <div class="s15-head">
+        <div><div class="kicker">Scope</div><h2>A focused, trustworthy V1.</h2></div>
+        <p>Start with one firm, test on real cases, keep the tools people already rely on, and leave the architecture open for a wider platform later.</p>
       </div>
-      <div class="shami13-human-note"><strong>Human review stays central.</strong> AI structures and enriches the case; professional judgment and final review remain with the human team.</div>
+      <div class="s15-scope">
+        <div class="s15-card">
+          <span class="s15-label">In V1</span>
+          <ul class="s15-list">
+            <li><i>✓</i><span>Minimum intake, five answers<small>Name, phone, plate, event date, short description. One answer per message.</small></span></li>
+            <li><i>✓</i><span>Nothing blocks a case from opening<small>Photos and documents are recommended, never required.</small></span></li>
+            <li><i>✓</i><span>Callback at any step<small>The client can leave a message at any point to be called back.</small></span></li>
+            <li><i>✓</i><span>Existing tools stay<small>Business number, appraisal software and Dropbox, with photos synced to the right case folder.</small></span></li>
+          </ul>
+        </div>
+        <div class="s15-card">
+          <span class="s15-label">Left out on purpose</span>
+          <ul class="s15-list out">
+            <li><i>–</i><span>Replacing the report software<small>Shami tracks the report status and stores the PDF.</small></span></li>
+            <li><i>–</i><span>Automatic case merging<small>Matches are suggested; the assessor decides.</small></span></li>
+            <li><i>–</i><span>Driver's licence and mandatory email<small>Not needed to start; email is asked only if the client wants a copy of the report.</small></span></li>
+            <li><i>–</i><span>Multi-firm platform<small>One firm first; the data model is ready to grow.</small></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="s15-edge">
+        <div class="s15-card"><span class="s15-label">Edge case</span><h3>Details not at hand</h3><p>No third-party plate, insurer or claim number yet: the case still opens and the gap is flagged.</p></div>
+        <div class="s15-card"><span class="s15-label">Edge case</span><h3>Severe damage</h3><p>When airbags deployed or damage looks heavy, Shami asks for photos, the garage and where the car is.</p></div>
+        <div class="s15-card"><span class="s15-label">Edge case</span><h3>Someone else writes</h3><p>A family member, partner or close friend can open the case on the owner's behalf.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE -->
+  <section class="s15-sec">
+    <div class="wrap">
+      <div class="s15-head">
+        <div><div class="kicker">Architecture</div><h2>Deterministic where it matters.</h2></div>
+        <p>The WhatsApp conversation is a state machine, not a free-form chatbot: every step and branch is explicit and testable. AI only turns free text into a short summary checked against a strict schema.</p>
+      </div>
+      <div class="s15-arch">
+        <div class="s15-card"><span class="s15-label">Channels</span>
+          <div class="s15-layer"><b>Business number + WhatsApp</b><small>Missed-call trigger, Cloud API webhooks</small></div>
+          <div class="s15-layer"><b>Assessor field app</b><small>New Case, plate scan, inspection</small></div>
+          <div class="s15-layer"><b>Office dashboard</b><small>Queues, case detail, sending</small></div>
+        </div>
+        <div class="s15-arrow" aria-hidden="true">→</div>
+        <div class="s15-card core"><span class="s15-label">FastAPI service</span>
+          <div class="s15-layer"><b>Intake state machine</b><small>Idempotent inbox / outbox for webhooks</small></div>
+          <div class="s15-layer"><b>Case ID engine</b><small>Match suggestions, never auto-merge</small></div>
+          <div class="s15-layer"><b>Lifecycle &amp; audit</b><small>Statuses, queues, report vs case closing</small></div>
+        </div>
+        <div class="s15-arrow" aria-hidden="true">→</div>
+        <div class="s15-card"><span class="s15-label">Data &amp; services</span>
+          <div class="s15-layer"><b>PostgreSQL</b><small>Metadata, status, audit trail</small></div>
+          <div class="s15-layer"><b>Dropbox sync</b><small>One folder per case, auto-filed</small></div>
+          <div class="s15-layer"><b>LLM</b><small>Strict JSON summaries only</small></div>
+        </div>
+      </div>
+      <div class="s15-note"><strong>AI-assisted build, human-owned code.</strong> I wrote the spec and build plan, then implemented with AI coding tools: precise instructions, reading and testing what comes back, fixing it when it is wrong.</div>
+    </div>
+  </section>
+
+  <!-- STATUS -->
+  <section class="s15-sec">
+    <div class="wrap">
+      <div class="s15-head">
+        <div><div class="kicker">Where it stands</div><h2>Built step by step.</h2></div>
+        <p>Spec, product presentation and prototype first, so the firm could react to real screens before any backend work.</p>
+      </div>
+      <div class="s15-track">
+        <div class="s15-node done"><small>Done</small><b>Discovery &amp; spec</b><p>Questionnaire answered by the owner.</p></div>
+        <div class="s15-node done"><small>Done</small><b>Product design</b><p>Lifecycle, three surfaces, interactive prototype.</p></div>
+        <div class="s15-node now"><small>In progress</small><b>Backend</b><p>Data model and intake engine, running locally.</p></div>
+        <div class="s15-node"><small>Next</small><b>Final decisions</b><p>Close the last open points with the assessor.</p></div>
+        <div class="s15-node"><small>Then</small><b>Real cases</b><p>Daily use at the firm, measured and improved.</p></div>
+      </div>
+      <div class="s15-metrics">
+        <div class="s15-card"><span class="s15-label">Goal</span><p>Less admin: details captured once and carried to the end of the case</p></div>
+        <div class="s15-card"><span class="s15-label">Goal</span><p>No lost requests: every missed call becomes a WhatsApp message and a case</p></div>
+        <div class="s15-card"><span class="s15-label">Goal</span><p>One place: phone line, WhatsApp, field app, Dropbox and report cycle connected</p></div>
+      </div>
     </div>
   </section>
 
@@ -179,5 +441,17 @@
   <span>Independent Applied AI Engineer · AI systems · Evaluation · Reliability</span>
 </div></footer>
 <script src="script.js"></script>
+<script>
+  (function(){
+    var phone=document.querySelector('.s15-phone');
+    var btns=document.querySelectorAll('.s15-switch button');
+    btns.forEach(function(b){
+      b.addEventListener('click',function(){
+        phone.setAttribute('data-view',b.dataset.view);
+        btns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b));});
+      });
+    });
+  })();
+</script>
 </body>
 </html>
