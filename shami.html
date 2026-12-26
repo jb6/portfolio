@@ -91,9 +91,9 @@
     .s15-note strong{color:#c8c2d0}
 
     /* progress */
-    .s15-track{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:12px;padding-top:30px}
+    .s15-track{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding-top:30px}
     .s15-track:before{content:"";position:absolute;top:9px;left:9px;right:9px;height:2px;background:rgba(255,255,255,.08)}
-    .s15-track:after{content:"";position:absolute;top:9px;left:9px;width:calc(50% - 9px);height:2px;background:linear-gradient(90deg,#7355e8,#d7b8ff)}
+    .s15-track:after{content:"";position:absolute;top:9px;left:9px;width:calc(58% - 9px);height:2px;background:linear-gradient(90deg,#7355e8,#d7b8ff)}
     .s15-node{position:relative}
     .s15-node:before{content:"";position:absolute;top:-30px;left:0;width:16px;height:16px;border-radius:50%;background:#0d111d;border:2px solid rgba(255,255,255,.18);z-index:1}
     .s15-node.done:before{background:#8f67e8;border-color:#8f67e8}
@@ -136,6 +136,13 @@
     .s15-flow{line-height:1.6}
     @media(max-width:1100px){.s16-life{grid-template-columns:repeat(4,1fr)}.s16-life .s15-card:after{display:none}}
     @media(max-width:650px){.s16-life{grid-template-columns:1fr 1fr}}
+    /* real screens + engineering problems */
+    .rl-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:center}
+    .rl-grid figure{margin:0}.rl-grid img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(220,205,255,.16)}
+    .rl-grid .ph img{border:0;border-radius:34px}.rl-grid figcaption{color:#a9a4b2;font-size:14px;line-height:1.55;margin-top:12px}
+    .rl-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}.rl-facts b{display:block;font-size:30px;letter-spacing:-.03em}.rl-facts small{color:#a9a4b2;font-size:14px}
+    .pb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pb-grid .s15-card{padding:24px}.pb-grid h3{font-size:20px;margin-bottom:12px}.pb-grid p{font-size:15px;line-height:1.6;color:#b7b2c0;margin:0 0 8px}.pb-grid p b{color:#e6dcff;font-weight:600}
+    @media(max-width:860px){.rl-grid{grid-template-columns:minmax(0,1fr)}.rl-grid .ph{max-width:270px;margin:0 auto}.rl-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.pb-grid{grid-template-columns:minmax(0,1fr)}}
   </style>
 </head>
 <body data-page="projects">
@@ -166,7 +173,8 @@
         <div class="kicker">Case study · V1 in progress</div>
         <h1>Shami.<br>From first call to closed report, <em>one case.</em></h1>
         <p>Case management for a vehicle appraisal firm. Shami doesn't replace the assessor: it connects the business phone line, WhatsApp, the assessor's field app, the office and the existing tools around a single Case ID.</p>
-        <div class="shami13-tags"><span>Product discovery</span><span>FastAPI</span><span>PostgreSQL</span><span>WhatsApp Business</span><span>Field app</span><span>Dropbox sync</span><span>Structured LLM output</span></div>
+        <p style="margin:22px 0"><a class="outline-btn" href="shami-demo.html">Try the live demo <span>→</span></a></p>
+        <div class="shami13-tags"><span>Product discovery</span><span>FastAPI</span><span>PostgreSQL</span><span>WhatsApp Business</span><span>Field app</span><span>Structured LLM output</span><span>89 automated tests</span></div>
       </div>
 
       <div class="shami13-phone-stage">
@@ -214,9 +222,47 @@
   <div class="wrap s15-facts" aria-label="Project facts">
     <div><span class="s15-ico">◇</span><div><b>My role</b><small>Discovery, spec, UX, architecture, build</small></div></div>
     <div><span class="s15-ico">◎</span><div><b>Users</b><small>Clients, assessor, office</small></div></div>
-    <div><span class="s15-ico">▦</span><div><b>Stack</b><small>FastAPI · PostgreSQL · WhatsApp · Dropbox</small></div></div>
+    <div><span class="s15-ico">▦</span><div><b>Stack</b><small>Python · FastAPI · PostgreSQL · WhatsApp</small></div></div>
     <div><span class="s15-ico">↻</span><div><b>Status</b><small>V1 in progress, since Sept 2026</small></div></div>
   </div>
+
+  <!-- REAL SCREENS -->
+  <section class="s15-sec">
+    <div class="wrap">
+      <div class="s15-head">
+        <div><div class="kicker">What works today</div><h2>Real screens, from the running system.</h2></div>
+        <p>The WhatsApp engine runs end to end in a simulator, and every message appears in the office dashboard. The interface is in Hebrew, right to left. All names, cars and documents shown are sample data.</p>
+      </div>
+      <div class="rl-grid">
+        <figure><a href="assets/shami-dashboard.jpg"><img src="assets/shami-dashboard.jpg" width="1800" height="1200" loading="lazy" alt="Office dashboard: eight work queues, six counters, a list of cases, and one open case with client, vehicle, event, photos and report steps"></a><figcaption>Office dashboard. Eight work queues on the right, the open case in the middle: client, vehicle, event, photos, what is missing, and the four steps of the report.</figcaption></figure>
+        <figure class="ph"><img src="assets/shami-whatsapp.jpg" width="590" height="1217" loading="lazy" alt="WhatsApp conversation: the client writes what happened, and the assistant asks which insurance to use"><figcaption>The client tells the story in one message. The next question is “which insurance?”, never “whose fault?”.</figcaption></figure>
+      </div>
+      <div class="rl-facts">
+        <div class="s15-card"><b>16</b><small>explicit conversation states</small></div>
+        <div class="s15-card"><b>89</b><small>automated tests, all passing</small></div>
+        <div class="s15-card"><b>8</b><small>office work queues</small></div>
+        <div class="s15-card"><b>8 s</b><small>AI time limit, then simple rules</small></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGINEERING PROBLEMS -->
+  <section class="s15-sec">
+    <div class="wrap">
+      <div class="s15-head">
+        <div><div class="kicker">Engineering problems</div><h2>What broke, why, and how it was fixed.</h2></div>
+        <p>Before connecting real WhatsApp, the whole version went through a full review: 14 findings, three of them blocking. These are the ones that taught me the most.</p>
+      </div>
+      <div class="pb-grid">
+        <div class="s15-card"><h3>The same message can arrive twice</h3><p><b>Problem.</b> WhatsApp sends an event again if the answer is late. One accident could become two cases.</p><p><b>Fix.</b> Every event has a unique ID, enforced by the database. The second copy gets the same answer as the first.</p></div>
+        <div class="s15-card"><h3>A case number is not a permission</h3><p><b>Problem.</b> Numbers are in order. Sending another person’s number could continue their case.</p><p><b>Fix.</b> The server checks that the case belongs to this phone, and never reveals that the case exists.</p></div>
+        <div class="s15-card"><h3>“Yesterday” changes at midnight</h3><p><b>Problem.</b> A message written at 23:58 and processed at 00:02 gave the wrong accident date.</p><p><b>Fix.</b> Dates come from the time the message was sent, in the client’s time zone. The AI never produces a date.</p></div>
+        <div class="s15-card"><h3>“Hello” saved as an accident</h3><p><b>Problem.</b> A polite greeting was stored as the description of the event. Nothing crashed.</p><p><b>Fix.</b> Hidden sub-steps became explicit states with allowed transitions. When an answer doesn’t fit, the question is asked again.</p></div>
+        <div class="s15-card"><h3>The AI can invent an answer</h3><p><b>Problem.</b> A model can return a damaged part or an action that doesn’t exist.</p><p><b>Fix.</b> Strict schema, closed lists, 80% minimum confidence. Tests use a fake AI that misbehaves on purpose.</p></div>
+        <div class="s15-card"><h3>The wrong question</h3><p><b>Problem.</b> Asking “whose fault was it?” makes a client in shock admit something in a recorded chat.</p><p><b>Fix.</b> The question became “which insurance do you want to use?”, with a “help me decide” button.</p></div>
+      </div>
+    </div>
+  </section>
 
   <!-- PROBLEM / ENTRY DOORS -->
   <section class="s15-sec">
@@ -262,87 +308,6 @@
         <div class="s15-card"><span class="num">07</span><span class="own o">Office</span><h3>Send &amp; close</h3><p>Sent, documented, then closed.</p></div>
       </div>
       <div class="s15-note"><strong>"Report closed" and "case closed" are two different events.</strong> Closing the report is an explicit human action; the case closes only when its closing conditions are met. A PDF landing in Dropbox never closes anything by itself.</div>
-    </div>
-  </section>
-
-  <!-- DASHBOARD -->
-  <section class="shami13-dashboard-section">
-    <div class="wrap">
-      <div class="s15-head">
-        <div><div class="kicker">Office dashboard</div><h2>What needs attention, right now.</h2></div>
-        <p>Who to call back, which inspection is today, what's missing, which report is being written, what's ready to send and what can be closed.</p>
-      </div>
-
-      <div class="shami13-dashboard shami-console" aria-label="Sample Shami office dashboard">
-        <aside class="shami-console-sidebar">
-          <div class="shami-console-brand"><span class="shami-mark">S</span><div><strong>Shami</strong><small>Case management</small></div></div>
-          <nav class="shami-console-nav" aria-label="Dashboard sample navigation">
-            <span>New requests <b>3</b></span>
-            <span class="active">Call back <b>5</b></span>
-            <span>Today's inspections <b>4</b></span>
-            <span>Missing details <b>2</b></span>
-            <span>Report writing <b>6</b></span>
-            <span>Ready to send <b>2</b></span>
-            <span>To close <b>7</b></span>
-          </nav>
-        </aside>
-
-        <section class="shami-console-list">
-          <div class="shami-console-list-head">
-            <div><strong>All cases</strong><small>Newest first</small></div>
-            <span class="shami-console-search">Case ID, name, phone, plate…</span>
-          </div>
-          <div class="shami-case-row selected">
-            <span class="case-icon">▣</span><div><strong>SH-2026-0142</strong><small>Daniel K. · Toyota Corolla · WhatsApp</small></div><span class="case-status ready">Call back</span>
-          </div>
-          <div class="shami-case-row">
-            <span class="case-icon">▣</span><div><strong>SH-2026-0141</strong><small>Sarah L. · Mazda 3 · New Case</small></div><span class="case-status progress">Inspection today</span>
-          </div>
-          <div class="shami-case-row">
-            <span class="case-icon">▣</span><div><strong>SH-2026-0140</strong><small>Avi C. · Hyundai i30 · On site</small></div><span class="case-status missing">Missing details</span>
-          </div>
-          <div class="shami-case-row">
-            <span class="case-icon">▣</span><div><strong>SH-2026-0139</strong><small>Omer S. · Toyota Yaris · WhatsApp</small></div><span class="case-status progress">Report writing</span>
-          </div>
-          <div class="shami-case-row">
-            <span class="case-icon">▣</span><div><strong>SH-2026-0138</strong><small>Tamar R. · Renault Clio · New Case</small></div><span class="case-status ready">Ready to send</span>
-          </div>
-        </section>
-
-        <section class="shami-console-detail">
-          <div class="shami-console-detail-head">
-            <div><strong>SH-2026-0142</strong><small>Daniel K. · Toyota Corolla 2024 · opened via WhatsApp after a missed call</small></div>
-            <span class="case-status ready">Call back</span>
-          </div>
-          <div class="shami-detail-tabs"><span class="active">Overview</span><span>Photos &amp; documents</span><span>AI summary</span><span>Notes</span><span>History</span></div>
-          <div class="shami-summary-card">
-            <div class="shami-summary-title"><strong>AI summary</strong><span>reviewable</span></div>
-            <p>Rear-ended while stopped at a red light. Rear bumper damage. Client not at fault: private report, handled by the assessor and the garage.</p>
-          </div>
-          <div class="shami-detail-grid">
-            <div>
-              <h4>Key details</h4>
-              <dl>
-                <div><dt>Client</dt><dd>Daniel Karman</dd></div>
-                <div><dt>Vehicle</dt><dd>Toyota Corolla · 26-014-77</dd></div>
-                <div><dt>Event date</dt><dd>30.09.2026</dd></div>
-                <div><dt>Third party</dt><dd>Plate to complete</dd></div>
-              </dl>
-            </div>
-            <div>
-              <h4>Photo checklist <span>5 / 7</span></h4>
-              <ul class="shami-doc-list">
-                <li><span>Vehicle &amp; damage</span><b>4 photos</b><i>✓</i></li>
-                <li><span>Plate &amp; VIN</span><b>2 photos</b><i>✓</i></li>
-                <li><span>Insurance policy</span><b>Not yet</b><i>○</i></li>
-                <li><span>Odometer</span><b>Not yet</b><i>○</i></li>
-              </ul>
-            </div>
-          </div>
-          <div class="shami-detail-actions"><button type="button">Add note</button><button type="button" class="primary">Schedule inspection</button></div>
-        </section>
-      </div>
-      <div class="shami13-human-note"><strong>Human judgment stays central.</strong> Shami organizes the work around the appraisal; the assessment, the report and every closing decision remain with the assessor and the office.</div>
     </div>
   </section>
 
@@ -416,13 +381,14 @@
     <div class="wrap">
       <div class="s15-head">
         <div><div class="kicker">Where it stands</div><h2>Built step by step.</h2></div>
-        <p>Spec, product presentation and prototype first, so the firm could react to real screens before any backend work.</p>
+        <p>Spec and prototype first, so the firm could react to real screens. The engine and the dashboard run locally; they are not used by real clients yet.</p>
       </div>
       <div class="s15-track">
         <div class="s15-node done"><small>Done</small><b>Discovery &amp; spec</b><p>Questionnaire answered by the owner.</p></div>
         <div class="s15-node done"><small>Done</small><b>Product design</b><p>Lifecycle, three surfaces, interactive prototype.</p></div>
-        <div class="s15-node now"><small>In progress</small><b>Backend</b><p>Data model and intake engine, running locally.</p></div>
-        <div class="s15-node"><small>Next</small><b>Final decisions</b><p>Close the last open points with the assessor.</p></div>
+        <div class="s15-node done"><small>Done</small><b>WhatsApp engine</b><p>Full conversation in a simulator, 89 tests.</p></div>
+        <div class="s15-node now"><small>In progress</small><b>Office dashboard</b><p>Queues, case page and status actions work. Notes and editing are next.</p></div>
+        <div class="s15-node"><small>Next</small><b>Real WhatsApp number</b><p>Then the assessor’s field app, designed but not coded.</p></div>
         <div class="s15-node"><small>Then</small><b>Real cases</b><p>Daily use at the firm, measured and improved.</p></div>
       </div>
       <div class="s15-metrics">

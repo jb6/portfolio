@@ -1,19 +1,36 @@
-# Joyce Bessis Portfolio — v1.2 — 2026-09-29
+# Joyce Bessis: portfolio
 
-Professional portfolio pass across all pages.
+Source of [joycebessis.com](https://joycebessis.com). Plain HTML, CSS and JavaScript, no build step.
 
-## What changed
-- Home kept visually intact, but the Shami block is simplified and less repetitive.
-- Home step 01 is now **Structured + unstructured intake** to reflect fields + free text.
-- Projects page now separates flagship, building-next projects, and roadmap honestly.
-- Experience page is redesigned around a cleaner senior-engineering narrative.
-- Skills page clearly separates current capabilities from skills being built next.
-- Creative Lab is simplified and polished; music remains data-driven with optional cover art per track.
-- Planned project pages now use a consistent build-target / evidence / status format.
-- Shami is redesigned as a product/engineering case study: customer flow, AI layer, operations dashboard, architecture, optional AI capabilities and engineering rationale.
-- Optional Shami future extensions are explicitly labeled as **not part of the current scope**.
+## Main project: Shami
 
-## Add a song
+One case per damaged vehicle, from the client's first WhatsApp message to the closed report, for car damage assessors.
+
+**[Try the live demo](https://joycebessis.com/shami-demo.html)** (WhatsApp, office dashboard and field app, sample data) · **[Read the case study](https://joycebessis.com/shami.html)**
+
+![Office dashboard of the running system, sample data](assets/shami-dashboard.jpg)
+
+| Part | State |
+| --- | --- |
+| WhatsApp engine | Runs in a simulator, in Hebrew: 16 explicit states, 89 automated tests on the whole backend |
+| Office dashboard | Runs with demo data: 8 work queues, case page, status actions, history. Notes and editing are next |
+| Field app for the assessor | Designed, not coded yet |
+
+**Backend:** Python, FastAPI, PostgreSQL. The code is private. The demo page is a small JavaScript copy of the flow.
+
+### Engineering decisions
+
+- **Code drives the conversation, not the AI.** The AI fills a fixed form; an unknown value is refused, and simple rules take over after 8 seconds.
+- **The same message can arrive twice.** A unique event ID in the database stops duplicates, and the retry gets the first answer.
+- **A case number is not a permission.** The server checks that the case belongs to the sender.
+- **The AI never produces a date.** It can say "yesterday"; the code calculates the date from the time of the message.
+
+## Other projects
+
+- [multilingual-rag](https://github.com/jb6/multilingual-rag): questions in Hebrew, French or English over documents in three languages, with an evaluation set.
+- [shami-documents](https://github.com/jb6/shami-documents): fee statements and receipts from a photo of the registration, used by an office.
+
+## Site notes: add a song
 1. Put the audio file in `assets/audio/`.
 2. Put the cover image in `assets/covers/`.
 3. Add one item to `music-data.js`:
@@ -30,29 +47,4 @@ Professional portfolio pass across all pages.
 
 The Creative Lab page renders the cover and audio player automatically.
 
-## Language strategy
-English only while the site is still evolving. French and Hebrew should be added once the English information architecture and copy are stable.
-
-## Publishing
-The site remains `noindex` while under review.
-
-
-## v1.2 — restrained professional pass
-- Reduced headline scale across the entire site.
-- Reduced decorative glow, borders, shadows and card density.
-- Tightened navigation, spacing and typography for a more senior / editorial engineering portfolio feel.
-- Kept the site structure and content intact.
-- Shami remains the flagship case study, with the dashboard and optional AI capabilities retained.
-
-
-## v1.2 — 2026-09-30
-- Reworked only the Shami operations dashboard into a portfolio-grade multi-case cockpit.
-- Added overview KPIs, active incidents table, completeness, document counts, review status, ownership and a priority queue.
-
-
-
-## v1.2 — Shami simplification
-- Simplified Shami to the essentials: one conversation preview, three-step workflow, one operations dashboard and three concise proof cards.
-- Added the conversation step: “What is your name?” after “Now I will collect your details.”
-- Removed the overlapping case-draft card and the longer secondary sections.
-- Kept the rest of the portfolio unchanged.
+The site is `noindex` while under review.

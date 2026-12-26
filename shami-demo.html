@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Interactive demo of Shami: a WhatsApp intake, an office dashboard and an assessor field app sharing one case.">
+  <title>Shami live demo — Joyce Bessis</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    [hidden]{display:none!important}
+    .dm-top{padding:44px 0 26px}.dm-top h1{font-size:clamp(34px,4.4vw,56px);letter-spacing:-.045em;line-height:1.02;margin:10px 0 14px}.dm-top p{color:#b7b2c0;font-size:16px;line-height:1.6;max-width:760px;margin:0}
+    .dm{display:grid;grid-template-columns:350px minmax(0,1fr);gap:26px;align-items:start;padding-bottom:26px}
+    .dm *{box-sizing:border-box;min-width:0}.dm button{font:inherit;cursor:pointer}.dm button:focus-visible,.dm input:focus-visible{outline:3px solid #a77cff;outline-offset:2px}
+    .ph1{background:#efeae2;color:#152033;border:9px solid #1c2030;border-radius:42px;height:700px;display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+    .ph1 header{background:#0b7a5f;color:#fff;padding:16px 18px 12px}.ph1 header b{display:block;font-size:16px}.ph1 header small{font-size:13px;opacity:.9}
+    .ch{overflow-y:auto;padding:14px 12px;display:flex;flex-direction:column;gap:8px}.ch p{margin:0;max-width:86%;padding:9px 12px;border-radius:14px;background:#fff;font-size:15px;line-height:1.42;box-shadow:0 1px 1px #0002}.ch .me{align-self:flex-end;background:#d5fbc9}.ch .sys{align-self:center;background:#fdf3cf;font-size:13px;text-align:center}
+    .in{background:#f7f7f7;padding:12px;display:grid;gap:8px}.in button{min-height:46px;border-radius:12px;border:1px solid #bcd8cd;background:#fff;color:#0a6a52;font-weight:600;font-size:15px;padding:8px 12px}.in button.p{background:#0b7a5f;color:#fff;border-color:#0b7a5f}.in form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}.in input{min-height:46px;border:1px solid #c9c9c9;border-radius:12px;padding:8px 12px;font-size:16px;color:#152033;background:#fff;width:100%}.in .f{display:grid;gap:6px}
+    .rt{display:grid;gap:18px}.tb{display:flex;gap:6px;flex-wrap:wrap}.tb button{min-height:44px;border-radius:999px;border:1px solid rgba(220,205,255,.2);background:none;color:#cfc9d8;padding:8px 18px;font-weight:600;font-size:15px}.tb [aria-selected=true]{background:#7355e8;color:#fff;border-color:#7355e8}
+    .db{background:#f3f5fb;color:#152033;border-radius:20px;overflow:hidden;font-size:15px}.db .tp{background:#101c3f;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;gap:12px;align-items:center}.db .tp b{font-size:18px}.db .tp span{font-size:14px;color:#c8d0ea}
+    .qs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;padding:14px}.qs div{background:#fff;border-radius:12px;padding:10px 12px}.qs b{display:block;font-size:24px;line-height:1.1}.qs small{font-size:13px;color:#56607a}.qs .hot{outline:2px solid #2f5bea}
+    .bd{display:grid;grid-template-columns:230px minmax(0,1fr);gap:12px;padding:0 14px 14px}.ls{display:grid;gap:8px;align-content:start}.ls div{background:#fff;border-radius:12px;padding:10px 12px;border:2px solid transparent}.ls .on{border-color:#2f5bea}.ls b{display:block;font-size:14px;color:#2347c4}.ls small{font-size:13px;color:#56607a}
+    .dt{background:#fff;border-radius:14px;padding:16px;min-height:330px}.dt h3{margin:0 0 4px;font-size:21px;letter-spacing:-.02em}.pl{display:inline-block;border-radius:999px;padding:4px 11px;font-size:13px;font-weight:700;background:#e5ecff;color:#2347c4}.dt dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:14px 0}.dt dt{font-size:13px;color:#56607a}.dt dd{margin:0;font-weight:600;overflow-wrap:anywhere}.sm{background:#f3f0ff;border-radius:12px;padding:11px 13px;margin:0 0 12px;line-height:1.5}.sm small{display:block;color:#5a3fd0;font-weight:700;font-size:13px}.ms{color:#a02c2c;font-size:14px;margin:0 0 12px}.db .go{min-height:46px;border:0;border-radius:12px;background:#2347c4;color:#fff;font-weight:700;padding:10px 18px;font-size:15px}.db .go:disabled{background:#c9cfde;color:#4c5672;cursor:default}
+    .fa{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:24px;align-items:center}.ph2{background:#f5f7fc;color:#152033;border:9px solid #1c2030;border-radius:38px;padding:18px 14px;min-height:560px;display:flex;flex-direction:column;gap:10px}.ph2 h3{margin:0;font-size:19px}.ph2 .it{background:#fff;border-radius:14px;padding:12px;border:1px solid #dbe1f0}.ph2 .it small{color:#56607a;font-size:14px;display:block}.ck{display:grid;grid-template-columns:1fr 1fr;gap:8px}.ck button{min-height:74px;border-radius:12px;border:2px dashed #b4bfdb;background:#fff;color:#33405f;font-weight:600;font-size:14px;padding:6px}.ck .ok{border:2px solid #12936f;background:#e3f7ef;color:#075e46}.ph2 .go{min-height:48px;border:0;border-radius:12px;background:#2347c4;color:#fff;font-weight:700;margin-top:auto;font-size:15px}.ph2 .go:disabled{background:#c9cfde;color:#4c5672}.fn{color:#b7b2c0;line-height:1.6;font-size:15px}.fn b{color:#fff}
+    .en{border:1px solid rgba(220,205,255,.16);border-radius:20px;background:#0d111d;padding:20px}.en h2{font-size:22px;letter-spacing:-.02em;margin:0 0 4px}.en>p{color:#b7b2c0;font-size:15px;margin:0 0 14px;line-height:1.55}.bk{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.bk button{min-height:44px;border-radius:12px;border:1px solid rgba(181,139,246,.5);background:rgba(146,108,255,.12);color:#e6dcff;padding:8px 14px;font-weight:600;font-size:14px}.bk [aria-pressed=true]{background:#7355e8;color:#fff}.lg{list-style:none;margin:0;padding:0;height:210px;overflow-y:auto;font:13.5px/1.55 ui-monospace,Menlo,Consolas,monospace;color:#cfcadb}.lg li{padding:4px 0;border-bottom:1px solid rgba(255,255,255,.06);overflow-wrap:anywhere}.lg .ok{color:#8ce3bd}.lg .no{color:#ffb3a7}.lg .ai{color:#cdb5ff}
+    .tr{margin:0 0 70px;color:#b7b2c0;font-size:15px;line-height:1.65;max-width:900px}.tr b{color:#fff}.tr a{color:#cdb5ff}
+    @media(max-width:1080px){.dm{grid-template-columns:minmax(0,1fr)}.ph1{height:620px;max-width:420px;width:100%;margin:0 auto}}
+    @media(max-width:700px){.qs{grid-template-columns:repeat(2,minmax(0,1fr))}.bd,.fa{grid-template-columns:minmax(0,1fr)}.ls div:not(.on){display:none}.dt dl{grid-template-columns:minmax(0,1fr)}}
+  </style>
+</head>
+<body data-page="projects">
+<header class="nav">
+  <div class="wrap nav-inner">
+    <a class="name brand-lockup" href="index.html"><span class="brand-name">Joyce Bessis</span><img class="header-logo" src="assets/jy6-logo-purple.png" alt="JY6 logo"></a>
+    <nav class="menu" id="primary-menu" aria-label="Primary">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="projects.html" data-nav="projects">Projects</a>
+      <a href="experience.html" data-nav="experience">Experience</a>
+      <a href="skills.html" data-nav="skills">Skills</a>
+      <a href="creative-lab.html" data-nav="creative">Creative Lab</a>
+    </nav>
+    <div class="nav-right">
+      <button class="mobile-toggle" type="button" aria-label="Open navigation" aria-controls="primary-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main>
+  <div class="wrap dm-top">
+    <a class="lab-back" href="shami.html">← Shami case study</a>
+    <h1>One case, three screens.</h1>
+    <p>Be the client: tell what happened on the left. The office sees the case being built on the right, then the assessor inspects the car. All of it is sample data and runs in your browser.</p>
+  </div>
+  <div class="wrap dm">
+    <section class="ph1" aria-label="Client, WhatsApp">
+      <header><b>Sample Assessors</b><small id="stp">Step 1 of 6</small></header>
+      <div class="ch" id="ch" aria-live="polite"></div>
+      <div class="in" id="in"></div>
+    </section>
+    <div class="rt">
+      <div class="tb" role="tablist" aria-label="Screens"><button role="tab" id="t1" aria-selected="true">Office dashboard</button><button role="tab" id="t2" aria-selected="false">Assessor field app</button><button id="rs">Start again</button></div>
+      <section id="db" class="db" aria-label="Office dashboard"></section>
+      <section id="fa" class="fa" aria-label="Field app" hidden></section>
+      <section class="en" aria-label="Inside the engine">
+        <h2>Inside the engine</h2>
+        <p>Every message goes through the same checks. Try to break it.</p>
+        <div class="bk"><button id="b1">Send my last message twice</button><button id="b2" aria-pressed="false">Make the AI answer nonsense</button><button id="b3" aria-pressed="false">Make the AI too slow</button></div>
+        <ul class="lg" id="lg"></ul>
+      </section>
+    </div>
+  </div>
+  <div class="wrap"><p class="tr"><b>What is real here?</b> This page is a small copy in JavaScript, made to be tried in one minute. The real system is a Python backend with PostgreSQL, 16 conversation states and 89 automated tests; its WhatsApp engine and dashboard run, in Hebrew, with demo data. The field app is a design, not coded yet. <a href="shami.html">See the real screens</a>.</p></div>
+</main>
+<footer class="footer"><div class="wrap footer-in">
+  <span>© 2026 Joyce Bessis · <a href="https://github.com/jb6" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:joyce.bessis@gmail.com">Email</a></span>
+  <span>Independent Applied AI Engineer · AI systems · Evaluation · Reliability</span>
+</div></footer>
+<script src="script.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const AREAS=['front','rear','left side','right side','windshield','mirror','wheel'];
+const STATES=['incident','claim_route','claim_opened','damage_areas','photos','details','summary','submitted'];
+let S,ai='ok';
+const fresh=()=>({st:'incident',msgs:[],seen:{},n:0,last:null,log:[],c:null,tab:'db',shots:{},office:0});
+const today=()=>{const d=new Date();return new Date(d.getFullYear(),d.getMonth(),d.getDate())},fmt=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'});
+const log=(t,k)=>S.log.unshift([t,k||'']);
+const bot=t=>S.msgs.push(['',t]);
+// simple rules: always run, and take over when the AI fails
+function rules(t){const l=t.toLowerCase(),a=[];if(/behind|rear|back/.test(l))a.push('rear');if(/front|pole|wall/.test(l))a.push('front');if(/left/.test(l))a.push('left side');if(/right side/.test(l))a.push('right side');if(/windshield|glass/.test(l))a.push('windshield');if(/mirror/.test(l))a.push('mirror');return{day:/yesterday/.test(l)?'yesterday':/today|this morning/.test(l)?'today':'none',areas:a}}
+function enrich(t){const r=rules(t);if(ai==='slow'){log('AI: no answer after 8 seconds. Simple rules used.','no');return{...r,src:'Simple rules, the AI was too slow'}}
+ if(ai==='bad'){log('AI answered damage_areas = "engine explosion". Not in the list: refused. Simple rules used.','no');return{...r,src:'Simple rules, the AI answer was refused'}}
+ log('AI answer fits the schema: day = '+r.day+', areas = ['+r.areas.join(', ')+']','ai');return{...r,src:'AI summary, to be checked by a person'}}
+const go=s=>{log(S.st+' → '+s,'ok');S.st=s};
+const ask={incident:()=>bot('Hello, this is the office assistant. What happened to your car?'),
+ claim_route:()=>bot('Thank you, sorry to hear that. Which insurance do you want to use?'),
+ claim_opened:()=>bot('Has a claim already been opened with the insurer?'),
+ damage_areas:()=>bot(S.c.areas.length?`I understood that there is damage at the ${S.c.areas.join(' and ')}. Is there damage anywhere else?`:'Is the car damaged in more than one place?'),
+ photos:()=>bot('Do you want to send photos? It’s optional: the assessor takes his own photos.'),
+ details:()=>bot('Last step: your details.'),
+ summary:()=>bot(`To check: ${S.c.name}, ${S.c.car}, ${S.c.plate}. Event: ${S.c.date||'date to confirm'}. ${S.c.route}. Is it correct?`),
+ submitted:()=>bot(`Done. Your case is ${S.c.ref}. The office will call you back.`)};
+function process(ev){const L=ev.v;
+ if(S.seen[ev.id]){log(`event ${ev.id} already processed. Refused, and the same answer is returned.`,'no');S.msgs.push(['sys','The same message arrived twice. Nothing was duplicated.']);return draw()}
+ S.seen[ev.id]=1;S.last=ev;log(`event ${ev.id} received in state “${S.st}”`);if(ev.t)S.msgs.push(['me',ev.t]);
+ const s=S.st;
+ if(s==='incident'){if(/^\s*(hi|hello|hey|shalom|good (morning|evening))\W*$/i.test(L)||L.trim().length<8){log('This is a greeting, not a story. The state does not change.','no');bot('Hello! Tell me in one or two sentences what happened to the car.');return draw()}
+  const e=enrich(L),d=today();if(e.day==='yesterday')d.setDate(d.getDate()-1);S.c={ref:'SH-2026-0142',story:L,areas:e.areas.filter(a=>AREAS.includes(a)),src:e.src,date:e.day==='none'?'':fmt(d),name:'',photos:0,route:'',claim:'',status:'Intake in progress'};if(e.day!=='none')log(`“${e.day}” calculated by the code, from the time of the message: ${S.c.date}`);go('claim_route')}
+ else if(s==='claim_route'){S.c.route=L;go('claim_opened')}
+ else if(s==='claim_opened'){S.c.claim=L;go('damage_areas')}
+ else if(s==='damage_areas'){S.c.more=L==='yes';go('photos')}
+ else if(s==='photos'){S.c.photos=+L;go('details')}
+ else if(s==='details'){const[n,p,k]=L;if(!n.trim()||!/^[\d-]{7,10}$/.test(p.trim())){log('Plate or name not valid. The question is asked again.','no');bot('I need a name and a plate number with 7 or 8 digits.');return draw()}Object.assign(S.c,{name:n.trim(),plate:p.trim(),car:k.trim()||'Car to confirm'});go('summary')}
+ else if(s==='summary'){if(L==='fix'){go('details')}else{S.c.status='New request';go('submitted')}}
+ ask[S.st]();draw()}
+const send=(v,t)=>process({id:'e'+(++S.n),v,t});
+function inputs(){const b=(L)=>L.map(([t,v,p])=>`<button class="${p?'p':''}" data-v='${esc(JSON.stringify(v))}' data-t="${esc(t)}">${esc(t)}</button>`).join(''),s=S.st;
+ if(s==='incident')return b([['Yesterday someone hit me from behind at the traffic light','Yesterday someone hit me from behind at the traffic light',1],['Hello','Hello']])+'<form id="fr"><input id="tx" aria-label="Your message" placeholder="Or write it yourself" autocomplete="off"><button class="p">Send</button></form>';
+ if(s==='claim_route')return b([['My insurance','My insurance'],['The other driver’s insurance','The other driver’s insurance'],['Help me decide','To be decided with the office']]);
+ if(s==='claim_opened')return b([['Not yet','Not opened yet'],['Yes, number 48213','Claim 48213']]);
+ if(s==='damage_areas')return b([['No, only there','no'],['Yes, in other places','yes']]);
+ if(s==='photos')return b([['Send 2 photos',2,1],['Continue without photos',0]]);
+ if(s==='details')return '<form id="fd" class="f" style="grid-template-columns:minmax(0,1fr)"><input id="f1" aria-label="Name" value="Daniel Karman"><input id="f2" aria-label="Plate number" value="26-014-77"><input id="f3" aria-label="Car" value="Toyota Corolla"><button class="p">Send my details</button></form>';
+ if(s==='summary')return b([['Correct, send it','ok',1],['Fix my details','fix']]);
+ return '<button class="p" id="see">See it in the office</button>'}
+const OFF=[['New request','Call done, schedule the inspection'],['Inspection today, 10:30','Waiting for the field app'],['Report writing','The report is ready'],['Ready to send','Send the report'],['Report sent','Close the case'],['Closed','']];
+const DEMO=[['SH-2026-0141','Sarah L., Mazda 3','Inspection today'],['SH-2026-0140','Avi C., Hyundai i30','Missing details'],['SH-2026-0139','Omer S., Toyota Yaris','Report writing']];
+function dash(){const c=S.c,done=S.st==='submitted',o=S.office,st=!c?'':done?OFF[o][0]:'Intake in progress',q=[1,2,1,1,0];if(done){if(o===0)q[0]++;if(o===1)q[1]++;if(o===2)q[2]++;if(o===3||o===4)q[3]++;if(o===5)q[4]++}
+ const miss=c?[!c.name&&'client name',!c.plate&&'plate',!c.date&&'event date',!c.photos&&!S.shots.done&&'photos'].filter(Boolean):[];
+ $('db').innerHTML=`<div class="tp"><b>Shami</b><span>Office, sample data</span></div><div class="qs">${['New requests','Inspections today','Report writing','To send','Closed'].map((n,i)=>`<div class="${done&&[0,1,2,3,3,4][o]===i?'hot':''}"><b>${q[i]}</b><small>${n}</small></div>`).join('')}</div><div class="bd"><div class="ls">${c?`<div class="on"><b>${c.ref}</b>${esc(c.name||'New client')}<br><small>${st}</small></div>`:''}${DEMO.map(d=>`<div><b>${d[0]}</b>${d[1]}<br><small>${d[2]}</small></div>`).join('')}</div><div class="dt">${c?`<span class="pl">${st}</span><h3 style="margin-top:8px">${c.ref}</h3><dl><div><dt>Client</dt><dd>${esc(c.name||'–')}</dd></div><div><dt>Vehicle</dt><dd>${esc(c.car?c.car+', '+c.plate:'–')}</dd></div><div><dt>Event date</dt><dd>${esc(c.date||'To confirm')}</dd></div><div><dt>Insurance</dt><dd>${esc(c.route||'–')}</dd></div><div><dt>Claim</dt><dd>${esc(c.claim||'–')}</dd></div><div><dt>Photos</dt><dd>${c.photos} from the client${S.shots.done?', 6 from the assessor':''}</dd></div></dl><p class="sm"><small>${esc(c.src)}</small>${esc(c.areas.length?'Damage at the '+c.areas.join(' and ')+(c.more?', and other places.':'.'):'Damage area not mentioned.')} The client wrote: “${esc(c.story)}”</p>${miss.length?`<p class="ms">Missing: ${miss.join(', ')}</p>`:''}${done&&OFF[o][1]?`<button class="go" id="nx" ${o===1?'disabled':''}>${OFF[o][1]}</button>${o===1?' <button class="go" id="of">Open the field app</button>':''}`:''}`:'<h3>No open case yet</h3><p>Tell the story in WhatsApp, and the case appears here.</p>'}</div></div>`;
+ if($('nx'))$('nx').onclick=()=>{S.office++;log('office: '+OFF[S.office][0]+', written in the history','ok');draw()};if($('of'))$('of').onclick=()=>tab('fa')}
+const SH=['Plate','Whole car','Damage','VIN','Odometer','Insurance policy'];
+function field(){const r=S.st==='submitted'&&S.office===1,n=SH.filter(x=>S.shots[x]).length;$('fa').innerHTML=`<div class="ph2"><h3>Today’s inspections</h3>${r?`<div class="it"><b>10:30 · ${esc(S.c.name)}</b><small>${esc(S.c.car)}, ${esc(S.c.plate)}</small><small>${S.c.ref}</small></div><b>Photo list, ${n} of 6</b><div class="ck">${SH.map(x=>`<button data-s="${x}" class="${S.shots[x]?'ok':''}" aria-pressed="${!!S.shots[x]}">${S.shots[x]?'✓ ':''}${x}</button>`).join('')}</div><button class="go" id="fi" ${n<6?'disabled':''}>${n<6?'Take the photos first':'Finish the inspection'}</button>`:`<div class="it"><b>12:00 · Sarah L.</b><small>Mazda 3, SH-2026-0141</small></div><p style="line-height:1.5">${S.shots.done?'Inspection finished. The photos are in the case.':'The new case appears here when the office schedules it.'}</p>`}</div><div class="fn"><p><b>The assessor’s phone.</b> He sees only today’s work. Each photo goes directly to the right case, so nobody has to sort files in the evening.</p><p><b>Status:</b> this screen is designed, and not coded yet in the real system.</p></div>`;
+ $('fa').querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{S.shots[b.dataset.s]=!S.shots[b.dataset.s];draw()});if($('fi'))$('fi').onclick=()=>{S.shots.done=1;S.office=2;log('field app: 6 photos attached to '+S.c.ref,'ok');tab('db')}}
+function tab(t){S.tab=t;draw()}
+function draw(){$('ch').innerHTML=S.msgs.map(([k,t])=>`<p class="${k}">${esc(t)}</p>`).join('');$('ch').scrollTop=1e6;$('in').innerHTML=inputs();const i=STATES.indexOf(S.st);$('stp').textContent=S.st==='submitted'?'Case sent':`Step ${Math.min(6,i+1)} of 6`;
+ $('in').querySelectorAll('[data-v]').forEach(b=>b.onclick=()=>send(JSON.parse(b.dataset.v),b.dataset.t));if($('fr'))$('fr').onsubmit=e=>{e.preventDefault();const v=$('tx').value.trim();if(v)send(v.slice(0,300),v.slice(0,300))};if($('fd'))$('fd').onsubmit=e=>{e.preventDefault();send([$('f1').value,$('f2').value,$('f3').value],[$('f1').value,$('f2').value,$('f3').value].join(', '))};if($('see'))$('see').onclick=()=>{tab('db');$('db').scrollIntoView({behavior:'smooth',block:'center'})};
+ $('db').hidden=S.tab!=='db';$('fa').hidden=S.tab!=='fa';$('t1').setAttribute('aria-selected',S.tab==='db');$('t2').setAttribute('aria-selected',S.tab==='fa');dash();field();
+ $('b1').disabled=!S.last;$('b2').setAttribute('aria-pressed',ai==='bad');$('b3').setAttribute('aria-pressed',ai==='slow');$('lg').innerHTML=S.log.map(([t,k])=>`<li class="${k}">${esc(t)}</li>`).join('')||'<li>Waiting for the first message.</li>'}
+const mode=m=>{ai=ai===m?'ok':m;if(S.c)S.msgs.push(['sys','This applies to the first message. Press “Start again” to see it.']);draw()};
+const start=()=>{S=fresh();ask.incident();draw()};
+$('t1').onclick=()=>tab('db');$('t2').onclick=()=>tab('fa');$('rs').onclick=start;$('b1').onclick=()=>S.last&&process(S.last);$('b2').onclick=()=>mode('bad');$('b3').onclick=()=>mode('slow');
+start();
+}
+</script>
+</body>
+</html>
