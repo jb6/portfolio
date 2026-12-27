@@ -10,13 +10,11 @@
 <body data-page="projects">
 <header class="nav">
   <div class="wrap nav-inner">
-    <a class="name brand-lockup" href="index.html"><span class="brand-name">Joyce Bessis</span><img class="header-logo" src="assets/jy6-logo-purple.png" alt="JY6 logo"></a>
+    <a class="name brand-lockup" href="index.html"><span class="brand-name">Joyce Bessis</span></a>
     <nav class="menu" id="primary-menu" aria-label="Primary">
       <a href="index.html" data-nav="home">Home</a>
       <a href="projects.html" data-nav="projects">Projects</a>
       <a href="experience.html" data-nav="experience">Experience</a>
-      <a href="skills.html" data-nav="skills">Skills</a>
-      <a href="creative-lab.html" data-nav="creative">Creative Lab</a>
     </nav>
     <div class="nav-right">
       <button class="mobile-toggle" type="button" aria-label="Open navigation" aria-controls="primary-menu" aria-expanded="false">
@@ -26,41 +24,24 @@
   </div>
 </header>
 <main>
-
-<section class="page-hero pro-hero"><div class="wrap pro-hero-grid">
-  <div><div class="kicker">Projects</div><h1>Production-minded AI,<br>one system at a time.</h1></div>
-  <p>I’m building a focused portfolio around the parts of AI engineering that matter in production: reliable workflows, structured outputs, evaluation, safety, observability and human oversight.</p>
-</div></section>
-
-<section class="pro-section"><div class="wrap">
-  <div class="pro-section-head"><div><div class="kicker">Flagship · in progress</div><h2>Real workflow, real constraints.</h2></div><p>One project is being built end-to-end first. The rest of the portfolio is intentionally staged so every project adds a different production skill.</p></div>
-  <a class="flagship-card" href="shami.html">
-    <div class="flagship-copy"><span class="status-pill status-live">In progress</span><h3>WhatsApp AI Intake System</h3><p>A vehicle-appraisal intake workflow that combines structured fields, free-text understanding, validation, media collection, PostgreSQL, human review and 89 automated tests. With real screens and the engineering problems behind them.</p><div class="tag-row"><span class="tag">FastAPI</span><span class="tag">PostgreSQL</span><span class="tag">State machine</span><span class="tag">Structured outputs</span><span class="tag">Human-in-the-loop</span></div><span class="project-open">Read the case study →</span></div>
-    <div class="flagship-proof"><div><small>Customer layer</small><strong>Structured + unstructured intake</strong></div><div><small>AI layer</small><strong>Schema-constrained enrichment</strong></div><div><small>Operations</small><strong>Dashboard + human review</strong></div></div>
-  </a>
-  <p style="margin:20px 0 0"><a class="outline-btn" href="shami-demo.html">Try the live demo: WhatsApp, dashboard, field app <span>→</span></a></p>
-</div></section>
-
-<section class="pro-section pro-section-muted"><div class="wrap">
-  <div class="pro-section-head"><div><div class="kicker">Building next</div><h2>Projects designed to prove specific skills.</h2></div><p>No filler demos. Each lab is scoped around a production capability I want to test, measure and document.</p></div>
-  <div class="pro-project-grid">
-    <a class="pro-project-card" href="llm-evaluation.html"><span class="status-pill">Planned</span><h3>LLM Evaluation Lab</h3><p>Golden sets, LLM-as-judge, structured-output checks, prompt/model comparisons and failure taxonomy.</p><div class="mini-proof">Proves → measurable AI quality</div></a>
-    <a class="pro-project-card" href="red-team.html"><span class="status-pill">Planned</span><h3>AI Red Team Lab</h3><p>Prompt injection, tool abuse, data leakage, multilingual attacks and regression testing for guardrails.</p><div class="mini-proof">Proves → AI safety & adversarial testing</div></a>
-    <a class="pro-project-card" href="agentic-ai.html"><span class="status-pill">Planned</span><h3>Agentic AI / MCP Sandbox</h3><p>Tool use, approval gates, state, retries and recovery for a constrained agent workflow.</p><div class="mini-proof">Proves → agent reliability & orchestration</div></a>
-  </div>
-</div></section>
-
-<section class="pro-section"><div class="wrap">
-  <div class="pro-section-head"><div><div class="kicker">Roadmap</div><h2>After the core portfolio.</h2></div><p>These come later, after the first projects have real demos and evidence.</p></div>
-  <div class="roadmap-row">
-    <a href="production-rag.html"><strong>Production RAG System</strong><span>Grounding, retrieval quality, citations and evals →</span></a>
-    <a href="reliability-lab.html"><strong>AI Reliability / Failure Lab</strong><span>Timeouts, duplicates, retries, invalid outputs and recovery →</span></a>
-  </div>
-</div></section>
+<section class="page-hero pro-hero"><div class="wrap"><div class="kicker">Projects</div><h1>What I designed and built</h1></div></section>
+  <section class="hp wide"><div class="wrap">
+    <div class="hp-copy"><div class="hp-k"><span>B2B</span>Working prototype</div><h2>Shami</h2><p class="hp-tag">An AI assistant for car assessors, from the accident to the closed case</p><p>An agent asks for the details on WhatsApp, a dashboard organizes the case, and a person approves every step.</p><div class="lks"><a class="btn-d" href="shami-demo.html">Try the demo</a><a class="hp-link" href="shami.html">Read the case study →</a></div></div>
+    <img class="hp-m" src="assets/shami-dashboard.jpg" alt="The Shami office dashboard, with sample data" loading="lazy"><img class="hp-d" src="assets/home-shami.jpg" alt="The WhatsApp agent, the office dashboard and the assessor app, with sample data" loading="lazy">
+  </div></section>
+  <section class="hp"><div class="wrap">
+    <div class="hp-copy"><div class="hp-k"><span>B2B</span>Open source</div><h2>Multilingual RAG</h2><p class="hp-tag">An assistant that answers questions about a company’s documents</p><p>It finds the right passage first. Then the LLM answers only from it, and shows its source. In Hebrew, French and English.</p><div class="lks"><a class="btn-d" href="rag-demo.html">Try the demo</a><a class="hp-link" href="https://github.com/jb6/multilingual-rag" target=_blank rel=noopener>See the code →</a></div></div>
+    <img src="assets/home-rag.jpg" alt="A question, the passage found in the employee handbook, and the answer with its source" loading="lazy">
+  </div></section>
+  <section class="hp flip"><div class="wrap">
+    <div class="hp-copy"><div class="hp-k"><span>B2C today, B2B next</span></div><h2>Magic Quest</h2><p class="hp-tag">The educational program of a specific class level becomes a game</p><p>It trains the child, and identifies the exact academic weaknesses. On computer and phone.</p><div class="lks"><a class="btn-d" href="magic-quest-demo.html">Try the demo</a><a class="hp-link" href="magic-quest.html">See the project →</a></div></div>
+    <img src="assets/home-mq.jpg" alt="Three screens of the game: choose a hero, explore the map, win the secret puzzle" loading="lazy">
+  </div></section>
+  <section class="hp-more"><div class="wrap"><div><b>Client work: Sarah Landau-Mintz</b><p>The website of a Paris sculptor, painter and writer, with a book shop.</p></div><a class="hp-link" href="https://sarahlandaumintz.com" target=_blank rel=noopener>Visit the site →</a></div></section>
 </main>
 <footer class="footer"><div class="wrap footer-in">
   <span>© 2026 Joyce Bessis · <a href="https://github.com/jb6" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:joyce.bessis@gmail.com">Email</a></span>
-  <span>Independent Applied AI Engineer · AI systems · Evaluation · Reliability</span>
+  <span>AI Product Builder, Computer Engineer</span>
 </div></footer>
 <script src="script.js"></script>
 </body></html>
