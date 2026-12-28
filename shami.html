@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Case study: Shami, case management for a vehicle appraisal firm. Missed calls become WhatsApp intakes, the assessor opens cases in a field app, and everything stays on one Case ID until the report and the case are closed.">
+  <meta name="description" content="Case study: Shami, case management for a vehicle appraisal firm. Missed calls become WhatsApp intakes, the appraiser opens cases in a field app, and everything stays on one Case ID until the report and the case are closed.">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#070913">
   <title>Shami — Case Management for Vehicle Appraisal — Joyce Bessis</title>
@@ -170,7 +170,7 @@
         <a class="lab-back" href="projects.html">← Projects</a>
         <div class="kicker">Case study · V1 in progress</div>
         <h1>Shami.<br>From first call to closed report, <em>one case.</em></h1>
-        <p>Case management for a vehicle appraisal firm. Shami doesn't replace the assessor: it connects the business phone line, WhatsApp, the assessor's field app, the office and the existing tools around a single Case ID.</p><div class="lks"><a class="btn-d" href="shami-demo.html">Try the demo</a></div>
+        <p>Case management for a vehicle appraisal firm. Shami doesn't replace the appraiser: it connects the business phone line, WhatsApp, the appraiser's field app, the office and the existing tools around a single Case ID.</p><div class="lks"><a class="btn-d" href="shami-demo.html">Try the demo</a></div>
         
         <div class="shami13-tags"><span>Product discovery</span><span>FastAPI</span><span>PostgreSQL</span><span>WhatsApp Business</span><span>Field app</span><span>Structured LLM output</span><span>89 automated tests</span></div>
       </div>
@@ -178,7 +178,7 @@
       <div class="shami13-phone-stage">
         <div class="s15-switch" role="group" aria-label="Choose a surface">
           <button type="button" data-view="wa" aria-pressed="true">Client · WhatsApp</button>
-          <button type="button" data-view="field" aria-pressed="false">Assessor · Field app</button>
+          <button type="button" data-view="field" aria-pressed="false">Appraiser · Field app</button>
         </div>
         <div class="shami13-phone s15-phone" data-view="wa">
           <div class="shami13-island"></div>
@@ -190,7 +190,7 @@
             </div>
             <div class="shami13-appbar s15-bar-field">
               <div class="shami13-avatar">✓</div>
-              <div><strong>Field app</strong><small>Assessor · today</small></div>
+              <div><strong>Field app</strong><small>Appraiser · today</small></div>
               <span>•••</span>
             </div>
             <div class="shami13-chat">
@@ -200,7 +200,7 @@
               <div class="shami13-bubble user short">Daniel Karman</div>
               <div class="shami13-bubble bot short">Plate number?</div>
               <div class="shami13-bubble user short">26-014-77</div>
-              <div class="shami13-bubble bot">✓ Case opened · SH-2026-0142. The assessor will call you back shortly.</div>
+              <div class="shami13-bubble bot">✓ Case opened · SH-2026-0142. The appraiser will call you back shortly.</div>
             </div>
             <div class="shami13-compose">Message… <span>↑</span></div>
             <div class="s15-field">
@@ -219,7 +219,7 @@
   <!-- FACTS -->
   <div class="wrap s15-facts" aria-label="Project facts">
     <div><span class="s15-ico">◇</span><div><b>My role</b><small>Discovery, spec, UX, architecture, build</small></div></div>
-    <div><span class="s15-ico">◎</span><div><b>Users</b><small>Clients, assessor, office</small></div></div>
+    <div><span class="s15-ico">◎</span><div><b>Users</b><small>Clients, appraiser, office</small></div></div>
     <div><span class="s15-ico">▦</span><div><b>Stack</b><small>Python · FastAPI · PostgreSQL · WhatsApp</small></div></div>
     <div><span class="s15-ico">↻</span><div><b>Status</b><small>V1 in progress, since Sept 2026</small></div></div>
   </div>
@@ -228,12 +228,12 @@
   <section class="s15-sec">
     <div class="wrap">
       <div class="s15-head">
-        <div><div class="kicker">What works today</div><h2>Real screens, from the running system.</h2></div>
-        <p>The WhatsApp engine runs end to end in a simulator, and every message appears in the office dashboard. The interface is in Hebrew, right to left. All names, cars and documents shown are sample data.</p>
+        <div><div class="kicker">The product</div><h2>Three screens, one case.</h2></div>
+        <p>The real interface is in Hebrew. These are its screens in English, with sample data. The WhatsApp engine runs end to end in a simulator, and every message appears in the office dashboard. The app for appraisers is designed, and not coded yet.</p>
       </div>
       <div class="rl-grid">
-        <figure><a href="assets/shami-dashboard.jpg"><img src="assets/shami-dashboard.jpg" width="1800" height="1200" loading="lazy" alt="Office dashboard: eight work queues, six counters, a list of cases, and one open case with client, vehicle, event, photos and report steps"></a><figcaption>Office dashboard. Eight work queues on the right, the open case in the middle: client, vehicle, event, photos, what is missing, and the four steps of the report.</figcaption></figure>
-        <figure class="ph"><img src="assets/shami-whatsapp.jpg" width="590" height="1217" loading="lazy" alt="WhatsApp conversation: the client writes what happened, and the assistant asks which insurance to use"><figcaption>The client tells the story in one message. The next question is “which insurance?”, never “whose fault?”.</figcaption></figure>
+        <figure><a href="shami-demo.html"><img src="assets/p/db.webp" width="1700" height="1121" loading="lazy" alt="Office dashboard in English: queues, counters, a list of cases, and one open case with client, car, event and photos"></a><figcaption>The office dashboard: the work queues on the left, and the open case with its client, car, photos and missing documents.</figcaption></figure>
+        <div class="tw3"><figure><img src="assets/p/wa.webp" width="557" height="1250" alt="WhatsApp conversation that ends with a case number"><figcaption>The client, on WhatsApp</figcaption></figure><figure><img src="assets/p/app2.webp" width="627" height="1321" alt="App for appraisers: the photo list of an inspection"><figcaption>The appraiser’s app</figcaption></figure></div>
       </div>
       <div class="rl-facts">
         <div class="s15-card"><b>16</b><small>explicit conversation states</small></div>
@@ -267,13 +267,13 @@
     <div class="wrap">
       <div class="s15-head">
         <div><div class="kicker">The problem</div><h2>Missed calls, scattered files, no single source of truth.</h2></div>
-        <p>A call the assessor couldn't take was often a lost request. Client details, photos, documents and report status lived in different places. I mapped the full lifecycle with the firm's owner, then closed every open decision with him in a written questionnaire before building.</p>
+        <p>A call the appraiser couldn't take was often a lost request. Client details, photos, documents and report status lived in different places. I mapped the full lifecycle with the firm's owner, then closed every open decision with him in a written questionnaire before building.</p>
       </div>
       <div class="s15-merge">
         <div class="s15-entries">
           <div class="s15-card"><span class="s15-ico">☏</span><div><h3>Missed call → WhatsApp</h3><p>An unanswered call to the business number triggers a short WhatsApp intake.</p></div></div>
-          <div class="s15-card"><span class="s15-ico">＋</span><div><h3>Answered call → New Case</h3><p>The assessor opens the case directly in his app while talking to the client.</p></div></div>
-          <div class="s15-card"><span class="s15-ico">⌖</span><div><h3>On site → match or create</h3><p>Shami suggests an open case by plate or phone; the assessor confirms or creates one.</p></div></div>
+          <div class="s15-card"><span class="s15-ico">＋</span><div><h3>Answered call → New Case</h3><p>The appraiser opens the case directly in his app while talking to the client.</p></div></div>
+          <div class="s15-card"><span class="s15-ico">⌖</span><div><h3>On site → match or create</h3><p>Shami suggests an open case by plate or phone; the appraiser confirms or creates one.</p></div></div>
         </div>
         <div class="s15-wire" aria-hidden="true">
           <svg viewBox="0 0 70 300" preserveAspectRatio="none"><path d="M0 50 C40 50 30 150 70 150 M0 150 L70 150 M0 250 C40 250 30 150 70 150" fill="none" stroke="#8f67e8" stroke-width="1.5" vector-effect="non-scaling-stroke" opacity=".8"/></svg>
@@ -300,9 +300,9 @@
         <div class="s15-card"><span class="num">01</span><span class="own c">Client</span><h3>First contact</h3><p>Call or WhatsApp.</p></div>
         <div class="s15-card"><span class="num">02</span><span class="own a">Shami</span><h3>Short intake</h3><p>Name, phone, plate, date, description.</p></div>
         <div class="s15-card"><span class="num">03</span><span class="own a">Shami</span><h3>Case ID</h3><p>Case opened, client notified.</p></div>
-        <div class="s15-card"><span class="num">04</span><span class="own s">Assessor</span><h3>Schedule</h3><p>Calls the client back.</p></div>
-        <div class="s15-card"><span class="num">05</span><span class="own s">Assessor</span><h3>Inspect</h3><p>Photo checklist, voice note.</p></div>
-        <div class="s15-card"><span class="num">06</span><span class="own s">Assessor</span><h3>Report</h3><p>In the existing appraisal software.</p></div>
+        <div class="s15-card"><span class="num">04</span><span class="own s">Appraiser</span><h3>Schedule</h3><p>Calls the client back.</p></div>
+        <div class="s15-card"><span class="num">05</span><span class="own s">Appraiser</span><h3>Inspect</h3><p>Photo checklist, voice note.</p></div>
+        <div class="s15-card"><span class="num">06</span><span class="own s">Appraiser</span><h3>Report</h3><p>In the existing appraisal software.</p></div>
         <div class="s15-card"><span class="num">07</span><span class="own o">Office</span><h3>Send &amp; close</h3><p>Sent, documented, then closed.</p></div>
       </div>
       <div class="s15-note"><strong>"Report closed" and "case closed" are two different events.</strong> Closing the report is an explicit human action; the case closes only when its closing conditions are met. A PDF landing in Dropbox never closes anything by itself.</div>
@@ -330,7 +330,7 @@
           <span class="s15-label">Left out on purpose</span>
           <ul class="s15-list out">
             <li><i>–</i><span>Replacing the report software<small>Shami tracks the report status and stores the PDF.</small></span></li>
-            <li><i>–</i><span>Automatic case merging<small>Matches are suggested; the assessor decides.</small></span></li>
+            <li><i>–</i><span>Automatic case merging<small>Matches are suggested; the appraiser decides.</small></span></li>
             <li><i>–</i><span>Driver's licence and mandatory email<small>Not needed to start; email is asked only if the client wants a copy of the report.</small></span></li>
             <li><i>–</i><span>Multi-firm platform<small>One firm first; the data model is ready to grow.</small></span></li>
           </ul>
@@ -354,7 +354,7 @@
       <div class="s15-arch">
         <div class="s15-card"><span class="s15-label">Channels</span>
           <div class="s15-layer"><b>Business number + WhatsApp</b><small>Missed-call trigger, Cloud API webhooks</small></div>
-          <div class="s15-layer"><b>Assessor field app</b><small>New Case, plate scan, inspection</small></div>
+          <div class="s15-layer"><b>Appraiser field app</b><small>New Case, plate scan, inspection</small></div>
           <div class="s15-layer"><b>Office dashboard</b><small>Queues, case detail, sending</small></div>
         </div>
         <div class="s15-arrow" aria-hidden="true">→</div>
@@ -386,7 +386,7 @@
         <div class="s15-node done"><small>Done</small><b>Product design</b><p>Lifecycle, three surfaces, interactive prototype.</p></div>
         <div class="s15-node done"><small>Done</small><b>WhatsApp engine</b><p>Full conversation in a simulator, 89 tests.</p></div>
         <div class="s15-node now"><small>In progress</small><b>Office dashboard</b><p>Queues, case page and status actions work. Notes and editing are next.</p></div>
-        <div class="s15-node"><small>Next</small><b>Real WhatsApp number</b><p>Then the assessor’s field app, designed but not coded.</p></div>
+        <div class="s15-node"><small>Next</small><b>Real WhatsApp number</b><p>Then the appraiser’s field app, designed but not coded.</p></div>
         <div class="s15-node"><small>Then</small><b>Real cases</b><p>Daily use at the firm, measured and improved.</p></div>
       </div>
       <div class="s15-metrics">
