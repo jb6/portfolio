@@ -13,10 +13,24 @@
   // words that only make sense together, for the two libraries
   const PHRASE = /\b(screen time|sitting time|daily steps|strength training|blood pressure|heart disease|cognitive decline|brain aging|intermittent fasting|mediterranean diet|polycystic ovary syndrome|mental health|back pain)\b/g;
   const terms = (q) => { const l = [], rest = clean(q).replace(PHRASE, (m) => { l.push(m); return ' '; }).split(' ').filter(Boolean); return [...l, ...rest]; };
+  // a subject has many names. Each line: the groups of words that must all be there, and in each group one name is enough
+  const KIDS = 'children|child|adolescents|teenagers|toddlers|preschool|infants|youth', SPORT = 'exercise|physical activity|sport';
+  const NAMES = {
+    'sleep duration': ['sleep duration|short sleep|long sleep|hours of sleep|sleep deprivation|insufficient sleep'], insomnia: ['insomnia|sleeplessness'], nap: ['nap|naps|napping|siesta'], 'sleep depression': ['sleep|insomnia', 'depression|depressive|mood'],
+    'stress reduction': ['stress reduction|stress management|reduce stress|relaxation'], meditation: ['meditation|mindfulness'], 'anxiety exercise': ['anxiety', SPORT], 'nature mental health': ['green space|nature exposure|natural environment|forest bathing|urban nature|nature-based', 'mental health|well-being|wellbeing|depression|stress'],
+    'mediterranean diet': ['mediterranean diet|mediterranean dietary'], 'intermittent fasting': ['intermittent fasting|time-restricted eating|time-restricted feeding|alternate-day fasting'], 'ultra-processed food': ['ultra-processed|ultraprocessed'], coffee: ['coffee|caffeine'],
+    'daily steps': ['daily steps|step count|steps per day|steps/day|daily step'], 'strength training': ['strength training|resistance training|resistance exercise|weight training'], 'walking health': ['walking', 'health|mortality|cardiovascular|well-being'], 'sitting time': ['sitting time|sedentary time|sedentary behavior|sedentary behaviour|prolonged sitting'],
+    'blood pressure lifestyle': ['blood pressure|hypertension', 'lifestyle|diet|exercise|physical activity|weight loss'], 'heart disease prevention': ['heart disease|cardiovascular disease|coronary', 'prevention|preventive|prevent'], 'salt intake': ['salt intake|sodium intake|dietary sodium|dietary salt|salt reduction|sodium reduction'], 'cholesterol diet': ['cholesterol', 'diet|dietary|nutrition'],
+    'dementia prevention': ['dementia|alzheimer', 'prevention|preventive|prevent|risk factors|risk reduction'], 'exercise cognition': [SPORT, 'cognition|cognitive|memory'], 'cognitive decline': ['cognitive decline|cognitive impairment'], 'brain aging': ['brain aging|brain ageing|aging brain|ageing brain'],
+    menopause: ['menopause|menopausal|postmenopausal'], endometriosis: ['endometriosis'], 'pregnancy exercise': ['pregnancy|pregnant|prenatal', SPORT], 'polycystic ovary syndrome': ['polycystic ovary syndrome|polycystic ovarian syndrome|PCOS'],
+    'screen time children': ['screen time|screen exposure|screen use|screen media|screen viewing|digital media|television viewing|smartphone use|tablet use|social media use|video games', KIDS], 'children sleep': ['sleep', KIDS], 'childhood obesity': ['childhood obesity|pediatric obesity|obesity|overweight', KIDS], breastfeeding: ['breastfeeding|breast feeding|breast-feeding|breastfed'],
+  };
+  const groups = (q) => (NAMES[clean(q)] || terms(q)).map((g) => g.split('|'));
+  const word = (w) => (/[^\p{L}\p{N}]/u.test(w) ? '"' + w + '"' : w);
   const today = () => new Date().toISOString().slice(0, 10);
-  const alex = (q, place, tail) => `https://api.openalex.org/works?filter=title.search:${encodeURIComponent(terms(q).map((t) => (t.includes(' ') ? '"' + t + '"' : t)).join(' '))},primary_topic.field.id:${FIELDS},type:article,publication_year:1900-${new Date().getFullYear()}${place !== 'world' ? ',authorships.countries:' + PLACES[place][0] : ''}${tail}`;
+  const alex = (q, place, tail, wide) => `https://api.openalex.org/works?filter=${wide ? 'title_and_abstract' : 'title'}.search:${encodeURIComponent(groups(q).map((g) => '(' + g.map(word).join(' OR ') + ')').join(' AND '))},primary_topic.field.id:${FIELDS},type:article,publication_year:1900-${new Date().getFullYear()}${place !== 'world' ? ',authorships.countries:' + PLACES[place][0] : ''}${tail}`;
   const STRONG = '(PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Randomized Controlled Trial" OR PUB_TYPE:"Systematic Review")';
-  const pmc = (q, place, strong, n) => 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=' + (n > 1 ? 'core' : 'idlist') + '&pageSize=' + n + '&query=' + encodeURIComponent(terms(q).map((w) => 'TITLE:"' + w + '"').join(' AND ') + (place !== 'world' ? ' AND AFF:"' + PLACES[place][1] + '"' : '') + ' AND HAS_ABSTRACT:y AND SRC:MED' + (strong ? ' AND ' + STRONG : '') + ' NOT PUB_TYPE:"Retracted Publication" AND FIRST_PDATE:[1900-01-01 TO ' + today() + '] sort_date:y');
+  const pmc = (q, place, n) => 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=' + (n > 1 ? 'core' : 'idlist') + '&pageSize=' + n + '&query=' + encodeURIComponent(groups(q).map((g) => (n > 1 ? 'TITLE' : 'TITLE_ABS') + ':(' + g.map((w) => '"' + w + '"').join(' OR ') + ')').join(' AND ') + (place !== 'world' ? ' AND AFF:"' + PLACES[place][1] + '"' : '') + ' AND HAS_ABSTRACT:y AND SRC:MED' + ' AND ' + STRONG + ' NOT PUB_TYPE:"Retracted Publication" AND FIRST_PDATE:[1900-01-01 TO ' + today() + '] sort_date:y');
   const plain = (s) => String(s || '').replace(/<\/?[a-z][^>]*>/gi, ' ').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/<\/?[a-z][^>]*>/gi, '').replace(/\s+([,.;:)])/g, '$1').replace(/\s+/g, ' ').trim();
   const MORE = /(stud(y|ies)|research|trials?|work|investigations?)\b.{0,60}\b(needed|required|warranted|necessary)|should be (incorporated|conducted|investigated)|support the need for/i;
   // the authors' own conclusion, never rewritten: the section "Conclusion", or the sentence that concludes
@@ -39,14 +53,16 @@
   const one = (r) => ({ t: calm(plain(r.title).replace(/\.$/, '')), y: +r.publication_year || 0, c: +r.cited_by_count || 0, u: doi(r.doi) });
   // the two libraries are independent. If one doesn't answer, the other part is still given, and "no" says what is missing
   async function load(q, place, get, skip) {
-    const pick = '&select=title,publication_year,cited_by_count,doi', all = (l) => Promise.all(l.map(get)).catch((e) => e);
-    const [A, B] = await Promise.all([skip ? new Error('not asked today') : all([alex(q, place, '&group_by=publication_year'), alex(q, place, '&sort=cited_by_count:desc&per_page=50' + pick), alex(q, place, ',cited_by_count:>9&sort=publication_date&per_page=10' + pick)]), all([pmc(q, place, 1, 15), pmc(q, place, 0, 1)])]);
+    const pick = '&select=title,publication_year,cited_by_count,doi', all = (l) => Promise.all(l.map(get)).catch((e) => e), rest = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    // a search with many names is heavy for OpenAlex: one per second, and one more try if it asks to wait
+    const calmly = async (l) => { const o = []; try { for (const u of l) { if (o.length) await rest(1150); o.push(await get(u).catch(async (e) => { if (!/429/.test(e.message)) throw e; await rest(1800); return get(u); })); } return o; } catch (e) { return e; } };
+    const [A, B] = await Promise.all([skip ? new Error('not asked today') : calmly([alex(q, place, '&group_by=publication_year', 1), alex(q, place, '&sort=cited_by_count:desc&per_page=50' + pick), alex(q, place, ',cited_by_count:>9&sort=publication_date&per_page=10' + pick)]), all([pmc(q, place, 25), pmc(q, place, 1)])]);
     const a = A instanceof Error, b = B instanceof Error; if (a && b) throw B;
     const [years, top, first] = a ? [{}, {}, {}] : A, [strong, any] = b ? [{}, {}] : B;
     const Y = (years.group_by || []).map((g) => [+g.key, g.count]).filter((g) => g[0] >= 1900).sort((a, b) => a[0] - b[0]);
     const old = (first.results || []).map(one).filter((t) => !HARD.test(t.t))[0] || null;
     const list = ((strong.resultList || {}).result || []).map((r) => ({ t: plain(r.title).replace(/\.$/, ''), d: r.firstPublicationDate || '', j: ((r.journalInfo || {}).journal || {}).title || '', p: land(r.affiliation), k: KIND((r.pubTypeList || {}).pubType), x: conclusion(r.abstractText), u: r.doi ? doi(r.doi) : 'https://europepmc.org/article/MED/' + encodeURIComponent(r.id) })).filter((r) => r.x && r.d <= today() && !HARD.test(r.t) && !/protocol/i.test(r.t) && !/^(the )?(objective|aim)s?\b|\bwill (provide|assess|evaluate|examine|determine|help|be)\b/i.test(r.x) && !MORE.test(r.x)).slice(0, 5);
-    return { q: clean(q), place, at: new Date().toISOString(), n: Y.reduce((a, g) => a + g[1], 0), Y, first: old, turn: turns((top.results || []).map(one).filter((t) => !HARD.test(t.t)), old), strong: strong.hitCount || 0, all: any.hitCount || 0, list, ...(a ? { no: 'years' } : b ? { no: 'studies' } : {}) };
+    return { q: clean(q), place, at: new Date().toISOString(), n: Y.reduce((a, g) => a + g[1], 0), Y, first: old, turn: turns((top.results || []).map(one).filter((t) => !HARD.test(t.t)), old), strong: any.hitCount || 0, all: strong.hitCount || 0, list, ...(a ? { no: 'years' } : b ? { no: 'studies' } : {}) };
   }
   function merge(r, old) {
     if (!r.no || !old) return r; const { no, ...n } = r;
@@ -54,7 +70,7 @@
   }
   // turning points: the most cited study of each period, so that the whole story is covered
   function turns(T, first) {
-    const o = []; for (const t of T) { if (!t.u || (first && t.u === first.u) || o.some((x) => Math.abs(x.y - t.y) < 5)) continue; o.push(t); if (o.length === 5) break; }
+    const o = []; for (const t of T) { if (!t.u || t.c < 20 || (first && t.u === first.u) || o.some((x) => Math.abs(x.y - t.y) < 5)) continue; o.push(t); if (o.length === 5) break; }
     return o.sort((a, b) => a.y - b.y);
   }
   return { SECTIONS, PLACES, load, merge, clean, conclusion, turns, land };
