@@ -29,16 +29,24 @@
   const land = (s) => plain((String(s || '').split(';')[0].replace(/Electronic address.*/i, '').replace(/[.\s]*\S+@\S+/g, '').split(',').pop() || '')).replace(/\.$/, '').slice(0, 40);
   const doi = (d) => { const m = /10\.\d{4,9}\/\S+/.exec(String(d || '')); return m ? 'https://doi.org/' + m[0] : ''; };
   const one = (r) => ({ t: plain(r.title).replace(/\.$/, ''), y: +r.publication_year || 0, c: +r.cited_by_count || 0, u: doi(r.doi) });
-  async function load(q, place, get) {
-    const key = alex, [years, top, first, strong, any] = await Promise.all([get(key(q, place, '&group_by=publication_year')), get(key(q, place, '&sort=cited_by_count:desc&per_page=50&select=title,publication_year,cited_by_count,doi')), get(key(q, place, ',cited_by_count:>9&sort=publication_date&per_page=1&select=title,publication_year,cited_by_count,doi')), get(pmc(q, place, 1, 5)), get(pmc(q, place, 0, 1))]);
+  // the two libraries are independent. If one doesn't answer, the other part is still given, and "no" says what is missing
+  async function load(q, place, get, skip) {
+    const pick = '&select=title,publication_year,cited_by_count,doi', all = (l) => Promise.all(l.map(get)).catch((e) => e);
+    const [A, B] = await Promise.all([skip ? new Error('not asked today') : all([alex(q, place, '&group_by=publication_year'), alex(q, place, '&sort=cited_by_count:desc&per_page=50' + pick), alex(q, place, ',cited_by_count:>9&sort=publication_date&per_page=1' + pick)]), all([pmc(q, place, 1, 5), pmc(q, place, 0, 1)])]);
+    const a = A instanceof Error, b = B instanceof Error; if (a && b) throw B;
+    const [years, top, first] = a ? [{}, {}, {}] : A, [strong, any] = b ? [{}, {}] : B;
     const Y = (years.group_by || []).map((g) => [+g.key, g.count]).filter((g) => g[0] >= 1900).sort((a, b) => a[0] - b[0]);
     const list = ((strong.resultList || {}).result || []).map((r) => ({ t: plain(r.title).replace(/\.$/, ''), d: r.firstPublicationDate || '', j: ((r.journalInfo || {}).journal || {}).title || '', p: land(r.affiliation), k: KIND((r.pubTypeList || {}).pubType), x: conclusion(r.abstractText), u: r.doi ? doi(r.doi) : 'https://europepmc.org/article/MED/' + encodeURIComponent(r.id) })).filter((r) => r.x && r.d <= today());
-    return { q: clean(q), place, at: new Date().toISOString(), n: Y.reduce((a, g) => a + g[1], 0), Y, first: (first.results || []).map(one)[0] || null, turn: turns((top.results || []).map(one), (first.results || []).map(one)[0]), strong: strong.hitCount || 0, all: any.hitCount || 0, list };
+    return { q: clean(q), place, at: new Date().toISOString(), n: Y.reduce((a, g) => a + g[1], 0), Y, first: (first.results || []).map(one)[0] || null, turn: turns((top.results || []).map(one), (first.results || []).map(one)[0]), strong: strong.hitCount || 0, all: any.hitCount || 0, list, ...(a ? { no: 'years' } : b ? { no: 'studies' } : {}) };
+  }
+  function merge(r, old) {
+    if (!r.no || !old) return r; const { no, ...n } = r;
+    return no === 'years' ? { ...n, n: old.n, Y: old.Y, first: old.first, turn: old.turn } : { ...n, strong: old.strong, all: old.all, list: old.list };
   }
   // turning points: the most cited study of each period, so that the whole story is covered
   function turns(T, first) {
     const o = []; for (const t of T) { if (!t.u || (first && t.u === first.u) || o.some((x) => Math.abs(x.y - t.y) < 5)) continue; o.push(t); if (o.length === 5) break; }
     return o.sort((a, b) => a.y - b.y);
   }
-  return { SECTIONS, PLACES, load, clean, conclusion, turns, land };
+  return { SECTIONS, PLACES, load, merge, clean, conclusion, turns, land };
 });
