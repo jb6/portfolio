@@ -1,13 +1,16 @@
 "use strict";
 const $=s=>document.querySelector(s),E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const PLAY='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4.500v15L20 12z"/></svg>',STOPP='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 4.500h4.200v15H6zM13.800 4.500H18v15h-4.200z"/></svg>';
-let live=false,cur='xid79',M=8,seed=7,files=[],P,J,K=null,u=0,playing=false,raf=0,mine=false,watch=0,tab=0,marks=[],lines=[],cells=[],shown='';
+let live=false,cur='gone',mk='nv',M=8,seed=7,files=[],P,J,K=null,u=0,playing=false,raf=0,mine=false,watch=0,tab=0,marks=[],lines=[],cells=[],shown='';
 const when=d=>{const x=new Date(d);return x.toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})};
 (window.KNOWLEDGE?Promise.resolve(window.KNOWLEDGE):fetch('assets/crash/knowledge.json').then(r=>r.json())).then(k=>{K=index(k);know()}).catch(()=>{K=null;know()});
-$('#ex').innerHTML=SCEN.map(s=>`<button data-id="${s.id}" aria-pressed="false">${s.t}<span>${s.m}</span></button>`).join('');
+$('#ex').innerHTML=SCEN.map(s=>`<button data-id="${s.id}" aria-pressed="false">${s.t}</button>`).join('');
+$('#mk').innerHTML=MAKER.map(m=>`<button data-id="${m.id}" aria-pressed="false"><b>${m.t}</b><span></span></button>`).join('');
 $('#ex').onclick=e=>{const b=e.target.closest('button');if(b){cur=b.dataset.id;seed++;example()}};
+// the same crash on other chips: the place stays the same, only the words of the maker change
+$('#mk').onclick=e=>{const b=e.target.closest('button');if(b){mk=b.dataset.id;example()}};
 $('#sz').onclick=e=>{const b=e.target.closest('button');if(b){M=+b.dataset.n;example()}};
-function example(){stopWatch();mine=live=false;files=scene(cur,seed*17,M).files;read();for(const b of $('#ex').children)b.setAttribute('aria-pressed',b.dataset.id===cur);for(const b of $('#sz').children)b.setAttribute('aria-pressed',+b.dataset.n===M);$('#sz').hidden=false;go()}
+function example(){stopWatch();mine=live=false;files=scene(cur,seed*17,M,8,mk).files;read();for(const b of $('#ex').children)b.setAttribute('aria-pressed',b.dataset.id===cur);for(const m of MAKER){const b=$(`#mk [data-id=${m.id}]`);b.setAttribute('aria-pressed',m.id===mk);b.lastChild.textContent=m.m[cur]||'writes no error'}for(const b of $('#sz').children)b.setAttribute('aria-pressed',+b.dataset.n===M);$('#sz').hidden=false;go()}
 // ---- the time: the long wait is made shorter, so the crash fits in 9 seconds
 function read(){P=parse(files);J=judge(P);build();const c=J.t0,s=J.start,e=P.ev.length?P.ev[P.ev.length-1].t0:c;const a=c??s??e??0,b=Math.max(a+.4,(s??a)+.8);marks=[[0,a-12],[.24,a-.05],[.34,Math.min(a+.05,b)],[.55,b],[1,Math.max(e??b,b+1)+1]];
  lines=[];for(const f of files){let t=null;for(const l of f.text.split(/\r?\n/)){if(!l)continue;const x=T(l);if(x!==null)t=x;if(!/ job: \d+, 0/.test(l))lines.push([(t??0)+f.off,l])}}lines.sort((p,q)=>p[0]-q[0])}
@@ -55,7 +58,7 @@ function go(){cancelAnimationFrame(raf);shown='';u=0;if(still){u=1;playing=false
 $('#pl').onclick=()=>{if(playing){playing=false;paint();return}if(u>=1)return go();playing=true;let last=performance.now();const step=n=>{if(!playing)return;u=Math.min(1,u+(n-last)/21000);last=n;if(u>=1)playing=false;paint();if(playing)requestAnimationFrame(step)};requestAnimationFrame(step)};
 $('#ti').oninput=e=>{playing=false;u=e.target.value/1000;if(u<1)shown=shown==='end'?'':shown;paint()};
 // ---- my logs
-async function take(list,liveOn){const ok=[...list].filter(f=>f.size<=30e6);if(!ok.length)return say('No text log of less than 30 MB');files=await Promise.all(ok.slice(0,512).map(async f=>({name:f.webkitRelativePath||f.name,text:await f.text()})));mine=true;live=!!liveOn;read();if(live&&J.type==='none'&&!J.wait.length)Object.assign(J,{ok:true,name:'No problem so far',why:'All the machines write normal messages. The page reads the folder again every 2 seconds.',act:'Nothing. Leave this page open.',proof:[]});for(const b of $('#ex').children)b.setAttribute('aria-pressed','false');$('#sz').hidden=true;if(!P.lines)return say('These files are empty');if(live){playing=false;shown='';u=1;paint()}else{go();say(`${files.length} log${files.length>1?'s':''} read. Nothing left your computer`)}}
+async function take(list,liveOn){const ok=[...list].filter(f=>f.size<=30e6);if(!ok.length)return say('No text log of less than 30 MB');files=await Promise.all(ok.slice(0,512).map(async f=>({name:f.webkitRelativePath||f.name,text:await f.text()})));mine=true;live=!!liveOn;read();if(live&&J.type==='none'&&!J.wait.length)Object.assign(J,{ok:true,name:'No problem so far',why:'All the machines write normal messages. The page reads the folder again every 2 seconds.',act:'Nothing. Leave this page open.',proof:[]});for(const b of document.querySelectorAll('#ex button,#mk button'))b.setAttribute('aria-pressed','false');$('#sz').hidden=true;if(!P.lines)return say('These files are empty');if(live){playing=false;shown='';u=1;paint()}else{go();say(`${files.length} log${files.length>1?'s':''} read. Nothing left your computer`)}}
 // on the public site nobody gives a file. The upload works only when the tool runs on your own computer
 const OPEN=/^(localhost|127\.0\.0\.1)$/.test(location.hostname);if(!OPEN){for(const i of ['#up','#fo'])$(i).disabled=true;$('#fo').hidden=false;$('#fi').remove();$('#off').hidden=false}
 $('#up').onclick=()=>$('#fi').click();if(OPEN)$('#fi').onchange=e=>{stopWatch();take(e.target.files);e.target.value=''};

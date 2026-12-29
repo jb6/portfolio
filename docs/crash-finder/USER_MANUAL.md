@@ -33,16 +33,21 @@ There is nothing to install, and your files are not sent anywhere.
 Move the slider to go back in time.  
 **0 s** is the moment of the first failure.
 
-## The six examples
+## The examples
 
-| Example | What happens | What you learn |
+First choose what happens.  
+Then choose the maker of the chips: NVIDIA, AMD or AWS Trainium.
+
+| What happens | In simple words | What you learn |
 |---|---|---|
-| **A chip disappears** | The computer can’t reach one chip any more | 63 chips complain, and only one has a problem |
-| **A memory error** | The memory inside one chip gives a bad value | The machine must be replaced |
-| **One reset disturbs its neighbours** | One chip is reset, and the chips connected to it stop too | The second error is only a consequence |
-| **The hardware is innocent** | One program is stuck, and its chip is good | Don’t replace the chip |
-| **A false result, no error** | One chip calculates wrong, and says nothing | Compare the results of all the chips |
+| **A chip stops answering** | One chip doesn’t answer any more | 63 chips complain, and only one has a problem |
+| **A memory error** | The memory of one chip gives a bad value | Each maker writes it differently, but it is the same problem |
+| **A wrong result, no error** | One chip calculates wrong, and says nothing | Compare the results of all the chips |
+| **The program is late** | One program is stuck, and its chip is good | Don’t replace the chip |
 | **A machine gives no log** | The guilty machine is silent | The tool says which log to look for |
+
+With AMD, the reset of one chip also stops the chips connected to it.  
+The second error is only a consequence.
 
 Press **1,024 chips** to see the same crash in a big group.
 

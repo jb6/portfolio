@@ -1,0 +1,46 @@
+# Reads two public libraries of health research every day, and prepares the popular subjects of the health page.
+# Two jobs, with separate rights: the one that reads the web can't write here, the one that writes reads no web page.
+name: Update the health research
+on:
+  schedule:
+    - cron: "43 3 * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: node tools/health/daily.js
+        env:
+          OPENALEX_KEY: ${{ secrets.OPENALEX_KEY }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: health
+          path: assets/health/data.json
+          retention-days: 3
+  save:
+    needs: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: health
+          path: new
+      - name: Check the file, then save only this file
+        run: |
+          node tools/health/check_data.js new/data.json
+          cp new/data.json assets/health/data.json
+          git config user.name "Joyce Bessis"
+          git config user.email "6653886+jb6@users.noreply.github.com"
+          git add assets/health/data.json
+          git diff --cached --quiet || (git commit -m "Update the health research" && git pull --rebase && git push)

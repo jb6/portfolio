@@ -125,12 +125,15 @@ Each crash was invented by the program, with a random chip and clocks up to 35 s
 
 | Test | Crashes | Right chip | Right machine only | Likely, not proved | Accused by mistake |
 |---|---|---|---|---|---|
-| Six examples, 64 chips | 1,200 | 1,000, and the missing log named 200 times | 0 | 0 | 0 |
+| Five problems, three makers, 64 to 256 chips | 1,800 | 1,440, and the missing log named 360 times | 0 | 0 | 0 |
 | One line in five lost | 600 | 446 | 67 | 87 | 0 |
 | No kernel log at all | 600 | 200 | 0 | 400 | 0 |
 | Kernel log of the guilty machine missing | 600 | 0 | 0 | 600 | 0 |
 | Clocks that can’t be corrected | 600 | 0 | 0 | 600 | 0 |
 | Two machines without log | 200 | 0 | 0 | 200 | 0 |
+
+The first line was measured again on 29 December 2026, with three makers.  
+The other lines come from the first version of the examples.
 
 - Without the correction of the clocks, the first line in the logs shows the wrong chip in 87 crashes of 600.
 - 1,024 chips and 660 KB of logs are read in less than 0.1 second.
