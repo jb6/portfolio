@@ -1,23 +1,30 @@
 # Inside one chip: specification
 
-Version 2.0, 29 December 2026. Author: Joyce Bessis. Status: working prototype, on a simulated chip.
+Version 2.0, 29 December 2026. Author: Joyce Bessis.  
+Status: working prototype, on a simulated chip.
 
 ## 1. Purpose
 
 Find the cause of the crash of an AI accelerator from its log and a few values, with a written reason for each conclusion.
 
-**The problem.** Different causes give the same last line in the log. A reset, often the first reaction, erases the evidence. The bug then goes to the wrong team.
+**The problem.**  
+Different causes give the same last line in the log.  
+A reset, often the first reaction, erases the evidence.  
+The bug then goes to the wrong team.
 
-**The users.** Firmware, driver and validation engineers, and the people on call for many machines.
+**The users.**  
+Firmware, driver and validation engineers, and the people on call for many machines.
 
 **The goals.**
 
 1. Name one cause only when it is proved.
 2. Ask as few questions as possible.
-3. Only read. Never reset, write or update.
+3. Only read.  
+   Never reset, write or update.
 4. Say “I don’t know” when the values don’t fit.
 
-**Out of scope.** Connecting to a machine, repairing it, and replacing a compiler or a debugger.
+**Out of scope.**  
+Connecting to a machine, repairing it, and replacing a compiler or a debugger.
 
 ## 2. What goes in, what comes out
 
@@ -38,15 +45,28 @@ Find the cause of the crash of an AI accelerator from its log and a few values, 
 
 ## 3. How the investigation works
 
-1. **Read the log.** Search the text for the first known sign: timeout, transfer refused, device not found, device lost, memory error, or wrong result. Some logs also give the last step, or the memory that failed.
-2. **Remove.** Each cause has a list of expected values. If one value is different, the cause is removed.
-3. **Choose the next check.** For each check that is still possible, calculate how well it divides the causes that remain (Shannon entropy, with equal chances for each cause). Take the best one.
+1. **Read the log.**  
+   Search the text for the first known sign: timeout, transfer refused, device not found, device lost, memory error, or wrong result.  
+   Some logs also give the last step, or the memory that failed.
+2. **Remove.**  
+   Each cause has a list of expected values.  
+   If one value is different, the cause is removed.
+3. **Choose the next check.**  
+   For each check that is still possible, calculate how well it divides the causes that remain (Shannon entropy, with equal chances for each cause).  
+   Take the best one.
 4. **Repeat** until one cause is left, no cause is left, or no check can help.
-5. **Ask for the proof.** One cause left isn’t enough. Its own proof must also be read. If not, the answer stays “not proved”.
+5. **Ask for the proof.**  
+   One cause left isn’t enough.  
+   Its own proof must also be read.  
+   If not, the answer stays “not proved”.
 
-**Why rules, and not an AI model?** The same values always give the same answer, and each removed cause has a written reason. The AI model comes after, with the proof in its prompt.
+**Why rules, and not an AI model?**  
+The same values always give the same answer, and each removed cause has a written reason.  
+The AI model comes after, with the proof in its prompt.
 
-**Limit of this method.** It supposes one fault at a time. When a second fault is hidden behind the first, the tool finds it after the first repair.
+**Limit of this method.**  
+It supposes one fault at a time.  
+When a second fault is hidden behind the first, the tool finds it after the first repair.
 
 ## 4. The 18 causes
 
@@ -98,24 +118,27 @@ All the checks only read.
 The model follows one command, from the driver to the result: power, firmware, PCIe link, queue, transfer, calculation, signal, driver, result.
 
 - A fault changes **one physical property** of the model, for example “the interrupt is closed” or “the voltage falls by 0.16 V under load”.
-- The log and the 15 values are consequences of this property. They aren’t written in advance.
+- The log and the 15 values are consequences of this property.  
+  They aren’t written in advance.
 - Small random messages are added to the log, such as a corrected PCIe error, to check that the tool isn’t distracted.
-- Two faults are **not** in the list of the tool: a clock that is too slow, and a signal that was never sent. The right answer is then “not a known failure”.
+- Two faults are **not** in the list of the tool: a clock that is too slow, and a signal that was never sent.  
+  The right answer is then “not a known failure”.
 
 The detective never receives the name of the fault.
 
 ## 7. The 14 dangers in C and C++
 
-The code is read as text, after the comments and the strings are removed. It isn’t compiled.
+The code is read as text, after the comments and the strings are removed.  
+It isn’t compiled.
 
 | # | Danger | Level | The repair |
 |---|---|---|---|
-| 1 | The chip can still write in memory that no longer belongs to this function | Dangerous | Before “return”, stop the transfer and wait until it has really stopped. Or keep the buffer outside the function. |
+| 1 | The chip can still write in memory that no longer belongs to this function | Dangerous | Before “return”, stop the transfer and wait until it has really stopped.<br>Or keep the buffer outside the function. |
 | 2 | This loop can wait forever | Dangerous | Put a time limit, and read the error bit too. |
 | 3 | The index goes one step too far | Dangerous | Use “>=” or “==” with the size, not “>”. |
 | 4 | “Ready” is accepted before looking for an error | Dangerous | Check the error bit first. |
 | 5 | The chip is told “go” before the order is complete | Dangerous | Write all the fields, then a memory barrier, then “ready”. |
-| 6 | This line can erase events that nobody has read | To check | Write only the bit that you treated. Check the rule of this register in its spec. |
+| 6 | This line can erase events that nobody has read | To check | Write only the bit that you treated.<br>Check the rule of this register in its spec. |
 | 7 | The compiler can ignore this change | To check | In C, use an atomic variable. “volatile” alone isn’t enough between two threads. |
 | 8 | This function can sleep inside an interrupt | Dangerous | Only save the event, and do the work later in a thread. |
 | 9 | Two places change the same counter | To check | Use an atomic operation, or block the interrupt during the change. |
@@ -125,7 +148,9 @@ The code is read as text, after the comments and the strings are removed. It isn
 | 13 | A length that comes from the device is used without a check | Dangerous | Compare the length with the size of the buffer before the copy. |
 | 14 | The memory is used without checking that it exists | To check | Check for NULL before the first use. |
 
-The three examples were compiled with GCC 13.3, `-std=c11 -Wall -Wextra`, with no warning. They were run with a simulated device, before and after the repair. In two of them, the option `-O2` hides the mistake.
+The three examples were compiled with GCC 13.3, `-std=c11 -Wall -Wextra`, with no warning.  
+They were run with a simulated device, before and after the repair.  
+In two of them, the option `-O2` hides the mistake.
 
 ## 8. Results
 
@@ -136,7 +161,11 @@ The three examples were compiled with GCC 13.3, `-std=c11 -Wall -Wextra`, with n
 | The two unknown faults | “Not a known failure” |
 | 14 code rules, on one bad and one good example each | 14 dangers found, no false alarm on the good code |
 
-**How to read these numbers.** The model and the detective were written from the same knowledge. The numbers prove that the reasoning is correct. They don’t prove that it finds the cause on a real accelerator. For this, it must be tried on real logs with a known cause.
+**How to read these numbers.**  
+The model and the detective were written from the same knowledge.  
+The numbers prove that the reasoning is correct.  
+They don’t prove that it finds the cause on a real accelerator.  
+For this, it must be tried on real logs with a known cause.
 
 ## 9. Files
 
@@ -151,18 +180,22 @@ The three examples were compiled with GCC 13.3, `-std=c11 -Wall -Wextra`, with n
 | `assets/crash/examples.js` | The three examples, with their real results |
 | `assets/crash/data.js`, `finder.js`, `crash-list.html` | The longer list of 46 failures |
 
-No framework, no server, no external library. To run it on your computer: download the repository, and open `crash-lab.html`.
+No framework, no server, no external library.  
+To run it on your computer: download the repository, and open `crash-lab.html`.
 
 ## 10. How to add a cause
 
 1. In `detective.js`, add a line in `CAUSE`: name, part of the machine, first sign, expected value of each check, proof, team, explanation, repair, test, source.
-2. In `sim.js`, add the fault in `FAULT`. Change one property only.
-3. Open the page. The exam runs again by itself: the new cause must be found, and the wrong accusations must stay at 0.
+2. In `sim.js`, add the fault in `FAULT`.  
+   Change one property only.
+3. Open the page.  
+   The exam runs again by itself: the new cause must be found, and the wrong accusations must stay at 0.
 4. If two causes always have the same values, add a check that separates them.
 
 ## 11. Privacy and safety
 
-- Files are read in the browser. The page doesn’t send them.
+- Files are read in the browser.  
+  The page doesn’t send them.
 - The prompt hides IP addresses, e-mail addresses and machine numbers that start with `i-`.
 - The prompt forbids the AI assistant to invent a register or a delay, and to reset or write without approval.
 

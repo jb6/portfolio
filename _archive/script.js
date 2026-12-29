@@ -22,7 +22,7 @@ document.addEventListener('DOMContentLoaded', () => {
       const message = encodeURIComponent(form.message.value.trim());
       const subject = encodeURIComponent(`Portfolio contact from ${form.name.value.trim() || 'website visitor'}`);
       const body = encodeURIComponent(`Name: ${form.name.value.trim()}\nEmail: ${form.email.value.trim()}\n\n${form.message.value.trim()}`);
-      window.location.href = `mailto:joyce.bessis@gmail.com?subject=${subject}&body=${body}`;
+      window.location.href = 'contact.html';
     });
   }
 

@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Projects by Joyce Bessis that you can try: Shami, Multilingual RAG, Magic Quest and a client website.">
+  <meta name="description" content="Projects by Joyce Bessis that you can try: Crash Finder, Shami, Multilingual RAG and Magic Quest.">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#070913">
-  <title>Projects, Joyce Bessis</title><link rel="stylesheet" href="styles.css?v=20261229h">
+  <title>Projects, Joyce Bessis</title><link rel="stylesheet" href="styles.css?v=20261229m">
 </head>
 <body data-page="projects">
 <header class="nav">
@@ -15,6 +15,7 @@
       <a href="index.html" data-nav="home">Home</a>
       <a href="projects.html" data-nav="projects">Projects</a>
       <a href="experience.html" data-nav="experience">Background</a>
+      <a href="contact.html" data-nav="contact">Contact</a>
     </nav>
     <div class="nav-right">
       <button class="mobile-toggle" type="button" aria-label="Open navigation" aria-controls="primary-menu" aria-expanded="false">
@@ -27,28 +28,29 @@
 <section class="page-hero pro-hero"><div class="wrap"><h1>Projects you can try</h1></div></section>
   <section class="px"><div class="wrap">
     <div class="hd4"><div><p class="st4">For the teams who run AI chips</p><h2>Crash Finder</h2><p class="hp-tag">Which chip failed first?</p></div><div><p>When one AI chip fails, all the others stop and complain. Crash Finder reads the logs of all the machines, corrects their clocks, and finds the first one. It searches the documents of NVIDIA, AMD, AWS, Intel and PyTorch, updated every day.</p><div class="lks"><a class="btn-d" href="crash-finder.html">Try the demo</a><a class="hp-link" href="crash-spec.html">Read the specification</a></div></div></div>
-    <a class="stg b1" href="crash-finder.html"><figure class="w half"><img src="assets/p/cf1.webp?v=20261229h" alt="A wall of chips, with the first failure in red"><figcaption><b>63 chips complain</b>only one has a problem</figcaption></figure><figure class="w half"><img src="assets/p/cf2.webp?v=20261229h" alt="The answer with its proof"><figcaption><b>The answer</b>with the proof, and what to do</figcaption></figure></a>
+    <a class="stg b1" href="crash-finder.html"><figure class="w half"><img src="assets/p/cf1.webp?v=20261229m" alt="A wall of chips, with the first failure in red"><figcaption><b>63 chips complain</b>only one has a problem</figcaption></figure><figure class="w half"><img src="assets/p/cf2.webp?v=20261229m" alt="The answer with its proof"><figcaption><b>The answer</b>with the proof, and what to do</figcaption></figure></a>
     <div class="fx"><p><b>The proof</b>540 hidden faults found out of 540, with two checks on average. No wrong accusation.</p><p><b>The limit</b>The chip is a model. It hasn’t been tried on a real accelerator yet.</p><p><b>My choice</b>Rules, not an AI model: each removed cause has a written reason. The AI comes after, with the proof in its prompt.</p></div>
   </div></section>
   <section class="px"><div class="wrap">
     <div class="hd4"><div><p class="st4">For companies. Working prototype</p><h2>Shami</h2><p class="hp-tag">From the accident to the receipt</p></div><div><p>A car appraiser’s office loses time on calls, photos and missing details. With Shami, the client answers on WhatsApp, the appraiser takes the photos with his app, and the office finds everything in one case.</p><div class="lks"><a class="btn-d" href="shami-demo.html" >Try the demo</a><a class="hp-link" href="shami.html" >Read the case study</a></div></div></div>
-    <a class="stg b1 sh" href="shami-demo.html" ><figure class="f"><img src="assets/p/wa.webp?v=20261229h" alt="The conversation on WhatsApp"><figcaption><b>The client writes</b>on WhatsApp</figcaption></figure><figure class="w"><img src="assets/p/db.webp?v=20261229h" alt="The office dashboard with the new case"><figcaption><b>The office sees the case</b>photos, dates and what is missing</figcaption></figure><figure class="f"><img src="assets/p/app2.webp?v=20261229h" alt="The app for appraisers, during an inspection"><figcaption><b>The appraiser inspects</b>with an app on the phone</figcaption></figure></a>
+    <a class="stg b1 sh" href="shami-demo.html" ><figure class="f"><img src="assets/p/wa.webp?v=20261229m" alt="The conversation on WhatsApp"><figcaption><b>The client writes</b>on WhatsApp</figcaption></figure><figure class="w"><img src="assets/p/db.webp?v=20261229m" alt="The office dashboard with the new case"><figcaption><b>The office sees the case</b>photos, dates and what is missing</figcaption></figure><figure class="f"><img src="assets/p/app2.webp?v=20261229m" alt="The app for appraisers, during an inspection"><figcaption><b>The appraiser inspects</b>with an app on the phone</figcaption></figure></a>
     <div class="fx"><p><b>The proof</b>89 automated tests: a message that arrives twice, an AI that is too slow, two receipts at the same moment.</p><p><b>The limit</b>It’s a working prototype. The app for appraisers is designed, and not coded yet.</p><p><b>My choice</b>A fixed list of 16 steps leads the conversation. The AI only suggests.</p></div>
   </div></section>
   <section class="px"><div class="wrap">
-    <div class="hd4"><div><p class="st4">For companies. Open source</p><h2>Multilingual RAG</h2><p class="hp-tag">It reads for you, and shows the proof</p></div><div><p>“My laptop was stolen, what do I do?” A search bar looks for the word, and opens the wrong page. A chatbot has never read the company’s rules, so it can invent one. This assistant finds the rule, even in another language, answers, and shows the exact passage.</p><div class="lks"><a class="btn-d" href="rag-demo.html" >Try the demo</a><a class="hp-link" href="https://github.com/jb6/multilingual-rag" target="_blank" rel="noopener">See the code</a></div></div></div>
-    <a class="stg b2" href="rag-demo.html" ><figure class="f"><img src="assets/p/rq.webp?v=20261229h" alt="A question about a stolen laptop"><figcaption><b>You ask</b>in your language</figcaption></figure><figure class="w big"><img src="assets/p/rd.webp?v=20261229h" alt="The passage marked in the Hebrew document"><figcaption><b>It shows the proof</b>the exact sentence, in the real document</figcaption></figure></a>
+    <div class="hd4"><div><p class="st4">For everyone</p><h2>Multilingual RAG</h2><p class="hp-tag">One health question, ten countries</p></div><div><p>“Does a walk in the forest calm stress?” Japan, Korea, Germany and Denmark have each studied it. This assistant finds the studies, compares the countries, and says how strong the proof is. You ask in English, French or Hebrew, and you get one small habit to try.</p><div class="lks"><a class="btn-d" href="rag-demo.html" >Try the demo</a></div></div></div>
+    <a class="stg b2" href="rag-demo.html" ><figure class="f"><img src="assets/p/rq.webp?v=20261229m" alt="A question about the forest and stress"><figcaption><b>You ask</b>in your language</figcaption></figure><figure class="w big"><img src="assets/p/rd.webp?v=20261229m" alt="Four studies from Japan, Korea, Germany and Denmark"><figcaption><b>It shows the proof</b>each study, with its country and its size</figcaption></figure></a>
     <div class="fx"><p><b>The proof</b>An exam of 14 questions with known answers. The simple search finds 9 of 12.</p><p><b>The limit</b>It misses 3 questions, when the question and the document are in different languages. The demo shows which ones.</p><p><b>My choice</b>A source that doesn’t exist is removed before the answer is shown.</p></div>
   </div></section>
   <section class="px"><div class="wrap">
     <div class="hd4"><div><p class="st4">For families today, for schools next</p><h2>Magic Quest</h2><p class="hp-tag">The school program becomes a game</p></div><div><p>A mark of 7 out of 10 doesn’t tell a parent what to do. Magic Quest finds the exact point, such as “the 8 times table”, and brings it back until the child understands it.</p><div class="lks"><a class="btn-d" href="magic-quest-demo.html" >Play it</a><a class="hp-link" href="magic-quest.html" >See how it’s built</a></div></div></div>
-    <a class="stg b3" href="magic-quest-demo.html" ><figure class="f"><img src="assets/p/qmap.webp?v=20261229h" alt="The map of the worlds"><figcaption><b>Choose a world</b>on the map</figcaption></figure><figure class="f"><img src="assets/p/qmission.webp?v=20261229h" alt="A question"><figcaption><b>Answer</b>the school’s questions</figcaption></figure><figure class="f"><img src="assets/p/qmega.webp?v=20261229h" alt="A challenge made from the weak points"><figcaption><b>Train</b>on the weak points</figcaption></figure><figure class="f"><img src="assets/p/qpuzzle.webp?v=20261229h" alt="The secret puzzle"><figcaption><b>Win</b>a piece of the puzzle</figcaption></figure></a>
+    <a class="stg b3" href="magic-quest-demo.html" ><figure class="f"><img src="assets/p/qmap.webp?v=20261229m" alt="The map of the worlds"><figcaption><b>Choose a world</b>on the map</figcaption></figure><figure class="f"><img src="assets/p/qmission.webp?v=20261229m" alt="A question"><figcaption><b>Answer</b>the school’s questions</figcaption></figure><figure class="f"><img src="assets/p/qmega.webp?v=20261229m" alt="A challenge made from the weak points"><figcaption><b>Train</b>on the weak points</figcaption></figure><figure class="f"><img src="assets/p/qpuzzle.webp?v=20261229m" alt="The secret puzzle"><figcaption><b>Win</b>a piece of the puzzle</figcaption></figure></a>
     <div class="fx"><p><b>The proof</b>34 worlds, for the programs of three countries. You play the real game, with 6 worlds open.</p><p><b>The limit</b>Each new subject has to be written by hand, with its questions and its rules.</p><p><b>My choice</b>Simple rules, not an AI model: a parent can understand why a question comes back.</p></div>
   </div></section>
 </main>
 <footer class="footer"><div class="wrap footer-in">
-  <span>© 2026 Joyce Bessis · <a href="https://github.com/jb6" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:joyce.bessis@gmail.com">Email</a></span>
+  <span>© 2026 Joyce Bessis · <a href="contact.html">Contact</a></span>
   <span>AI Product Builder, Computer Engineer</span>
 </div></footer>
-<script src="script.js?v=20261229h"></script>
+<script src="lines.js?v=20261229m"></script>
+<script src="script.js?v=20261229m"></script>
 </body></html>
