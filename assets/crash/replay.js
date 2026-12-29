@@ -65,7 +65,7 @@ const fmt=d=>d<1?`${Math.round(d*1000)} ms`:d<120?`${d<10?d.toFixed(1):Math.roun
 // ---- examples: invented crashes, with the real error lines
 // what happens is one choice, whose chips is another one. The judge is the same for all
 const SCEN=[
-{id:'gone',t:'A chip stops answering'},{id:'mem',t:'A memory error'},{id:'sdc',t:'A wrong result, no error'},{id:'late',t:'The program is late'},{id:'nolog',t:'A machine gives no log'}];
+{id:'gone',t:'Language model',m:'Training stopped'},{id:'mem',t:'Image model',m:'Training stopped'},{id:'sdc',t:'Weather forecast',m:'The results became absurd'},{id:'late',t:'Video model',m:'Training stopped'},{id:'nolog',t:'Protein search',m:'Training stopped'}];
 const MAKER=[{id:'nv',t:'NVIDIA',m:{gone:'Xid 79',mem:'Xid 48'}},{id:'amd',t:'AMD',m:{gone:'ring sdma0 timeout',mem:'uncorrectable hardware errors'}},{id:'aws',t:'AWS Trainium',m:{gone:'DMA engine in an abort state',mem:'SRAM_UNCORRECTABLE_ERROR'}}];
 function scene(id,seed,M=8,C=8,mk='nv'){let s=seed*48271%2147483647||1;const r=()=>(s=s*48271%2147483647)/2147483647,ri=n=>Math.floor(r()*n),bh=ri(M),bc=ri(C),t0=Date.UTC(2026,11,28,14,2,11)/1000+r(),B=['1b','43','52','61','9d','c3','d1','df','e1','e7','f1','f5','07','0b','33','3b'],files=[],step=4810+ri(80),seq=182000+ri(900),off=Array.from({length:M},()=>(r()-.5)*70),aws=mk==='aws';
  const iso=t=>new Date(Math.round(t*1000)).toISOString().replace('Z',String(ri(1000)).padStart(3,'0')+'Z'),L=Array.from({length:M},()=>[]),put=(h,t,who,x)=>L[h].push([t,`node${String(h+1).padStart(2,'0')} ${who}: ${x}`]);

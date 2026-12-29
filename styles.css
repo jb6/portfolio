@@ -1625,3 +1625,12 @@ body::before{content:"";position:fixed;z-index:-1;inset:auto 0 0;height:min(46vh
 .ipr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin:40px 0 0}.ipr p{margin:0;font-size:17px;line-height:1.6;color:#d3def5;border-top:2px solid rgba(126,170,242,.55);padding-top:16px}.ipr b{display:block;color:#fff;font-size:19px;margin-bottom:7px;letter-spacing:-.01em}.who{margin:26px 0 34px;font-size:17px;color:#d3def5}.who b{color:#7eaaf2}
 .itr{padding:4px 0 8px}.itl{margin:0;font-size:19px;color:#dfe8fb}.itl b{color:#fff}.itr .ipr{margin:16px 0 26px;gap:28px}.itr .ipr p{font-size:15.5px;line-height:1.55;padding-top:12px}.itr .ipr b{font-size:16.5px;margin-bottom:4px}
 @media(max-width:860px){.ipr,.itr .ipr{grid-template-columns:minmax(0,1fr);gap:22px}}
+
+/* the short list of products, at the top of the Projects page */
+.plx{padding:0 0 30px}.plx h2{font-size:22px;letter-spacing:-.02em;margin:0 0 12px;color:#fff}
+.pls{list-style:none;margin:0;padding:0;border-top:1px solid rgba(150,178,255,.22)}
+.pls :is(a,.nl){display:grid;grid-template-columns:170px minmax(0,1.5fr) minmax(0,1.05fr) minmax(0,1.05fr) 64px;gap:22px;align-items:baseline;padding:17px 0;border-bottom:1px solid rgba(150,178,255,.22);text-decoration:none;color:#dfe8fb;font-size:16px;line-height:1.45}
+.pls b{color:#fff;font-size:19px;letter-spacing:-.015em}.pls .p,.pls .s{color:#aebbd6;font-size:15px}.pls em{font-style:normal;font-weight:650;color:#8fb2ff;text-align:right;text-decoration:underline;text-underline-offset:4px}
+.pls a:hover em{color:#fff}.pls a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-width:860px){.pls :is(a,.nl){grid-template-columns:minmax(0,1fr) auto;gap:3px 16px;padding:16px 0}.pls b{grid-column:1}.pls em{grid-column:2;grid-row:1}.pls .w,.pls .p,.pls .s{grid-column:1/-1}}
+.pls .nl em{color:#aebbd6;text-decoration:none;font-weight:500}

@@ -35,16 +35,16 @@ Move the slider to go back in time.
 
 ## The examples
 
-First choose what happens.  
-Then choose the maker of the chips: NVIDIA, AMD or AWS Trainium.
+Open an incident in the list on the left.  
+You can also change the chips of the cluster: NVIDIA, AMD or AWS Trainium.
 
-| What happens | In simple words | What you learn |
+| Incident | What happens | What you learn |
 |---|---|---|
-| **A chip stops answering** | One chip doesn’t answer any more | 63 chips complain, and only one has a problem |
-| **A memory error** | The memory of one chip gives a bad value | Each maker writes it differently, but it is the same problem |
-| **A wrong result, no error** | One chip calculates wrong, and says nothing | Compare the results of all the chips |
-| **The program is late** | One program is stuck, and its chip is good | Don’t replace the chip |
-| **A machine gives no log** | The guilty machine is silent | The tool says which log to look for |
+| **Language model** | One chip doesn’t answer any more | 63 chips complain, and only one has a problem |
+| **Image model** | The memory of one chip gives a bad value | Each maker writes it differently, but it is the same problem |
+| **Weather forecast** | One chip calculates wrong, and says nothing | Compare the results of all the chips |
+| **Video model** | One program is stuck, and its chip is good | Don’t replace the chip |
+| **Protein search** | The guilty machine is silent | The tool says which log to look for |
 
 With AMD, the reset of one chip also stops the chips connected to it.  
 The second error is only a consequence.
