@@ -48,6 +48,9 @@ Press **1,024 chips** to see the same crash in a big group.
 
 ## Use your own logs
 
+On the public site, this button is grey.  
+It works when you run the tool on your own computer.
+
 1. Collect the log of **each** machine.  
    Include the kernel log: `journalctl -k -o short-iso-precise > node01.log`
 2. Press **Upload my logs**, and choose all the files together.  
@@ -62,6 +65,9 @@ For a better answer:
   The tool uses its steps to correct the clocks, because the clocks of the machines are never exactly the same.
 
 ## Watch in real time
+
+On the public site, this button is grey.  
+It works when you run the tool on your own computer.
 
 With Chrome or Edge on a computer:
 

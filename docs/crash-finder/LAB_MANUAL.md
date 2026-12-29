@@ -59,6 +59,9 @@ That is normal: two faults were hidden, one behind the other.
 
 ## 2. Upload my log
 
+On the public site, no file is accepted.  
+It works when you run the tool on your own computer.
+
 1. Press **Upload my log**, then choose a file or drop it in the box.  
    You can also paste some lines.
 2. The tool reads the whole file.  
