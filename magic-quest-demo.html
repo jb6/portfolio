@@ -4,15 +4,21 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Interactive demo of Magic Quest: the child plays, and the parent sees the exact points to work on.">
   <meta name="robots" content="noindex,nofollow">
-  <title>Magic Quest, live demo · Joyce Bessis</title><link rel="stylesheet" href="styles.css?v=20261229f"><link rel="stylesheet" href="demo.css?v=20261229f">
+  <title>Magic Quest, live demo · Joyce Bessis</title><link rel="stylesheet" href="styles.css?v=20261229i"><link rel="stylesheet" href="demo.css?v=20261229i">
   <style>
 .mqd{display:grid;grid-template-columns:348px minmax(0,1fr);gap:28px;align-items:start}.mqd .fr{overflow:hidden}.mqd iframe{display:block;width:122%;height:122%;transform:scale(.8197);transform-origin:0 0;border:0;border-radius:44px;background:#bfe6f6}
-.jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}.jump button{font:inherit;text-align:left;cursor:pointer;border:1px solid rgba(200,185,255,.34);border-radius:16px;background:rgba(255,255,255,.07);color:#fff;padding:13px 14px;min-height:92px}.jump button:hover{background:rgba(255,255,255,.14)}.jump button:focus-visible,.cty button:focus-visible{outline:3px solid #cbb6ff;outline-offset:2px}.jump [aria-pressed=true]{background:#fff;color:#21145c}.jump b{display:block;font-size:16px;margin-bottom:3px}.jump span{font-size:14px;line-height:1.35;color:#d5cfea;display:block}.jump [aria-pressed=true] span{color:#4d4670}
+.jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}.jump button{font:inherit;text-align:left;cursor:pointer;border:1px solid rgba(200,185,255,.34);border-radius:16px;background:rgba(255,255,255,.07);color:#fff;padding:13px 14px;min-height:92px}.jump button:hover{background:rgba(255,255,255,.14)}.jump button:focus-visible,.cty button:focus-visible{outline:3px solid #cbb6ff;outline-offset:2px}.jump [aria-pressed=true],.jump button[aria-pressed=true]:hover{background:#fff;color:#21145c}.jump b{display:block;font-size:16px;margin-bottom:3px}.jump span{font-size:14px;line-height:1.35;color:#d5cfea;display:block}.jump [aria-pressed=true] span{color:#4d4670}
 .cty{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:0 0 18px;color:#d5cfea;font-size:15px}.cty button{font:inherit;font-weight:650;cursor:pointer;min-height:44px;border-radius:99px;padding:6px 16px;border:1px solid rgba(200,185,255,.4);background:none;color:#fff}.cty [aria-pressed=true]{background:#fff;color:#21145c}
 .why{padding:22px 24px}.why h2{margin:0 0 4px;font-size:25px;letter-spacing:-.02em;color:#1a1846}.why>p{margin:0 0 16px;color:#4d4a70}.why h3{margin:20px 0 8px}.pt2{display:grid;gap:9px}.pt2 div{display:grid;grid-template-columns:minmax(0,1fr) 150px 88px;gap:14px;align-items:center}.pt2 b{font-size:15.5px;font-weight:650}.pt2 i{height:14px;border-radius:7px;background:#23a36f;overflow:hidden;display:flex;justify-content:flex-end}.pt2 i u{display:block;background:#d8436f;height:100%}.pt2 em{font-style:normal;font-size:14px;color:#4d4a70;text-align:right;white-space:nowrap}.pt2 .new{animation:nw 1.4s}@keyframes nw{0%{background:#ffe7a8}}
 .big3{font-size:18px;background:#efeafe;border-radius:14px;padding:13px 16px;margin:0!important;color:#1a1846!important}.okl{margin:0;color:#4d4a70;line-height:1.7}
 .why{min-height:724px}@media(min-width:981px){.jump{grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}.jump span{display:none!important}.jump button{min-height:56px;padding:8px 12px;text-align:center}.jump b{margin:0;font-size:15px;line-height:1.25}}@media(max-width:980px){.mqd{grid-template-columns:minmax(0,1fr)}.why{min-height:0}.jump{display:flex;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:8px;margin-inline:-14px;padding-inline:14px}.jump button{flex:0 0 172px;scroll-snap-align:center}}@media(max-width:560px){.pt2 div{grid-template-columns:minmax(0,1fr) 90px}.pt2 em{display:none}.why{padding:18px 16px}.jump button{padding:11px 12px}}
 @media(prefers-reduced-motion:reduce){.pt2 .new{animation:none}}
+
+.mqd{grid-template-columns:minmax(0,1fr) 392px 286px!important;gap:34px!important}.mqd .fr{max-width:392px!important;aspect-ratio:392/800!important}.mqd iframe{width:108%!important;height:108%!important;transform:scale(.9259)!important}.ama h2{font-size:27px;color:#fff;margin:4px 0 18px;letter-spacing:-.02em}.ama ol{list-style:none;margin:0;padding:0;counter-reset:a;display:grid;gap:19px}.ama li{position:relative;padding-left:50px;margin:0;counter-increment:a}.ama li::before{content:counter(a);position:absolute;left:0;top:1px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(#ffe9a6,#e2a637);color:#4a2a06;font-weight:800;box-shadow:0 0 14px #ffc94d66}.ama b{display:block;color:#fff;font-size:18.5px;line-height:1.3}.ama span{color:#cfd8f7;font-size:16.5px;line-height:1.5}
+.why{min-height:0!important;padding:18px 18px!important}.why h2{font-size:20px!important}.why>p{font-size:15px;margin-bottom:12px!important}.why h3{font-size:16px;margin:14px 0 8px!important}.why .big3{font-size:15.5px!important;padding:11px 13px!important}.pt2 div{grid-template-columns:minmax(0,1fr)!important;gap:5px!important}.pt2 b{font-size:14.5px!important;line-height:1.3}.pt2 i{height:8px!important}.pt2 em{display:none!important}.why .okl{font-size:14.5px;line-height:1.6}
+.newp{margin-top:44px}.newp h2{color:#fff;font-size:27px;margin:0 0 8px}.newp p{max-width:820px}.newp>p:first-of-type{color:#dbe2fb;font-size:18px}
+@media(max-width:1180px){.mqd{grid-template-columns:392px minmax(0,1fr)!important}.ama{grid-column:1/-1;order:3}.ama ol{grid-template-columns:repeat(auto-fit,minmax(280px,1fr))}}@media(max-width:760px){.mqd{grid-template-columns:minmax(0,1fr)!important}.mqd .fr{width:100%!important}}
+body{background:radial-gradient(1000px 560px at 84% -4%,rgba(58,92,255,.24),transparent 66%),#050817!important}
 </style>
 </head>
 <body data-page="projects">
@@ -34,29 +40,29 @@
 <main>
   <div class="wide dm-top">
     <div><a class="lab-back" href="magic-quest.html">← Magic Quest</a>
-    <h1>Play the real game.</h1>
-    <p>This isn’t a video. It’s the real game, with 6 of its 34 worlds open. Alex, an invented child, has already played for three days. Answer for him, make a mistake, and see what the parent learns.</p></div>
+    <h1>A game that doesn’t stop until the child knows.</h1>
+    <p>Magic Quest takes the program of a school year and turns it into worlds. Then it trains the child until each required notion is learned.</p></div>
     <div class="ctl"><button id="zero">Start with a new child</button></div>
   </div>
   <div class="wide"><div class="jump" id="jump" role="group" aria-label="Open a part of the game"></div></div>
   <div class="wide mqd">
-    <div class="fr"><iframe id="g" src="play/index.html?v=20261229f" title="Magic Quest, the game"></iframe></div>
-    <div>
-      <section class="wn why" aria-label="What the parent learns" id="why"></section>
-    </div>
+    <section class="ama" aria-labelledby="am"><h2 id="am">Why it’s different</h2>
+      <ol><li><b>The program becomes a map</b><span>Each world is a chapter of the year, with its own universe.</span></li><li><b>A short, clear lesson</b><span>A few cards, one idea on each. It starts with what this child missed.</span></li><li><b>A mistake isn’t a bad mark</b><span>The game finds the exact reason: “words ending in -f”, not “7 out of 10”.</span></li><li><b>It comes back until it’s learned</b><span>The next question on this notion arrives soon. Three right answers in a row, and it’s learned.</span></li><li><b>The parent sees the truth</b><span>What is learned, and what isn’t yet.</span></li></ol></section>
+    <div class="fr"><iframe id="g" src="play/index.html?v=20261229i" title="Magic Quest, the game"></iframe></div>
+    <section class="wn why" aria-label="What the parent learns" id="why"></section>
   </div>
-  <div class="wide"><p class="tr" style="margin-top:34px"><b>How does it decide?</b> With simple rules, not with an AI model, so a parent can understand why a question comes back. After a mistake, up to 6 of the next 10 questions come from old mistakes. A point is repaired after three right answers in a row. Everything stays in your browser. <a href="magic-quest.html">Read how I built it</a>.</p></div>
+  <div class="wide newp"><h2>New: the Code Islands</h2><p>Object-oriented programming for children, first in Python, then the same idea in C++. A dragon <b>is an</b> animal, so it inherits. A dragon <b>has a</b> ball, so the ball goes inside. Ten islands of lessons, then twelve missions to build a zoo with real code. Then nine more islands for what Python hides: memory, pointers, copies, const, templates.</p><p class="tr"><b>How does it decide?</b> With clear rules, so a parent can understand why a question comes back. After a mistake, up to 6 of the next 10 questions come from old mistakes. In this demo, you can read the 15 English and math lessons, play in 6 of the 34 school worlds, and open all the Code Islands. Alex is an invented child. Everything stays in your browser. <a href="magic-quest.html">Read how I built it</a>.</p></div>
 <div class="to" id="to" role="status"></div></main>
 <footer class="footer"><div class="wrap footer-in">
   <span>© 2026 Joyce Bessis · <a href="https://github.com/jb6" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:joyce.bessis@gmail.com">Email</a></span>
   <span>AI Product Builder, Computer Engineer</span>
 </div></footer>
-<script src="script.js?v=20261229f"></script>
+<script src="script.js?v=20261229i"></script>
 <script>
 {
 "use strict";
 const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),g=$('g');
-const J=[['map','The map','6 worlds are open here'],['mission','Plural Pirates','10 questions, with an explanation after each mistake'],['mega','MEGA challenge','Built only from Alex’s weak points'],['times','Times tables','Generated exercises, never the same list'],['bubble','Bubble Pop','45 seconds to pop the right words'],['puzzle','The secret puzzle','One piece for each finished world'],['day','History','Every day, every mission'],['alex','Alex, again','Go back to the three days of play']];
+const J=[['map','The map','Each world has its own universe'],['chests','Plural chests','15 families, 195 words, all the exceptions'],['code','Code Islands','19 islands: Python, then C++'],['factory','Animal Factory','Build a zoo with code'],['mega','MEGA challenge','Built only from Alex’s weak points'],['times','Times tables','The lesson, then new exercises'],['bubble','Bubble Pop','45 seconds to pop the right words'],['alex','Alex, again','Go back to the three days of play']];
 $('jump').innerHTML=J.map(([k,t,d],i)=>`<button data-g="${k}" aria-pressed="${!i}"><b>${t}</b><span>${d}</span></button>`).join('');
 const B=[...$('jump').querySelectorAll('button')],on=(L,x)=>L.forEach(b=>b.setAttribute('aria-pressed',b===x));
 const go=k=>g.contentWindow.postMessage({go:k},'*');
@@ -65,7 +71,7 @@ $('zero').onclick=()=>{on(B,null);go('zero')};
 let old='',was={};
 let tt;addEventListener('message',e=>{if(e.source!==g.contentWindow||!e.data)return;if(e.data.mqfull){$('to').textContent='This part is in the full game.';$('to').classList.add('up');clearTimeout(tt);tt=setTimeout(()=>$('to').classList.remove('up'),2400);return}if(!e.data.mq)return;const d=e.data,k=JSON.stringify(d);if(k===old)return;const first=!old;old=k;
  const W=d.skills.filter(s=>s.weak).sort((a,b)=>b.ko/(b.ok+b.ko)-a.ko/(a.ok+a.ko)||b.ko-a.ko),G=d.skills.filter(s=>!s.weak&&s.run>=3),n=esc(d.name||'The child'),low=s=>esc(s.l.replace(/^\S+ /,'').split(' · ').pop()),pc=d.all?Math.round(d.right/d.all*100):0;
- $('why').innerHTML=d.all?`<h2>What ${n}’s parent learns</h2><p>It changes after each answer.</p><p class="big3">A school mark says <b>${pc}%</b>. ${W.length?`The game says: work on <b>${W.slice(0,2).map(low).join('</b> and <b>')}</b>.`:'The game says: no weak point now.'}</p>${W.length?`<h3>To work on</h3><div class="pt2">${W.slice(0,7).map(s=>`<div class="${!first&&was[s.l]!==s.ok+'/'+s.ko?'new':''}"><b>${esc(s.l)}</b><i role="img" aria-label="${s.ok} right, ${s.ko} wrong"><u style="width:${s.ko/(s.ok+s.ko)*100}%"></u></i><em>${s.ko} of ${s.ok+s.ko} wrong</em></div>`).join('')}</div>`:''}${G.length?`<h3>Learned</h3><p class="okl">${G.slice(0,8).map(s=>esc(s.l)).join('<br>')}</p>`:''}`:`<h2>Nothing yet</h2><p>Choose a hero, play one mission, and make a mistake or two. The exact weak points will appear here.</p>`;
+ $('why').innerHTML=d.all?`<h2>For ${n}’s parent</h2><p>It changes after each answer.</p><p class="big3">A school mark says <b>${pc}%</b>. ${W.length?`The game says: work on <b>${W.slice(0,2).map(low).join('</b> and <b>')}</b>.`:'The game says: no weak point now.'}</p>${W.length?`<h3>To work on</h3><div class="pt2">${W.slice(0,5).map(s=>`<div class="${!first&&was[s.l]!==s.ok+'/'+s.ko?'new':''}"><b>${esc(s.l)}</b><i role="img" aria-label="${s.ok} right, ${s.ko} wrong"><u style="width:${s.ko/(s.ok+s.ko)*100}%"></u></i><em>${s.ko} of ${s.ok+s.ko} wrong</em></div>`).join('')}</div>`:''}${G.length?`<h3>Learned</h3><p class="okl">${G.slice(0,5).map(s=>esc(s.l)).join('<br>')}</p>`:''}`:`<h2>Nothing yet</h2><p>Choose a hero, play one mission, and make a mistake or two. The exact weak points will appear here.</p>`;
  d.skills.forEach(s=>was[s.l]=s.ok+'/'+s.ko)});
 }
 </script>
