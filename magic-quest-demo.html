@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Interactive demo of Magic Quest: the child plays, and the parent sees the exact points to work on.">
   <meta name="robots" content="noindex,nofollow">
-  <title>Magic Quest, live demo · Joyce Bessis</title><link rel="stylesheet" href="styles.css?v=20261229m"><link rel="stylesheet" href="demo.css?v=20261229m">
+  <title>Magic Quest, live demo · Joyce Bessis</title><link rel="stylesheet" href="styles.css?v=20261229q"><link rel="stylesheet" href="demo.css?v=20261229q">
   <style>
 .mqd{display:grid;grid-template-columns:348px minmax(0,1fr);gap:28px;align-items:start}.mqd .fr{overflow:hidden}.mqd iframe{display:block;width:122%;height:122%;transform:scale(.8197);transform-origin:0 0;border:0;border-radius:44px;background:#bfe6f6}
 .jump{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:18px}.jump button{font:inherit;text-align:left;cursor:pointer;border:1px solid rgba(200,185,255,.34);border-radius:16px;background:rgba(255,255,255,.07);color:#fff;padding:13px 14px;min-height:92px}.jump button:hover{background:rgba(255,255,255,.14)}.jump button:focus-visible,.cty button:focus-visible{outline:3px solid #cbb6ff;outline-offset:2px}.jump [aria-pressed=true],.jump button[aria-pressed=true]:hover{background:#fff;color:#21145c}.jump b{display:block;font-size:16px;margin-bottom:3px}.jump span{font-size:14px;line-height:1.35;color:#d5cfea;display:block}.jump [aria-pressed=true] span{color:#4d4670}
@@ -45,11 +45,13 @@ body{background:radial-gradient(1000px 560px at 84% -4%,rgba(58,92,255,.24),tran
     <p>Magic Quest takes the program of a school year and turns it into worlds. Then it trains the child until each required notion is learned.</p></div>
     <div class="ctl"><button id="zero">Start with a new child</button></div>
   </div>
+  <section class="wide itr" aria-label="What is Magic Quest?"><p class="itl"><b>Magic Quest</b> is a learning game for primary school.</p><div class="ipr"><p><b>The problem</b>A mark of 7 out of 10 doesn’t say what is missing. The child forgets, the parent guesses, and the class moves on.</p><p><b>What it does</b>Each world teaches one idea with pictures and a story, then asks questions. Each mistake comes back in a new form, until the child gets it right several times in a row.</p><p><b>What changes</b>The game remembers every mistake, not only the score. A parent reads “the 8 times table”, not “70%”, and knows what to do tonight.</p></div></section>
+
   <div class="wide"><div class="jump" id="jump" role="group" aria-label="Open a part of the game"></div></div>
   <div class="wide mqd">
     <section class="ama" aria-labelledby="am"><h2 id="am">Why it’s different</h2>
       <ol><li><b>The program becomes a map</b><span>Each world is a chapter of the year, with its own universe.</span></li><li><b>A short, clear lesson</b><span>A few cards, one idea on each. It starts with what this child missed.</span></li><li><b>A mistake isn’t a bad mark</b><span>The game finds the exact reason: “words ending in -f”, not “7 out of 10”.</span></li><li><b>It comes back until it’s learned</b><span>The next question on this notion arrives soon. Three right answers in a row, and it’s learned.</span></li><li><b>The parent sees the truth</b><span>What is learned, and what isn’t yet.</span></li></ol></section>
-    <div class="fr"><iframe id="g" src="play/index.html?v=20261229m" title="Magic Quest, the game"></iframe></div>
+    <div class="fr"><iframe id="g" src="play/index.html?v=20261229q" title="Magic Quest, the game"></iframe></div>
     <section class="wn why" aria-label="What the parent learns" id="why"></section>
   </div>
   <div class="wide newp"><h2>New: the Code Islands</h2><p>Object-oriented programming for children, first in Python, then the same idea in C++. A dragon <b>is an</b> animal, so it inherits. A dragon <b>has a</b> ball, so the ball goes inside. Ten islands of lessons, then twelve missions to build a zoo with real code. Then nine more islands for what Python hides: memory, pointers, copies, const, templates.</p><p class="tr"><b>How does it decide?</b> With clear rules, so a parent can understand why a question comes back. After a mistake, up to 6 of the next 10 questions come from old mistakes. In this demo, you can read the 15 English and math lessons, play in 6 of the 34 school worlds, and open all the Code Islands. Alex is an invented child. Everything stays in your browser. <a href="magic-quest.html">Read how I built it</a>.</p></div>
@@ -58,8 +60,8 @@ body{background:radial-gradient(1000px 560px at 84% -4%,rgba(58,92,255,.24),tran
   <span>© 2026 Joyce Bessis · <a href="contact.html">Contact</a></span>
   <span>AI Product Builder, Computer Engineer</span>
 </div></footer>
-<script src="lines.js?v=20261229m"></script>
-<script src="script.js?v=20261229m"></script>
+<script src="lines.js?v=20261229q"></script>
+<script src="script.js?v=20261229q"></script>
 <script>
 {
 "use strict";

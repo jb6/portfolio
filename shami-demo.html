@@ -4,7 +4,7 @@
   <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="description" content="Interactive demo of Shami: a WhatsApp assistant, an office dashboard and an appraiser app that share one case.">
   <meta name="robots" content="noindex,nofollow">
-  <title>Shami, live demo · Joyce Bessis</title><link rel="stylesheet" href="styles.css?v=20261229m"><link rel="stylesheet" href="demo.css?v=20261229m">
+  <title>Shami, live demo · Joyce Bessis</title><link rel="stylesheet" href="styles.css?v=20261229q"><link rel="stylesheet" href="demo.css?v=20261229q">
   <style>
     /* office */
     .db{--navy:#180e3d;--navy2:#251757;--blue:#4a23d8;--bs:#efeaff;--ink:#1d143d;--mut:#5d557a;--line:#e6e3f1;--bg:#f5f4fa;--g:#0f7f55;--gs:#E5F6EE;--a:#8a5a10;--as:#FFF5DE;--r:#bf2f2f;--rs:#FDECEC;--pu:#5f38d8;--ps:#F0EBFF;--te:#0a6f6f;--ts:#E2F5F5;container-type:inline-size;background:var(--bg);color:var(--ink);border-radius:18px;overflow:hidden;font-size:14px;line-height:1.4;box-shadow:0 0 0 1px rgba(255,255,255,.4),0 34px 100px -26px rgba(110,75,255,.65)}
@@ -45,8 +45,8 @@
     .fc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.fc button{border:1px solid #e4e0f3;border-radius:13px;background:#fff;padding:7px;display:grid;gap:5px;text-align:left;align-content:start;min-width:0}.fc em{font-style:normal;font-size:12.5px;font-weight:650;color:#180f3a;display:flex;gap:4px;align-items:center;min-height:32px;line-height:1.2}.fc em i{width:17px;height:17px;border-radius:50%;background:#19a866;color:#fff;font-style:normal;font-size:11px;display:grid;place-items:center;flex:none}.fc span{aspect-ratio:1.55;border-radius:8px;background:#f0edfb;display:grid;place-items:center;overflow:hidden;color:#665a92}.fc img{width:100%;height:100%;object-fit:cover}.fc small{font-size:12.5px;color:#534a73}.fc s,.ofc s{text-decoration:none;font-size:9.5px;line-height:1.35;width:100%;height:100%;padding:7px;background:linear-gradient(#cfe0d0 26%,#f7faf4 26%);color:#2c3f2c}.vn .mc{background:#ebe6ff;color:#492abb;border-radius:50%;aspect-ratio:1;width:48px;margin:0 auto}.vn.rec .mc{background:#d23b3b;color:#fff;animation:pls 1s infinite}@keyframes pls{50%{transform:scale(1.12)}}
     .ntx{margin:0;background:#f2eeff;border-radius:13px;padding:11px 13px;font-size:14px;line-height:1.45;color:#2d244f}.ntx b{display:block;font-size:13px;color:#492abb}.syn{margin:2px 0 0;text-align:center;font-size:13px;color:#12804f}
     .cam{position:absolute;inset:0;background:#0d0b16;color:#fff;display:grid;align-content:center;justify-items:center;gap:20px;z-index:3}.cam .cx{position:absolute;top:52px;left:14px;width:44px;height:44px;border:0;background:none;color:#fff!important}.cam p{margin:0;font-size:16px}.cf{position:relative;width:86%;border-radius:16px;overflow:hidden;box-shadow:0 0 0 3px #fff}.cf img{width:100%;display:block}.cf::after{content:"";position:absolute;left:0;right:0;height:3px;background:#5fe3a6;box-shadow:0 0 18px 6px #5fe3a688;animation:sc2 1.2s ease-in-out infinite alternate}@keyframes sc2{from{top:12%}to{top:86%}}.cam .rdn{font-size:24px;font-weight:750}.rdn.g{color:#6df0b5}
-    .fn ol{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}.fn li{color:#d5cfea;font-size:16px;line-height:1.5;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.06)}.fn li b{display:block;font-size:18px}.ofc{background:#f5f4fa;border-radius:16px;padding:16px 18px;min-height:132px}.ofc div{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.ofc img,.ofc s{width:82px;height:56px;object-fit:cover;border-radius:8px;display:block}
-    .fn h2{color:#fff;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;margin:0 0 12px;line-height:1.12}.fn p{color:#cdc8e2;line-height:1.65;font-size:16px;max-width:560px;margin:0 0 12px}.fn b{color:#fff}.fn li.on{background:#fff;color:#3d335f}.fn li.on b,.fn .ofc>b{color:#180f3a;font-size:17px}.fn .ofc p{color:#3d335f;margin:8px 0 0;font-size:15px}.fn .sts{margin-top:14px;font-size:15px}
+    .fn ol{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}.fn li{color:#cfd8ea;font-size:16px;line-height:1.5;padding:13px 16px;border-radius:14px;background:rgba(255,255,255,.06)}.fn li b{display:block;font-size:18px}.ofc{background:#f5f4fa;border-radius:16px;padding:16px 18px;min-height:132px}.ofc div{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.ofc img,.ofc s{width:82px;height:56px;object-fit:cover;border-radius:8px;display:block}
+    .fn h2{color:#fff;font-size:clamp(24px,2.6vw,34px);letter-spacing:-.03em;margin:0 0 12px;line-height:1.12}.fn p{color:#c8d1e2;line-height:1.65;font-size:16px;max-width:560px;margin:0 0 12px}.fn b{color:#fff}.fn li.on{background:#fff;color:#33425f}.fn li.on b,.fn .ofc>b{color:#0f1e3a;font-size:17px}.fn .ofc p{color:#33425f;margin:8px 0 0;font-size:15px}.fn .sts{margin-top:14px;font-size:15px}
     .dlg{border:0;border-radius:16px;padding:20px;width:min(400px,92vw);color:#1d143d;box-shadow:0 20px 60px #0a1432aa}.dlg::backdrop{background:#0e1b3d99}.dlg h3{margin:0 0 12px;color:#1d143d}.dlg label{display:grid;gap:4px;font-size:14px;margin-bottom:11px}.dlg input{min-height:44px;border:1px solid #c9c3e0;border-radius:10px;padding:8px 11px;font-size:16px;background:#fff}.dlg div{display:flex;gap:8px}.dlg .btn{--blue:#4a23d8}
     @media(max-width:1330px){.fa{gap:24px;grid-template-columns:348px minmax(0,1fr)}}@media(max-width:1120px){.dm{grid-template-columns:minmax(0,1fr)}.capt{min-height:0}}
     @media(max-width:800px){.fa,.en{grid-template-columns:minmax(0,1fr)}.wide{width:calc(100vw - 28px)}.fr{height:700px}}
@@ -87,6 +87,8 @@
     <p>Write to the assistant on the phone. The office sees the case being built at the same time, then makes the invoice and the receipt from one photo. All names, cars and numbers are invented.</p></div>
     <div class="ctl"><button class="p" id="play">Play the demo for me</button><button id="rs">Start again</button></div>
   </div>
+  <section class="wide itr" aria-label="What is Shami?"><p class="itl"><b>Shami</b> is an AI assistant for car appraisers.</p><div class="ipr"><p><b>The problem</b>An appraiser estimates the damage of a car. Each case reaches him in pieces: a phone call, photos on WhatsApp, a policy by email. The office spends its day asking for what is missing.</p><p><b>What it does</b>The client answers a few questions on WhatsApp. The office sees the case fill up by itself. The invoice and the receipt come from one photo of the car’s registration.</p><p><b>What changes</b>The client installs nothing, and nobody types the same detail twice. The AI reads and suggests. A person always approves.</p></div></section>
+
   <div class="wide dm">
     <section aria-label="Client, on WhatsApp">
       <p class="capt">The client, on WhatsApp</p>
@@ -114,8 +116,8 @@
   <span>© 2026 Joyce Bessis · <a href="contact.html">Contact</a></span>
   <span>AI Product Builder, Computer Engineer</span>
 </div></footer>
-<script src="lines.js?v=20261229m"></script>
-<script src="script.js?v=20261229m"></script>
+<script src="lines.js?v=20261229q"></script>
+<script src="script.js?v=20261229q"></script>
 <script>
 {
 "use strict";
@@ -166,7 +168,7 @@ const ask={hello:()=>bot('Hello 👋 You reached the digital assistant of Sample
  summary:()=>bot(`Please check:\n👤 ${S.c.name}\n🚗 ${S.c.car}, ${S.c.plate}\n📅 ${S.c.day||'date to confirm'}\n🛡️ ${S.c.route}, ${S.c.ins}\n\nIs it correct?`,'Summary'),
  submitted:()=>S.msgs.push({k:'',card:S.c.ref,t:'',at:now()})};
 const hist=(c,t)=>c.hist.unshift([now(),t]);
-function later(){const k=++tok;S.wait=1;draw();setTimeout(()=>{if(k===tok){S.wait=0;draw()}},matchMedia('(prefers-reduced-motion:reduce)').matches?0:auto&&$('play').textContent==='Stop'?1100:900)}
+function later(){const k=++tok;S.wait=1;draw();setTimeout(()=>{if(k===tok){S.wait=0;draw()}},matchMedia('(prefers-reduced-motion:reduce)').matches?0:auto&&$('play').textContent==='Stop'?1500:1000)}
 function process(ev){const L=ev.v;S.vis=S.msgs.length;
  if(S.seen[ev.id]){log(`event ${ev.id} already processed. Refused: the same answer is returned, nothing is written.`,'no');S.msgs.push({k:'sys',t:'The same message arrived twice. Nothing was duplicated.'});S.vis++;return draw()}
  S.seen[ev.id]=1;S.last=ev;log(`event ${ev.id} received in state “${S.st}”`);S.msgs.push({k:'me',t:ev.t,ph:ev.ph,vo:ev.vo,at:now()});if(ev.vo)log('voice message: turned into text, the original is kept','ai2');S.vis=S.msgs.length;
@@ -279,8 +281,8 @@ const mode=m=>{ai=ai===m?'ok':m;if(S.c){stop();start();toast('The conversation s
 // the demo plays alone: it clicks the same buttons as a visitor
 const stop=()=>{auto++;$('play').textContent='Play the demo for me'};
 async function play(){if($('play').textContent==='Stop'){return stop()}ai='ok';start();const me=++auto;$('play').textContent='Stop';const w=t=>new Promise(r=>setTimeout(r,t)),cl=q=>{const e=document.querySelector(q);if(e)e.click()};
- const L=[...Array(9).fill(['#in .p',2300]),['#nx',3600],['#nx',2600],['#dlg .p',1500],['#t2',3400],['#t3',5200],['#dr',2200],['#di',7200],['#dk',4600]];
- for(const[q,t]of L){await w(t);if(me!==auto)return;const nx=document.querySelector(q);if(nx){nx.classList.add('nxt');await w(700);nx.classList.remove('nxt');if(me!==auto)return}if(innerWidth<1121){const e=document.querySelector(q);e&&e.scrollIntoView({block:'center'})}cl(q)}await w(5200);if(me===auto){stop();toast('That’s it. Now try it yourself.')}}
+ const L=[...Array(9).fill(['#in .p',3600]),['#nx',5200],['#nx',4400],['#dlg .p',2800],['#t2',5000],['#t3',6800],['#dr',3800],['#di',9000],['#dk',6500]];
+ for(const[q,t]of L){await w(t);if(me!==auto)return;const nx=document.querySelector(q);if(nx){nx.classList.add('nxt');await w(1100);nx.classList.remove('nxt');if(me!==auto)return}if(innerWidth<1121){const e=document.querySelector(q);e&&e.scrollIntoView({block:'center'})}cl(q)}await w(6500);if(me===auto){stop();toast('That’s it. Now try it yourself.')}}
 $('wav').innerHTML=ic('car');$('wbk').innerHTML=ic('back');$('wic').innerHTML=ic('phone')+ic('dots');$('t1').onclick=()=>{S.tab='db';draw()};$('t2').onclick=()=>{if(!S.shots.done)quick();S.tab='fa';S.fv='home';draw()};$('t3').onclick=()=>{S.tab='dv';draw()};$('rs').onclick=()=>{stop();start()};$('play').onclick=play;$('b1').onclick=()=>S.last&&process(S.last);$('b2').onclick=()=>mode('bad');$('b3').onclick=()=>mode('slow');
 start();
 }

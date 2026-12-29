@@ -7,7 +7,7 @@
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#070913">
   <title>Shami — Case Management for Vehicle Appraisal — Joyce Bessis</title>
-  <link rel="stylesheet" href="styles.css?v=20261229m">
+  <link rel="stylesheet" href="styles.css?v=20261229q">
   <style>
     /* Shami case study — page-specific layer on top of the site's tokens and shami13 components */
     .s15-sec{padding:72px 0;border-bottom:1px solid var(--line)}
@@ -15,7 +15,7 @@
     .s15-head h2{font-size:clamp(32px,3.4vw,46px);line-height:1.04;letter-spacing:-.04em;margin:8px 0 0}
     .s15-head p{margin:0;color:#9f9aa7;font-size:14.5px;line-height:1.6;max-width:480px}
     .s15-label{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#77758a;margin-bottom:8px}
-    .s15-card{border:1px solid rgba(220,205,255,.1);border-radius:18px;background:#0d111d;padding:20px}
+    .s15-card{border:1px solid rgba(207,223,253,.1);border-radius:18px;background:#0d111d;padding:20px}
     .s15-card h3{font-size:17px;letter-spacing:-.02em;margin:0 0 6px}
     .s15-card p{font-size:13px;line-height:1.55;color:#9d98a6;margin:0}
 
@@ -23,8 +23,8 @@
     .s15-hero-copy h1 em{font-style:normal;color:#fff}
     .s15-switch{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.02);margin-bottom:16px}
     .s15-switch button{border:0;background:none;color:#a7a2b0;font-size:12px;padding:7px 14px;border-radius:999px;cursor:pointer}
-    .s15-switch button[aria-pressed="true"]{background:linear-gradient(135deg,#7355e8,#936dff);color:#fff}
-    .s15-switch button:focus-visible{outline:2px solid #d7b8ff;outline-offset:2px}
+    .s15-switch button[aria-pressed="true"]{background:linear-gradient(135deg,#5588e8,#73a2f9);color:#fff}
+    .s15-switch button:focus-visible{outline:2px solid #bbd2fc;outline-offset:2px}
     .shami13-phone-stage{flex-direction:column}
     .s15-field{display:none;flex-direction:column;gap:10px;padding:16px 0;flex:1;overflow:hidden}
     .s15-phone[data-view="field"] .shami13-chat,.s15-phone[data-view="field"] .shami13-compose,.s15-phone[data-view="field"] .s15-bar-wa{display:none}
@@ -32,20 +32,20 @@
     .s15-bar-field{display:none}
     .s15-day{display:flex;justify-content:space-between;color:#8e8998;font-size:11px}
     .s15-insp{border:1px solid rgba(255,255,255,.07);border-radius:14px;padding:11px 12px;background:#121625}
-    .s15-insp.on{border-color:rgba(181,139,246,.45);background:rgba(146,108,255,.1)}
+    .s15-insp.on{border-color:rgba(139,176,246,.45);background:rgba(114,161,249,.1)}
     .s15-insp b{display:block;font-size:12.5px}.s15-insp small{display:block;color:#8e8998;font-size:10.5px;margin-top:2px}
     .s15-insp .row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-    .s15-pill{font-size:9.5px;border-radius:999px;padding:3px 8px;background:rgba(255,255,255,.06);color:#bfb9c8;white-space:nowrap}
-    .s15-pill.v{background:rgba(146,108,255,.2);color:#e0ccff}
+    .s15-pill{font-size:9.5px;border-radius:999px;padding:3px 8px;background:rgba(255,255,255,.06);color:#b9bec8;white-space:nowrap}
+    .s15-pill.v{background:rgba(114,161,249,.2);color:#cedefd}
     .s15-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:auto}
-    .s15-actions span{border-radius:12px;padding:10px;text-align:center;font-size:11px;background:#171a25;color:#cfc9d8}
-    .s15-actions span.p{background:linear-gradient(135deg,#7355e8,#936dff);color:#fff}
+    .s15-actions span{border-radius:12px;padding:10px;text-align:center;font-size:11px;background:#171a25;color:#c9ced8}
+    .s15-actions span.p{background:linear-gradient(135deg,#5588e8,#73a2f9);color:#fff}
 
     /* fact strip */
     .s15-facts{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
     .s15-facts>div{display:flex;gap:14px;align-items:center;padding:22px 26px;border-right:1px solid var(--line)}
     .s15-facts>div:last-child{border-right:0}
-    .s15-ico{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;border:1px solid rgba(177,130,255,.34);color:#bd8dff;font-size:15px}
+    .s15-ico{flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;border:1px solid rgba(135,175,250,.34);color:#92b6fa;font-size:15px}
     .s15-facts b{display:block;font-size:14px}.s15-facts small{color:#8e8998;font-size:12px}
 
     /* entry → case file */
@@ -54,11 +54,11 @@
     .s15-entries .s15-card{display:grid;grid-template-columns:40px 1fr;gap:14px;align-items:center;padding:16px 18px}
     .s15-wire{height:100%;min-height:240px}
     .s15-wire svg{width:100%;height:100%;display:block}
-    .s15-file{border:1px solid rgba(181,139,246,.38);border-radius:22px;padding:24px;background:linear-gradient(160deg,rgba(146,108,255,.14),#0d111d 62%);box-shadow:0 0 60px rgba(146,108,255,.08)}
+    .s15-file{border:1px solid rgba(139,176,246,.38);border-radius:22px;padding:24px;background:linear-gradient(160deg,rgba(114,161,249,.14),#0d111d 62%);box-shadow:0 0 60px rgba(114,161,249,.08)}
     .s15-file h3{font-size:22px;letter-spacing:-.03em;margin:0 0 4px}
     .s15-file>p{color:#a39eac;font-size:13px;margin:0 0 16px}
     .s15-fields{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
-    .s15-fields span{border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:5px 10px;font-size:11px;color:#c9c3d2}
+    .s15-fields span{border:1px solid rgba(255,255,255,.08);border-radius:999px;padding:5px 10px;font-size:11px;color:#c3c8d2}
     .s15-flow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;font-size:11px;color:#77758a}
     .s15-flow .s15-pill{font-size:10.5px}
 
@@ -66,49 +66,49 @@
     .s15-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;align-items:stretch}
     .s15-step{position:relative;margin-right:28px}
     .s15-step:last-child{margin-right:0}
-    .s15-step:not(:last-child):after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:#aa7ff5;font-size:16px}
+    .s15-step:not(:last-child):after{content:"→";position:absolute;right:-22px;top:50%;transform:translateY(-50%);color:#7fa8f5;font-size:16px}
     .s15-step .s15-card{height:100%;display:flex;flex-direction:column;gap:6px}
-    .s15-step .num{font-size:11px;color:#aa7ff5}
-    .s15-step .where{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.05);font-size:11px;color:#bca4e5}
+    .s15-step .num{font-size:11px;color:#7fa8f5}
+    .s15-step .where{margin-top:auto;padding-top:12px;border-top:1px solid rgba(255,255,255,.05);font-size:11px;color:#a4bbe5}
 
     /* scope */
     .s15-scope{display:grid;grid-template-columns:1fr 1fr;gap:16px}
     .s15-list{list-style:none;margin:0;padding:0;display:grid;gap:12px}
-    .s15-list li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:13.5px;line-height:1.5;color:#c9c3d2}
-    .s15-list li i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:rgba(146,108,255,.18);color:#d7b8ff}
+    .s15-list li{display:grid;grid-template-columns:24px 1fr;gap:10px;font-size:13.5px;line-height:1.5;color:#c3c8d2}
+    .s15-list li i{font-style:normal;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:rgba(114,161,249,.18);color:#bbd2fc}
     .s15-list.out li i{background:rgba(255,255,255,.05);color:#8e8998}
     .s15-list li small{display:block;color:#8e8998;font-size:12px;margin-top:2px}
     .s15-edge{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
 
     /* architecture */
     .s15-arch{display:grid;grid-template-columns:1fr 34px 1.25fr 34px 1fr;align-items:stretch}
-    .s15-arrow{display:grid;place-items:center;color:#aa7ff5}
-    .s15-arch .core{border-color:rgba(181,139,246,.38);background:linear-gradient(160deg,rgba(146,108,255,.12),#0d111d 65%)}
+    .s15-arrow{display:grid;place-items:center;color:#7fa8f5}
+    .s15-arch .core{border-color:rgba(139,176,246,.38);background:linear-gradient(160deg,rgba(114,161,249,.12),#0d111d 65%)}
     .s15-layer{border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:10px 12px;background:#101421;margin-top:8px}
     .s15-layer b{display:block;font-size:12.5px;font-weight:600}
     .s15-layer small{color:#8e8998;font-size:11px}
-    .s15-note{margin-top:16px;border-left:2px solid #8f67e8;padding:2px 0 2px 13px;color:#908b98;font-size:12.5px}
-    .s15-note strong{color:#c8c2d0}
+    .s15-note{margin-top:16px;border-left:2px solid #6794e8;padding:2px 0 2px 13px;color:#908b98;font-size:12.5px}
+    .s15-note strong{color:#c2c7d0}
 
     /* progress */
     .s15-track{position:relative;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;padding-top:30px}
     .s15-track:before{content:"";position:absolute;top:9px;left:9px;right:9px;height:2px;background:rgba(255,255,255,.08)}
-    .s15-track:after{content:"";position:absolute;top:9px;left:9px;width:calc(58% - 9px);height:2px;background:linear-gradient(90deg,#7355e8,#d7b8ff)}
+    .s15-track:after{content:"";position:absolute;top:9px;left:9px;width:calc(58% - 9px);height:2px;background:linear-gradient(90deg,#5588e8,#bbd2fc)}
     .s15-node{position:relative}
     .s15-node:before{content:"";position:absolute;top:-30px;left:0;width:16px;height:16px;border-radius:50%;background:#0d111d;border:2px solid rgba(255,255,255,.18);z-index:1}
-    .s15-node.done:before{background:#8f67e8;border-color:#8f67e8}
-    .s15-node.now:before{background:#d7b8ff;border-color:#d7b8ff;box-shadow:0 0 0 6px rgba(215,184,255,.14)}
+    .s15-node.done:before{background:#6794e8;border-color:#6794e8}
+    .s15-node.now:before{background:#bbd2fc;border-color:#bbd2fc;box-shadow:0 0 0 6px rgba(187,210,252,.14)}
     .s15-node small{display:block;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#77758a;margin-bottom:5px}
-    .s15-node.done small{color:#aa7ff5}.s15-node.now small{color:#d7b8ff}
+    .s15-node.done small{color:#7fa8f5}.s15-node.now small{color:#bbd2fc}
     .s15-node b{display:block;font-size:14px;margin-bottom:3px}
     .s15-node p{margin:0;font-size:12px;line-height:1.5;color:#9d98a6}
     .s15-metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
-    .s15-metrics .s15-card p{color:#c9c3d2;font-size:13.5px}
+    .s15-metrics .s15-card p{color:#c3c8d2;font-size:13.5px}
 
     @media(max-width:1000px){
       .s15-head{grid-template-columns:1fr;gap:12px}
       .s15-facts{grid-template-columns:1fr 1fr}.s15-facts>div:nth-child(2){border-right:0}.s15-facts>div:nth-child(-n+2){border-bottom:1px solid var(--line)}
-      .s15-merge{grid-template-columns:1fr}.s15-wire{min-height:0;height:42px}.s15-wire svg{display:none}.s15-wire:before{content:"↓";display:grid;place-items:center;height:100%;color:#aa7ff5;font-size:18px}
+      .s15-merge{grid-template-columns:1fr}.s15-wire{min-height:0;height:42px}.s15-wire svg{display:none}.s15-wire:before{content:"↓";display:grid;place-items:center;height:100%;color:#7fa8f5;font-size:18px}
       .s15-steps{grid-template-columns:1fr 1fr;gap:14px}.s15-step{margin-right:0}.s15-step:after{display:none}
       .s15-arch{grid-template-columns:1fr}.s15-arrow{height:34px;transform:rotate(90deg)}
       .s15-edge,.s15-metrics{grid-template-columns:1fr}
@@ -124,13 +124,13 @@
     /* lifecycle with owners */
     .s16-life{display:grid;grid-template-columns:repeat(7,1fr);gap:10px}
     .s16-life .s15-card{padding:16px;display:flex;flex-direction:column;gap:4px;position:relative}
-    .s16-life .s15-card:not(:last-child):after{content:"→";position:absolute;right:-10px;top:50%;transform:translate(50%,-50%);color:#aa7ff5;font-size:13px;z-index:1}
-    .s16-life .num{font-size:11px;color:#aa7ff5}
+    .s16-life .s15-card:not(:last-child):after{content:"→";position:absolute;right:-10px;top:50%;transform:translate(50%,-50%);color:#7fa8f5;font-size:13px;z-index:1}
+    .s16-life .num{font-size:11px;color:#7fa8f5}
     .s16-life h3{font-size:15px;margin:6px 0 2px}
     .s16-life p{font-size:12px}
     .own{align-self:flex-start;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;border-radius:999px;padding:3px 8px}
     .own.c{background:rgba(255,196,110,.12);color:#f2c88a}
-    .own.a{background:rgba(146,108,255,.2);color:#e0ccff}
+    .own.a{background:rgba(114,161,249,.2);color:#cedefd}
     .own.s{background:rgba(120,160,255,.14);color:#b9cbff}
     .own.o{background:rgba(90,210,150,.13);color:#9fe3bf}
     .s15-flow{line-height:1.6}
@@ -138,10 +138,10 @@
     @media(max-width:650px){.s16-life{grid-template-columns:1fr 1fr}}
     /* real screens + engineering problems */
     .rl-grid{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:28px;align-items:center}
-    .rl-grid figure{margin:0}.rl-grid img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(220,205,255,.16)}
+    .rl-grid figure{margin:0}.rl-grid img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid rgba(207,223,253,.16)}
     .rl-grid .ph img{border:0;border-radius:34px}.rl-grid figcaption{color:#a9a4b2;font-size:14px;line-height:1.55;margin-top:12px}
     .rl-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:28px}.rl-facts b{display:block;font-size:30px;letter-spacing:-.03em}.rl-facts small{color:#a9a4b2;font-size:14px}
-    .pb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pb-grid .s15-card{padding:24px}.pb-grid h3{font-size:20px;margin-bottom:12px}.pb-grid p{font-size:15px;line-height:1.6;color:#b7b2c0;margin:0 0 8px}.pb-grid p b{color:#e6dcff;font-weight:600}
+    .pb-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.pb-grid .s15-card{padding:24px}.pb-grid h3{font-size:20px;margin-bottom:12px}.pb-grid p{font-size:15px;line-height:1.6;color:#b7b2c0;margin:0 0 8px}.pb-grid p b{color:#dde9fe;font-weight:600}
     @media(max-width:860px){.rl-grid{grid-template-columns:minmax(0,1fr)}.rl-grid .ph{max-width:270px;margin:0 auto}.rl-facts{grid-template-columns:repeat(2,minmax(0,1fr))}.pb-grid{grid-template-columns:minmax(0,1fr)}}
   </style>
 </head>
@@ -233,8 +233,8 @@
         <p>The real interface is in Hebrew. These are its screens in English, with sample data. The WhatsApp engine runs end to end in a simulator, and every message appears in the office dashboard. The app for appraisers is designed, and not coded yet.</p>
       </div>
       <div class="rl-grid">
-        <figure><a href="shami-demo.html"><img src="assets/p/db.webp?v=20261229m" width="1700" height="1121" loading="lazy" alt="Office dashboard in English: queues, counters, a list of cases, and one open case with client, car, event and photos"></a><figcaption>The office dashboard: the work queues on the left, and the open case with its client, car, photos and missing documents.</figcaption></figure>
-        <div class="tw3"><figure><img src="assets/p/wa.webp?v=20261229m" width="557" height="1250" alt="WhatsApp conversation that ends with a case number"><figcaption>The client, on WhatsApp</figcaption></figure><figure><img src="assets/p/app2.webp?v=20261229m" width="627" height="1321" alt="App for appraisers: the photo list of an inspection"><figcaption>The appraiser’s app</figcaption></figure></div>
+        <figure><a href="shami-demo.html"><img src="assets/p/db.webp?v=20261229q" width="1700" height="1121" loading="lazy" alt="Office dashboard in English: queues, counters, a list of cases, and one open case with client, car, event and photos"></a><figcaption>The office dashboard: the work queues on the left, and the open case with its client, car, photos and missing documents.</figcaption></figure>
+        <div class="tw3"><figure><img src="assets/p/wa.webp?v=20261229q" width="557" height="1250" alt="WhatsApp conversation that ends with a case number"><figcaption>The client, on WhatsApp</figcaption></figure><figure><img src="assets/p/app2.webp?v=20261229q" width="627" height="1321" alt="App for appraisers: the photo list of an inspection"><figcaption>The appraiser’s app</figcaption></figure></div>
       </div>
       <div class="rl-facts">
         <div class="s15-card"><b>16</b><small>explicit conversation states</small></div>
@@ -405,8 +405,8 @@
   <span>© 2026 Joyce Bessis · <a href="contact.html">Contact</a></span>
   <span>AI Product Builder, Computer Engineer</span>
 </div></footer>
-<script src="lines.js?v=20261229m"></script>
-<script src="script.js?v=20261229m"></script>
+<script src="lines.js?v=20261229q"></script>
+<script src="script.js?v=20261229q"></script>
 <script>
   (function(){
     var phone=document.querySelector('.s15-phone');
