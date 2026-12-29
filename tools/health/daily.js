@@ -8,7 +8,7 @@ const get = async (u) => { const r = await fetch(u.includes('openalex') && KEY ?
 (async () => {
   const data = fs.existsSync(out) ? JSON.parse(fs.readFileSync(out, 'utf8')) : {}; let full = 0, part = 0, no = 0, refused = 0;
   limit = () => refused++;
-  const places = KEY ? Object.keys(H.PLACES) : ['world'], day = Math.floor(Date.now() / 864e5), turn = KEY ? 4 : 2;
+  const places = KEY ? Object.keys(H.PLACES) : ['world'], day = Math.floor(Date.now() / 864e5), turn = process.env.GITHUB_EVENT_NAME === 'workflow_dispatch' ? 1 : KEY ? 4 : 2; // started by hand: everything is read again
   const jobs = places.flatMap((p) => Object.values(H.SECTIONS).flat().map((q) => [q, p]));
   for (const k in data) if (!jobs.some(([q, p]) => k === p + '|' + H.clean(q))) delete data[k]; // a subject that was removed
   for (const [i, [q, p]] of jobs.entries()) {
