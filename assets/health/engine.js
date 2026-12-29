@@ -14,23 +14,25 @@
   const alex = (q, place, tail) => `https://api.openalex.org/works?filter=title.search:${encodeURIComponent(clean(q))},primary_topic.field.id:${FIELDS},type:article,publication_year:1900-${new Date().getFullYear()}${place !== 'world' ? ',authorships.countries:' + PLACES[place][0] : ''}${tail}`;
   const STRONG = '(PUB_TYPE:"Meta-Analysis" OR PUB_TYPE:"Randomized Controlled Trial" OR PUB_TYPE:"Systematic Review")';
   const pmc = (q, place, strong, n) => 'https://www.ebi.ac.uk/europepmc/webservices/rest/search?format=json&resultType=' + (n > 1 ? 'core' : 'idlist') + '&pageSize=' + n + '&query=' + encodeURIComponent(clean(q).split(' ').map((w) => 'TITLE:"' + w + '"').join(' AND ') + (place !== 'world' ? ' AND AFF:"' + PLACES[place][1] + '"' : '') + ' AND HAS_ABSTRACT:y AND SRC:MED' + (strong ? ' AND ' + STRONG : '') + ' NOT PUB_TYPE:"Retracted Publication" AND FIRST_PDATE:[1900-01-01 TO ' + today() + '] sort_date:y');
-  const plain = (s) => String(s || '').replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+  const plain = (s) => String(s || '').replace(/<[^>]*>/g, '').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/<\/?[a-z][^>]*>/gi, '').replace(/\s+/g, ' ').trim();
   // the authors' own conclusion, never rewritten: the section "Conclusion", or the sentence that concludes
   function conclusion(a) {
     const parts = String(a || '').split(/<h4>/).slice(1).map((p) => { const i = p.indexOf('</h4>'); return [p.slice(0, i), plain(p.slice(i + 5))]; });
-    let t = (parts.find((p) => /conclu|interpretation|significance/i.test(p[0])) || [])[1];
-    const S = (x) => x.split(/(?<=[.!?])\s+(?=[A-Z])/).filter((s) => !/registration|PROSPERO|ClinicalTrials|CRD\d/i.test(s));
-    if (!t) { const all = S(plain(a)), i = all.findIndex((s) => /^(in conclusion|we conclude|in summary|overall|our (results|findings)|these (results|findings))/i.test(s)); t = i >= 0 ? all.slice(i, i + 2).join(' ') : all.slice(-1)[0] || ''; }
-    const s = S(t); return s.slice(0, s[0] && s[0].split(' ').length > 28 ? 1 : 2).join(' ');
+    // the number of a study in a register is not a conclusion, and "more research is needed" is not a result
+    const REG = /regist(er|ry|ration)|PROSPERO|ClinicalTrials|CRD\d|NCT\s?\d|ISRCTN|ChiCTR|\bdoi\b|copyright|©/i, MORE = /(stud(y|ies)|research|trials?|work|investigations?)\b.{0,60}\b(needed|required|warranted|necessary)|should be (incorporated|conducted|investigated)|support the need for/i;
+    const S = (x) => x.split(/(?<=[.!?])\s+(?=[A-Z])/).filter((s) => s && !REG.test(s)), best = (l) => { const f = l.filter((s) => !MORE.test(s)); return f.length ? f : l; };
+    let s = S((parts.find((p) => /conclu|interpretation|significance/i.test(p[0])) || ['', ''])[1]);
+    if (!s.length) { const all = S(plain(a)), i = all.findIndex((x) => /^(in conclusion|we conclude|in summary|overall|our (results|findings)|these (results|findings))/i.test(x)); s = i >= 0 ? all.slice(i, i + 2) : best(all.slice(-3)).slice(-1); }
+    s = best(s); return s.slice(0, s[0] && s[0].split(' ').length > 28 ? 1 : 2).join(' ');
   }
   const KIND = (L) => { const t = (L || []).join('|'); return /Meta-Analysis/i.test(t) ? 'meta' : /Systematic/i.test(t) ? 'review' : /Randomized/i.test(t) ? 'trial' : 'study'; };
-  const land = (s) => plain((String(s || '').split(';')[0].replace(/Electronic address.*/i, '').split(',').pop() || '')).replace(/\.$/, '').slice(0, 40);
+  const land = (s) => plain((String(s || '').split(';')[0].replace(/Electronic address.*/i, '').replace(/[.\s]*\S+@\S+/g, '').split(',').pop() || '')).replace(/\.$/, '').slice(0, 40);
   const doi = (d) => { const m = /10\.\d{4,9}\/\S+/.exec(String(d || '')); return m ? 'https://doi.org/' + m[0] : ''; };
   const one = (r) => ({ t: plain(r.title).replace(/\.$/, ''), y: +r.publication_year || 0, c: +r.cited_by_count || 0, u: doi(r.doi) });
   async function load(q, place, get) {
     const key = alex, [years, top, first, strong, any] = await Promise.all([get(key(q, place, '&group_by=publication_year')), get(key(q, place, '&sort=cited_by_count:desc&per_page=50&select=title,publication_year,cited_by_count,doi')), get(key(q, place, ',cited_by_count:>9&sort=publication_date&per_page=1&select=title,publication_year,cited_by_count,doi')), get(pmc(q, place, 1, 5)), get(pmc(q, place, 0, 1))]);
     const Y = (years.group_by || []).map((g) => [+g.key, g.count]).filter((g) => g[0] >= 1900).sort((a, b) => a[0] - b[0]);
-    const list = ((strong.resultList || {}).result || []).map((r) => ({ t: plain(r.title).replace(/\.$/, ''), d: r.firstPublicationDate || '', j: ((r.journalInfo || {}).journal || {}).title || '', p: land(r.affiliation), k: KIND((r.pubTypeList || {}).pubType), x: conclusion(r.abstractText), u: r.doi ? doi(r.doi) : 'https://europepmc.org/article/MED/' + encodeURIComponent(r.id) })).filter((r) => r.x);
+    const list = ((strong.resultList || {}).result || []).map((r) => ({ t: plain(r.title).replace(/\.$/, ''), d: r.firstPublicationDate || '', j: ((r.journalInfo || {}).journal || {}).title || '', p: land(r.affiliation), k: KIND((r.pubTypeList || {}).pubType), x: conclusion(r.abstractText), u: r.doi ? doi(r.doi) : 'https://europepmc.org/article/MED/' + encodeURIComponent(r.id) })).filter((r) => r.x && r.d <= today());
     return { q: clean(q), place, at: new Date().toISOString(), n: Y.reduce((a, g) => a + g[1], 0), Y, first: (first.results || []).map(one)[0] || null, turn: turns((top.results || []).map(one), (first.results || []).map(one)[0]), strong: strong.hitCount || 0, all: any.hitCount || 0, list };
   }
   // turning points: the most cited study of each period, so that the whole story is covered
