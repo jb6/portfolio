@@ -10,11 +10,12 @@ const get = async (u) => { const r = await fetch(u.includes('openalex') && KEY ?
   limit = () => refused++;
   const places = KEY ? Object.keys(H.PLACES) : ['world'], day = Math.floor(Date.now() / 864e5), turn = KEY ? 4 : 2;
   const jobs = places.flatMap((p) => Object.values(H.SECTIONS).flat().map((q) => [q, p]));
+  for (const k in data) if (!jobs.some(([q, p]) => k === p + '|' + H.clean(q))) delete data[k]; // a subject that was removed
   for (const [i, [q, p]] of jobs.entries()) {
     const k = p + '|' + H.clean(q);
     try {
-      const got = await H.load(q, p, get, refused > 3 || (!!data[k] && i % turn !== day % turn)) // after a few refusals, the library is left in peace until tomorrow
-, r = H.merge(got, data[k]);
+      // after a few refusals, the library is left in peace until tomorrow
+      const got = await H.load(q, p, get, refused > 3 || (!!data[k] && i % turn !== day % turn)), r = H.merge(got, data[k]);
       if (r.no || !r.Y.length) throw new Error('incomplete: ' + (r.no || 'no year'));
       subject(k, r); data[k] = r; got.no ? part++ : full++;
     } catch (e) { no++; console.error('kept the previous version:', k, e.message); }
