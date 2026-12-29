@@ -1533,7 +1533,7 @@ body[data-page="home"] .image-cards.two,.pro-project-grid.two{grid-template-colu
 .gx{padding:96px 0 110px}.gx h2{font-size:clamp(32px,4vw,52px);letter-spacing:-.04em;color:#fff;margin:0 0 34px;line-height:1.08}
 .gg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.gc{display:flex;flex-direction:column;border-radius:26px;overflow:hidden;text-decoration:none;color:#fff;background:var(--b);transition:transform .25s}.gc:hover{transform:translateY(-4px)}.gc:focus-visible{outline:3px solid #fff;outline-offset:3px}.gc .art{position:relative;height:350px;overflow:hidden}.gc .art img{position:absolute;box-shadow:0 24px 60px rgba(5,5,25,.5)}.gc .tx{flex:1;padding:22px 28px 28px;background:rgba(6,5,22,.36)}.gc h3{font-size:30px;letter-spacing:-.03em;margin:0 0 5px;color:#fff}.gc p{margin:0;font-size:17px;line-height:1.5;color:#efeaff}.gc em{font-style:normal;font-weight:700;display:inline-block;margin-top:14px;border-bottom:2px solid}
 .ph{border-radius:14.6%/6.6%}
-.b1{--b:linear-gradient(135deg,#1d3fae,#0f1c4a)}.b2{--b:linear-gradient(135deg,#5b38de,#24135f)}.b3{--b:linear-gradient(135deg,#49b7e0,#1c5d8f)}.b4{--b:linear-gradient(135deg,#1b22a8,#0a0d50)}
+.b1,.b2,.b3,.b4{--b:linear-gradient(150deg,#6246e4,#3a249c 55%,#1f1258)}
 .px{padding:84px 0;border-top:1px solid rgba(190,145,255,.13)}.px .hd4{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 60px;align-items:end;margin-bottom:32px}.px h2{font-size:clamp(40px,5vw,68px);letter-spacing:-.045em;line-height:1;margin:0 0 12px;color:#fff}.px .hp-tag{margin:0;font-size:22px}.px .st4{color:#cda9ff;font-weight:650;font-size:16px;margin:0 0 12px}.px .hd4>div:last-child p{margin:0;color:#d6d0e4;font-size:18px;line-height:1.6}
 .stg{position:relative;border-radius:30px;background:var(--b);overflow:hidden;display:block;aspect-ratio:1240/620}.stg img{position:absolute;box-shadow:0 30px 80px rgba(5,5,25,.55)}
 .fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin:28px 0 0}.fx p{margin:0;color:#cbc5d8;font-size:16.5px;line-height:1.55}.fx b{display:block;color:#fff;font-size:18px;margin-bottom:3px}
@@ -1550,3 +1550,34 @@ body[data-page="home"] .image-cards.two,.pro-project-grid.two{grid-template-colu
 @media(max-width:860px){.hx .wrap{grid-template-columns:minmax(0,1fr);gap:34px;padding-top:48px;padding-bottom:56px}.d1{left:0}.d2{right:0}.d3{left:0}}
 .d3{left:1%}.rl-grid{grid-template-columns:minmax(0,1.75fr) minmax(0,1fr)!important;align-items:start!important}.tw3 img{height:auto!important;border:0!important;border-radius:14.6%/6.6%!important}
 @media(max-width:860px){.rl-grid{grid-template-columns:minmax(0,1fr)!important}}
+
+
+/* whole screens, side by side */
+.stg{aspect-ratio:auto;height:auto;display:flex;align-items:center;justify-content:center;gap:34px;padding:52px 44px 40px;text-decoration:none;color:#fff;transition:transform .25s}
+.stg:hover{transform:translateY(-3px)}.stg:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.stg::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 75% at 50% 30%,rgba(255,255,255,.2),transparent 70%)}
+.stg figure,.art figure{position:relative;margin:0;min-width:0}.stg img,.gc .art img{position:static;display:block;width:100%;height:auto}
+.stg .f{flex:0 1 212px}.stg .w{flex:0 1 676px}.stg .w.big{flex-basis:790px}.stg .w.half{flex:1 1 0}.stg.b3{gap:40px}.stg.b3 .f{flex-basis:226px}
+.stg .f img,.art .f img{border-radius:14.6%/6.6%;box-shadow:0 22px 50px rgba(4,5,28,.45)}.stg .w img,.art .w img{border-radius:12px;box-shadow:0 26px 60px rgba(4,5,28,.45)}
+.stg figcaption{text-align:center;font-size:16px;line-height:1.4;color:#e8e6fa;margin-top:20px}.stg figcaption b{display:block;color:#fff;font-size:18px}
+.gc .art{display:flex;align-items:center;justify-content:center;gap:20px;height:356px;padding:26px 28px}.gc .art .f{flex:0 0 142px}.gc .art .w{flex:0 1 370px}.gc .art .w.solo{flex-basis:470px}
+@media(max-width:860px){.stg,.stg.b3{flex-wrap:wrap;gap:26px 20px;padding:30px 20px 26px;height:auto}.stg .f,.stg.b3 .f,.stg.sh .f:first-child{flex:0 1 calc(50% - 10px);max-width:210px}.stg .w,.stg .w.big,.stg .w.half{flex:0 0 100%;order:3}.stg .f img{width:100%!important}.gc .art{height:auto;padding:26px 18px;gap:12px}.gc .art .f{flex:0 0 30%}.gc .art .w{flex:1 1 0}}
+@media(prefers-reduced-motion:reduce){.stg{transition:none}.stg:hover{transform:none}}
+
+/* home: the planet alone */
+.hx{min-height:min(720px,calc(100vh - 78px));background-position:50% 40%}.hx .wrap{grid-template-columns:minmax(0,1fr);padding-block:110px}.hx h1{font-size:clamp(34px,4vw,56px);line-height:1.1;max-width:12em}.hx .hp-intro{font-size:19px;max-width:520px}
+@media(max-width:860px){.hx{min-height:560px;align-items:end;background-image:linear-gradient(180deg,transparent 20%,rgba(5,6,15,.82) 62%),url(assets/cover.jpg)!important;background-position:0 0,64% 50%!important}.hx .wrap{padding-block:230px 44px}}
+
+.gc .art .w.solo{flex-basis:440px}
+
+/* the projects sit on the horizon of the planet */
+.gc,.stg{background:#0b0919;border:1px solid rgba(178,140,255,.2);isolation:isolate}
+.gc{position:relative}.gc .tx{background:none;position:relative;z-index:1;padding-top:26px}
+.gc .art{overflow:visible;z-index:1}
+.gc::before,.stg::before{content:"";position:absolute;z-index:0;inset:auto;left:50%;width:330%;aspect-ratio:1;border-radius:50%;transform:translateX(-50%);top:206px;background:linear-gradient(#150d2b,#0b0919 170px);box-shadow:0 -1px 2px #f3e6ff,0 -4px 14px rgba(205,140,255,.95),0 -22px 60px rgba(146,80,255,.75),0 -70px 150px rgba(104,56,232,.6)}
+.gc::after{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(1.4px 1.4px at 12% 14%,#fff,transparent),radial-gradient(1px 1px at 30% 7%,#cbb9ff,transparent),radial-gradient(1.3px 1.3px at 84% 11%,#fff,transparent),radial-gradient(1px 1px at 93% 27%,#cbb9ff,transparent),radial-gradient(1px 1px at 6% 33%,#fff,transparent)}
+.gc .art img,.stg img{box-shadow:0 24px 50px rgba(3,2,14,.7),0 0 0 1px rgba(255,255,255,.08)!important}
+.gc:hover{border-color:rgba(200,170,255,.5)}
+.stg::before{width:260%;top:40%}.stg figure{z-index:1}
+.hx .bf{margin:34px 0 0;font-size:16px;color:#bdb3d6}
+@media(max-width:860px){.gc::before{width:330%;top:128px}.stg::before{width:420%;top:36%}}

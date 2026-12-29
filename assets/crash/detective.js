@@ -1,0 +1,53 @@
+"use strict";
+// The detective. It never sees the fault. It has the log, a list of causes, and checks that only read.
+const CHECK={ // question, how, possible results
+rail:['The lowest voltage of the chip','Board controller (BMC), voltage history',{ok:'Always correct',missing:'No voltage at power-on',fell:'Good at rest, too low during the calculation'}],
+boot:['How far the firmware started','Boot status, read by the board controller',{ready:'Started',stuck:'Stopped during the start',dead:'No answer'}],
+link:['The state of the PCIe link','Link status on the computer’s side',{up:'Up',never:'It never came up',dropped:'It was up, then it dropped'}],
+temp:['The temperature','Sensor of the board',{ok:'Normal',hot:'Above the limit'}],
+ring:['Did the chip take the command?','Compare the two indexes of the command queue',{taken:'Yes',notseen:'No, it never saw it',dead:'The chip doesn’t answer'}],
+stage:['The last step the chip finished','Status of command 42 in the chip',{none:'None',fetched:'It read the command',moved:'It received the data',done:'It finished the calculation',dead:'The chip doesn’t answer'}],
+prog:['Is the calculation moving?','Read the progress counter twice',{moves:'Yes, slowly',stopped:'No, it’s stopped',end:'It’s finished',dead:'The chip doesn’t answer'}],
+ecc:['The memory error counters','Counters of the two memories in the chip',{zero:'No error',sram:'Error in the fast memory (SRAM)',hbm:'Error in the big memory (HBM)',dead:'The chip doesn’t answer'}],
+dma:['The state of the data transfer','Status of the DMA engine, which moves the data',{ok:'No error',badaddr:'It refused the address',stuck:'It started and never ended',dead:'The chip doesn’t answer'}],
+desc:['The order, as the chip read it','Copy of the descriptor in the chip',{full:'Complete',empty:'Address empty, but marked “ready”',dead:'Nothing to read'}],
+peers:['Where are the other chips?','Compare the last step of each chip',{same:'No other chip stopped first',other:'Another chip stopped first'}],
+irq:['The “finished” signal','Compare signals sent by the chip and received by the driver',{none:'Not sent',masked:'Sent, not received',received:'Received',dead:'The chip doesn’t answer'}],
+waiter:['Who was woken up?','Number of the command in the driver’s trace',{nobody:'Nobody',right:'Command 42',old:'Command 41, the previous one'}],
+buf:['The result inside the chip','Compare it with the same calculation on a CPU',{right:'Correct',wrong:'False',dead:'No result'}],
+cpu:['The result that the CPU reads','Compare it with the chip’s memory',{same:'The same',diff:'Different: the CPU has old data',dead:'No result'}]};
+const live={rail:'ok',boot:'ready',link:'up',temp:'ok',ring:'taken',ecc:'zero',dma:'ok',desc:'full',peers:'same'},gone={ring:'dead',stage:'dead',prog:'dead',ecc:'dead',dma:'dead',desc:'dead',irq:'dead',buf:'dead',cpu:'dead',waiter:'nobody',peers:'same',temp:'ok'},wait={irq:'none',waiter:'nobody',buf:'dead',cpu:'dead'},fin={stage:'done',prog:'end'};
+const S='Silicon',B='Board',W='Firmware',V='Driver',C='Fleet';
+// name, step of the machine 0-7, what the log shows, what each check must give, checks that prove it, owner, mechanism, repair in one change, test to keep, source
+const CAUSE={
+power:['A power rail is missing',0,'notfound',{...gone,rail:'missing',boot:'dead',link:'never'},['rail'],B,'The chip never received its voltage, so nothing started.','Restore the rail','Power on 100 times, and measure the rail each time','G'],
+fw:['The firmware didn’t start',0,'notfound',{...gone,rail:'ok',boot:'stuck',link:'never'},['boot'],W,'The voltage is good, but the start stopped before “ready”.','Load a good firmware image','Give a damaged image: the chip must refuse it and use the backup','G'],
+link:['The PCIe link never came up',1,'notfound',{...gone,rail:'ok',boot:'ready',link:'never'},['link'],B,'The chip is ready, but the computer has no connection with it.','Make the link start','Cold and warm start, many times, with the link checked each time','R'],
+sag:['The voltage fell under load',0,'lost',{...gone,rail:'fell',boot:'dead',link:'dropped'},['rail'],B,'The calculation needed a lot of current. The voltage fell, and the chip restarted.','Limit the current at the start of the calculation','Start all the cores together, and record the lowest voltage','G'],
+linkdrop:['The PCIe link broke during the work',1,'lost',{...gone,rail:'ok',boot:'ready',link:'dropped'},['link','rail'],B,'The chip still has power, but the computer lost its connection.','Make the link stable','Long transfer at full speed, with the link errors counted','R'],
+queue:['The chip never saw the command',2,'timeout',{...live,...wait,ring:'notseen',stage:'none',prog:'stopped',desc:'dead'},['ring'],V,'The driver wrote the command in the queue, but the chip’s index didn’t move.','Send the queue index to the chip','Fill the queue, turn around its end, and check that each command is taken','G'],
+map:['The chip received a bad memory address',3,'abort',{...live,...wait,dma:'badaddr',desc:'full',stage:'fetched',prog:'stopped'},['dma','desc'],V,'The order is complete, but its address isn’t open for the chip.','Open this memory for the chip','Transfer at the limits of the memory block, and with a refused mapping','D'],
+barrier:['The chip read the order before it was complete',3,'abort',{...live,...wait,dma:'badaddr',desc:'empty',stage:'fetched',prog:'stopped'},['desc'],V,'“Ready” arrived before the address, because two writes changed order.','Put a memory barrier before “ready”','Repeat many short orders, and check each field that the chip read','D'],
+dmaeng:['The transfer engine is stuck',3,'timeout',{...live,...wait,dma:'stuck',stage:'fetched',prog:'stopped'},['dma'],S,'The address is good, the transfer started, and it never ended.','Reset only the transfer engine','Stop a transfer in the middle, then recover without losing the next one','N'],
+hang:['A core stopped in the middle',4,'timeout',{...live,...wait,stage:'moved',prog:'stopped'},['prog','peers','ecc'],W,'The data arrived, there’s no memory error, no other chip is late, but the counter doesn’t move.','Start the core again','Same work on the same core: the driver must report the last step and stop','N'],
+hot:['The chip is too hot, so it slowed down',4,'timeout',{...live,...wait,temp:'hot',stage:'moved',prog:'moves'},['temp','prog'],B,'The calculation still moves, but too slowly for the time limit.','Restore the cooling','Full load for one hour, with speed and temperature recorded','G'],
+peer:['Another chip stopped first',7,'timeout',{...live,...wait,stage:'moved',prog:'stopped',peers:'other'},['peers'],C,'This chip is healthy. It waits for a result from a chip that stopped.','Restart the chip that stopped','Stop one chip on purpose: the others must name it','N'],
+sram:['Memory error in the fast memory (SRAM)',4,'hwerr',{...live,...wait,ecc:'sram',stage:'moved'},['ecc'],S,'The chip detected an error that it can’t correct in its small, fast memory.','Replace the chip','Inject the error: the job must stop and the result must be refused','N'],
+hbm:['Memory error in the big memory (HBM)',4,'hwerr',{...live,...wait,ecc:'hbm',stage:'moved'},['ecc'],S,'The chip detected an error that it can’t correct in its large memory.','Repair or replace this memory','Inject the error: the job must stop and the result must be refused','N'],
+irqoff:['The “finished” signal was blocked',5,'timeout',{...live,...fin,irq:'masked',waiter:'nobody',buf:'right',cpu:'dead'},['irq'],V,'The chip finished and sent its signal. The signal was switched off on the way.','Open this interrupt','Drop one signal on purpose: the driver must read the status and recover','Q'],
+waiter:['The driver woke up the wrong command',6,'timeout',{...live,...fin,irq:'received',waiter:'old',buf:'right',cpu:'dead'},['waiter'],V,'The signal arrived, but the driver gave it to the previous command.','Compare the number of the command before waking it','Send a late answer from command 41 while command 42 waits','G'],
+cache:['The CPU read old data',6,'wrong',{...live,...fin,irq:'received',waiter:'right',buf:'right',cpu:'diff'},['cpu','buf'],V,'The result in the chip is good. The CPU read an old copy from its cache.','Refresh the CPU’s copy after the transfer','Send a different pattern each time, and compare every byte','D'],
+silent:['The chip calculated a false result',4,'wrong',{...live,...fin,irq:'received',waiter:'right',buf:'wrong',cpu:'same'},['buf','cpu'],S,'Everything says “good”, but the result is already false in the chip.','Remove this chip from service','Known calculations, compared with a CPU, before each long job','G']};
+const SYM={timeout:'The driver waited, then stopped',abort:'A transfer was refused',notfound:'The device isn’t found',lost:'The device disappeared during the work',hwerr:'The chip reported a memory error',wrong:'The result is false'};
+// what the log says, and nothing more
+function readLog(t){const o={},l=t.toLowerCase(),line=re=>t.split('\n').find(x=>re.test(x))||'';const add=(k,v,re)=>{if(!o[k]&&re.test(l))o[k]={v,line:line(new RegExp(re.source,'i')).trim()}};
+add('sym','hwerr',/neuron_hw_err|\b120[12]\b|uncorrectable (memory|error)|(sram|hbm)[_ ]uncorrectable/);add('sym','lost',/device lost|off the bus|0xffffffff/);add('sym','notfound',/not found|device missing|no such device/);add('sym','abort',/dma[^\n]*abort|\b1203\b/);add('sym','wrong',/not the expected|wrong result|mismatch/);add('sym','timeout',/time[- ]?out|timed out|\b1200\b|\bhang\b/);
+if(!o.sym||o.sym.v==='hwerr'){add('ecc','sram',/sram[^\n]*uncorrect|\b1202\b/);add('ecc','hbm',/hbm[^\n]*uncorrect|\b1201\b/)}
+add('stage','done',/completion=yes|device status: command \d+ done/);return o}
+const fits=(id,k,v)=>k==='sym'?CAUSE[id][2]===v:CAUSE[id][3][k]===undefined||CAUSE[id][3][k]===v;
+function state(obs){const left=[],out={};for(const id in CAUSE){let bad=null;for(const k in obs)if(obs[k].v!==null&&!fits(id,k,obs[k].v)){bad=k;break}bad?out[id]=bad:left.push(id)}
+ const proved=left.length===1&&CAUSE[left[0]][4].every(k=>obs[k]&&obs[k].v===CAUSE[left[0]][3][k]);
+ let next=null;if(left.length&&!proved){if(left.length===1)next=CAUSE[left[0]][4].find(k=>!obs[k])||null;else{let best=.001;for(const k in CHECK){if(obs[k])continue;const g={};left.forEach(id=>{const v=CAUSE[id][3][k]??'?';g[v]=(g[v]||0)+1});let e=0;for(const v in g){const p=g[v]/left.length;e-=p*Math.log2(p)}if(e>best){best=e;next=k}}}}
+ return{left,out,proved,next}}
+function solve(log,probe){const obs=readLog(log);let s=state(obs),n=0;while(s.next){const v=probe(s.next);obs[s.next]={v,line:''};n++;s=state(obs)}return{...s,obs,n}}
+if(typeof module!=='undefined')module.exports={solve,CAUSE,CHECK,state,readLog};
