@@ -1581,3 +1581,14 @@ body[data-page="home"] .image-cards.two,.pro-project-grid.two{grid-template-colu
 .stg::before{width:260%;top:40%}.stg figure{z-index:1}
 .hx .bf{margin:34px 0 0;font-size:16px;color:#bdb3d6}
 @media(max-width:860px){.gc::before{width:330%;top:128px}.stg::before{width:420%;top:36%}}
+
+/* the blue planet */
+.hx{background:#03040f url(assets/planet.webp) 50% 46%/cover no-repeat}
+.hx .hp-link,.hp-link{color:#b4c2ff}
+.gc,.stg{background:#070a1b;border-color:rgba(130,155,255,.2)}
+.gc::before,.stg::before{background:linear-gradient(#0d1536,#070a1b 170px);box-shadow:0 -1px 2px #eaf1ff,0 -4px 14px rgba(130,170,255,.95),0 -22px 60px rgba(66,104,255,.75),0 -70px 150px rgba(52,66,226,.6)}
+.gc:hover{border-color:rgba(160,182,255,.55)}
+@media(max-width:860px){.hx{background-image:linear-gradient(180deg,transparent 30%,rgba(3,4,15,.88) 66%),url(assets/planet-s.webp)!important;background-size:auto,auto 480px!important;background-position:0 0,50% -40px!important;background-repeat:no-repeat!important;background-color:#03040f!important}}
+.hx .hp-intro{max-width:460px}.st4,.kicker,.footer a{color:#a9bbff!important}
+.nav a::after,.nav a.active::after,.nav nav a[aria-current]::after{background:#8ea6ff!important}
+@media(min-width:1600px){.hx{min-height:min(880px,calc(100vh - 78px));background-position:50% 34%}}
