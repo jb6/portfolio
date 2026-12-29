@@ -1,50 +1,33 @@
 # Joyce Bessis: portfolio
 
-Source of [joycebessis.com](https://joycebessis.com). Plain HTML, CSS and JavaScript, no build step.
+Source of [joycebessis.com](https://joycebessis.com). HTML, CSS and JavaScript, no framework and no build step.
 
-## Main project: Shami
+![Home page, with a blue planet](assets/readme-home.jpg)
 
-One case per damaged vehicle, from the client's first WhatsApp message to the closed report, for car damage assessors.
+## Projects
 
-**[Try the live demo](https://joycebessis.com/shami-demo.html)** (WhatsApp, office dashboard and field app, sample data) · **[Read the case study](https://joycebessis.com/shami.html)**
+| Project | What it is | Tech |
+| --- | --- | --- |
+| **[Crash Finder](https://joycebessis.com/crash-finder.html)** | 1,000 AI chips stop together. It finds the one that failed first, and shows the proof. [User manual](docs/crash-finder/USER_MANUAL.md), [specification](docs/crash-finder/SPECIFICATION.md) | JavaScript, Python, RAG updated every day |
+| **Shami** | A car accident becomes a clear case, from the WhatsApp message to the receipt. [Demo](https://joycebessis.com/shami-demo.html), [case study](https://joycebessis.com/shami.html), private code | Python, FastAPI, PostgreSQL, LLM with structured output |
+| **[Multilingual RAG](https://github.com/jb6/multilingual-rag)** | Answers questions about a company's documents in three languages, with the source. [Demo](https://joycebessis.com/rag-demo.html) | Python, FastAPI, evaluation set |
+| **Magic Quest** | The school program becomes a game that finds each child's weak points. [Demo](https://joycebessis.com/magic-quest-demo.html), private code | JavaScript, no server |
 
-![Office dashboard of the running system, sample data](assets/shami-dashboard.jpg)
+## Crash Finder in short
 
-| Part | State |
-| --- | --- |
-| WhatsApp engine | Runs in a simulator, in Hebrew: 16 explicit states, 89 automated tests on the whole backend |
-| Office dashboard | Runs with demo data: 8 work queues, case page, status actions, history. Notes and editing are next |
-| Field app for the assessor | Designed, not coded yet |
+When one AI chip fails, all the others wait for it, then complain. The logs are full of errors from chips that have no problem. Crash Finder reads the logs of all the machines, corrects their clocks, and finds the first failure.
 
-**Backend:** Python, FastAPI, PostgreSQL. The code is private. The demo page is a small JavaScript copy of the flow.
+![The wall of chips, with the first failure in red](assets/crash/wall-answer.webp)
 
-### Engineering decisions
+- It knows the main error messages of NVIDIA, AMD, AWS Trainium, Intel Gaudi and PyTorch.
+- It can watch a folder of logs in real time.
+- Every day, it reads the official documents and the public issues again, and shows the right passage with its source.
+- On 1,200 invented crashes, it names the right chip, or the log that is missing. It hasn't been tried on a real cluster yet.
 
-- **Code drives the conversation, not the AI.** The AI fills a fixed form; an unknown value is refused, and simple rules take over after 8 seconds.
-- **The same message can arrive twice.** A unique event ID in the database stops duplicates, and the retry gets the first answer.
-- **A case number is not a permission.** The server checks that the case belongs to the sender.
-- **The AI never produces a date.** It can say "yesterday"; the code calculates the date from the time of the message.
+## Run it on your computer
 
-## Other projects
-
-- [multilingual-rag](https://github.com/jb6/multilingual-rag): questions in Hebrew, French or English over documents in three languages, with an evaluation set.
-- [shami-documents](https://github.com/jb6/shami-documents): fee statements and receipts from a photo of the registration, used by an office.
-
-## Site notes: add a song
-1. Put the audio file in `assets/audio/`.
-2. Put the cover image in `assets/covers/`.
-3. Add one item to `music-data.js`:
-
-```js
-{
-  title: "Two Shadows",
-  file: "assets/audio/two-shadows.mp3",
-  cover: "assets/covers/two-shadows.jpg",
-  description: "Original composition · AI-assisted production",
-  tags: ["Songwriting", "AI Music"]
-}
+```
+python -m http.server
 ```
 
-The Creative Lab page renders the cover and audio player automatically.
-
-The site is `noindex` while under review.
+Then open `http://localhost:8000`.

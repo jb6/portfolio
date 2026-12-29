@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Crash Finder: specification</title><meta name="description" content="An AI chip crashed. Crash Finder asks one question at a time, until the cause is proved.">
+<link rel="stylesheet" href="styles.css?v=20261229f"><link rel="stylesheet" href="demo.css?v=20261229f"><link rel="stylesheet" href="assets/crash/crash.css?v=20261229f"><style>.dc{max-width:1000px;margin:0 auto;color:#d3dcf8;font-size:17.5px;line-height:1.62}.dc h1{font-size:clamp(32px,4vw,46px);margin:14px 0 14px}.dc h2{font-size:28px;margin:52px 0 14px;scroll-margin-top:96px}.dc h3{font-size:21px;margin:30px 0 10px}.dc p{margin:0 0 15px}.dc a{color:#b4c4ff;text-underline-offset:3px}.dc ul,.dc ol{margin:0 0 18px;padding-left:24px}.dc li{margin:0 0 7px;padding-left:4px}.dc strong{color:#fff}.dc code{background:#17214d;border-radius:6px;padding:2px 7px;font:.86em ui-monospace,Menlo,Consolas,monospace;color:#e3eaff}.dc img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid rgba(140,164,255,.25);margin:22px 0 26px}.tw{overflow-x:auto;margin:0 0 22px;border:1px solid rgba(140,164,255,.2);border-radius:16px;background:#0e1534}.dc table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}.dc th{text-align:left;color:#fff;padding:13px 16px;border-bottom:1px solid rgba(140,164,255,.3);background:#141d47;vertical-align:bottom}.dc td{padding:12px 16px;border-top:1px solid rgba(140,164,255,.13);vertical-align:top}.dc .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:34px}.dc .top a{text-decoration:none}.toc{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0!important;list-style:none}.toc li{margin:0!important;padding:0!important}.toc a{display:block;border:1px solid rgba(140,164,255,.3);border-radius:11px;padding:8px 14px;text-decoration:none;color:#fff;font-size:15.5px}.toc a:hover{background:rgba(140,164,255,.14)}@media(max-width:620px){.dc{font-size:16.5px}.dc table{min-width:640px}}@media print{body{background:#fff!important}.nav,.footer,.toc,.top{display:none}.dc,.dc h1,.dc h2,.dc h3,.dc strong,.dc th{color:#111!important}.tw,.dc th{background:#fff}}</style></head><body data-page="projects"><header class="nav">
+  <div class="wrap nav-inner">
+    <a class="name brand-lockup" href="index.html"><span class="brand-name">Joyce Bessis</span></a>
+    <nav class="menu" id="primary-menu" aria-label="Primary">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="projects.html" data-nav="projects">Projects</a>
+      <a href="experience.html" data-nav="experience">Background</a>
+    </nav>
+    <div class="nav-right">
+      <button class="mobile-toggle" type="button" aria-label="Open navigation" aria-controls="primary-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="cf"><div class="wide"><article class="dc"><div class="top"><a href="crash-finder.html">← Crash Finder</a><a href="crash-manual.html">User manual</a></div><h1 id="crash-finder-specification">Crash Finder: specification</h1>
+<p>Version 3.0, 29 December 2026. Author: Joyce Bessis. Status: working prototype. Real error messages and real documents, invented crashes.</p>
+<h2 id="1-the-problem">1. The problem</h2>
+<p>In a big AI calculation, all the chips exchange their results at each step. If one chip stops, all the others wait. After a delay, often 10 minutes, each of them writes an error.</p>
+<ul>
+<li>Meta reports 419 unexpected stops in 54 days, on 16,384 chips (<a href="https://arxiv.org/pdf/2407.21783">source</a>).</li>
+<li>PyTorch explains that the first chip that complains is rarely the guilty one (<a href="https://pytorch.org/blog/flight-recorder/">source</a>).</li>
+<li>The clocks of the machines are different, so “the first line in the logs” can be false.</li>
+</ul>
+<p><strong>The goal.</strong> From the logs of all the machines, name the first chip that failed, with the proof. If the proof is missing, say which log to look for.</p>
+<p><strong>The users.</strong> The engineers on call for AI machines, and the driver, firmware and hardware teams who receive the problem after them.</p>
+<h2 id="2-the-same-problem-at-each-maker">2. The same problem at each maker</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Maker</th>
+<th>What the log says</th>
+<th>What the engineer must decide</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVIDIA</td>
+<td><code>Xid 79</code>, <code>Xid 48</code>, <code>Xid 74</code>, <code>Xid 94</code>, <code>Xid 95</code></td>
+<td>The link, the memory, or the chip at the other end?</td>
+</tr>
+<tr>
+<td>AMD</td>
+<td><code>ring sdma0 timeout</code>, then <code>GPU reset begin</code> on several chips</td>
+<td>Which one was first? A reset can disturb the chips connected to it</td>
+</tr>
+<tr>
+<td>AWS Trainium</td>
+<td><code>NEURON_HW_ERR=SRAM_UNCORRECTABLE_ERROR</code>, <code>missing collectives status</code></td>
+<td>Which worker has the hardware error, and which ones only wait?</td>
+</tr>
+<tr>
+<td>Intel Gaudi</td>
+<td><code>RAZWI</code>, <code>heartbeat</code></td>
+<td>The firmware, or a wrong address from the program?</td>
+</tr>
+<tr>
+<td>All</td>
+<td>A false result, with no error</td>
+<td>Which chip is wrong, when nobody says anything?</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-how-it-works">3. How it works</h2>
+<ol>
+<li><strong>Read.</strong> Each line gives a time, a machine, a chip, and maybe a known error. The PCIe address is changed into a chip number, when the log gives the list.</li>
+<li><strong>Correct the clocks.</strong> The machines finish the same step together. The difference between their times for the same steps is the difference between their clocks. The tool takes the median.</li>
+<li><strong>Sort the errors.</strong> Each known message is a <em>cause</em> (this chip has a problem), an <em>effect</em> (it waits, or it was reset because of another one), or <em>noise</em>.</li>
+<li><strong>Find who is missing.</strong> The chips that wait write that they wait. The one that never wrote it is the one they waited for.</li>
+<li><strong>Compare the results.</strong> If the log has a fingerprint of the result at each step, a chip that is different from the majority is wrong, even with no error.</li>
+<li><strong>Judge.</strong> Take the first cause. Then check it with the other facts.</li>
+</ol>
+<h3 id="when-does-it-say-found">When does it say “Found”?</h3>
+<p>All these conditions must be true:</p>
+<ul>
+<li>The clocks could be corrected.</li>
+<li>The error didn’t come after the others began to wait.</li>
+<li>The error came before the wait, or this chip is the only one that never complained.</li>
+<li>No machine is missing from the logs.</li>
+<li>This machine wasn’t already resetting.</li>
+</ul>
+<p>If not, it says “Likely, not proved”. To say that the hardware is innocent, it also needs the kernel log of this machine, and a last message that shows what the program was doing.</p>
+<h2 id="4-the-knowledge-updated-every-day-rag">4. The knowledge, updated every day (RAG)</h2>
+<p>RAG means: search the documents first, then answer from what was found, with the source.</p>
+<pre><code>Official documents + public issues
+        | every day, at 04:17 UTC
+        v
+  update.py  -&gt;  small passages  -&gt;  knowledge.json
+                                          |
+  Crash found -&gt; the question is written -&gt; search -&gt; 3 passages + similar issues
+                                                              |
+                                              shown with their source and date
+                                                              |
+                                              prompt for the AI, with [1] [2] [3]
+</code></pre>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Choice</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Update</strong></td>
+<td>GitHub Actions, every day, and by hand when needed</td>
+<td>No server to pay for or to repair</td>
+</tr>
+<tr>
+<td><strong>Sources</strong></td>
+<td>8 official documents of NVIDIA, AMD, AWS, Intel, Linux and PyTorch, and their public issues on GitHub</td>
+<td>Public, and easy to check</td>
+</tr>
+<tr>
+<td><strong>Passages</strong></td>
+<td>About 75 words, never cut inside a sentence, with their title</td>
+<td>Short enough to read, long enough to understand</td>
+</tr>
+<tr>
+<td><strong>Search</strong></td>
+<td>BM25, in the browser. The maker of the chip counts more</td>
+<td>Error codes are exact words. BM25 finds “Xid 79”, and not only something similar</td>
+</tr>
+<tr>
+<td><strong>Question</strong></td>
+<td>Written by the tool, from the crash</td>
+<td>The person has nothing to type</td>
+</tr>
+<tr>
+<td><strong>Answer</strong></td>
+<td>The first chip is found by rules. The AI model only explains, from the passages</td>
+<td>The same logs always give the same answer</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="safety-of-the-update">Safety of the update</h3>
+<ul>
+<li>If a source doesn’t answer, its previous passages stay, with their previous date.</li>
+<li>If a document changes its format and gives no passage, the previous version stays.</li>
+<li>After each update, 18 test questions run. If less than 85% find the right document, the update is refused.</li>
+<li>Only public documents are read. Nothing from the users goes into the knowledge.</li>
+</ul>
+<h3 id="what-is-not-automatic">What is not automatic</h3>
+<p>The site has no AI model of its own: there is no server, and no secret key can be in a public page. The page writes the complete prompt, and the person uses their own assistant. In a company, the same prompt can go directly to an internal model.</p>
+<p>A new error code in the documents can be found by the search. But the tool doesn’t decide alone that it is a cause: a person must add it to the list.</p>
+<h2 id="5-real-time">5. Real time</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>How</th>
+<th>Delay</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Upload</td>
+<td>The files are read once</td>
+<td>Immediate</td>
+</tr>
+<tr>
+<td>Watch a folder</td>
+<td>The page reads the folder again and judges again when a file changes</td>
+<td>2 seconds</td>
+</tr>
+<tr>
+<td>Not built yet</td>
+<td>A small program on each machine sends the lines to one place</td>
+<td>To decide</td>
+</tr>
+</tbody>
+</table></div>
+<p>The folder mode needs Chrome or Edge on a computer. It asks for permission to read, and never writes.</p>
+<h2 id="6-results">6. Results</h2>
+<p>Each crash was invented by the program, with a random chip and clocks up to 35 seconds wrong.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Crashes</th>
+<th>Right chip</th>
+<th>Right machine only</th>
+<th>Likely, not proved</th>
+<th>Accused by mistake</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Six examples, 64 chips</td>
+<td>1,200</td>
+<td>1,000, and the missing log named 200 times</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>One line in five lost</td>
+<td>600</td>
+<td>446</td>
+<td>67</td>
+<td>87</td>
+<td>0</td>
+</tr>
+<tr>
+<td>No kernel log at all</td>
+<td>600</td>
+<td>200</td>
+<td>0</td>
+<td>400</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Kernel log of the guilty machine missing</td>
+<td>600</td>
+<td>0</td>
+<td>0</td>
+<td>600</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Clocks that can’t be corrected</td>
+<td>600</td>
+<td>0</td>
+<td>0</td>
+<td>600</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Two machines without log</td>
+<td>200</td>
+<td>0</td>
+<td>0</td>
+<td>200</td>
+<td>0</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Without the correction of the clocks, the first line in the logs shows the wrong chip in 87 crashes of 600.</li>
+<li>1,024 chips and 660 KB of logs are read in less than 0.1 second.</li>
+<li>Search: 18 questions of 18 find the right document in the first 3 results.</li>
+</ul>
+<p><strong>How to read these numbers.</strong> The crashes and the rules were written by the same person. The numbers prove that the reasoning is correct and careful. They don’t prove that it works on a real cluster. For this, it must be tried on real logs with a known cause.</p>
+<h2 id="7-files">7. Files</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crash-finder.html</code></td>
+<td>The page</td>
+</tr>
+<tr>
+<td><code>assets/crash/wall.js</code>, <code>wall.css</code></td>
+<td>The wall of chips, the answer, the upload and the live folder</td>
+</tr>
+<tr>
+<td><code>assets/crash/replay.js</code></td>
+<td>The reading of the logs, the clocks, the rules and the examples</td>
+</tr>
+<tr>
+<td><code>assets/crash/search.js</code></td>
+<td>The search in the documents</td>
+</tr>
+<tr>
+<td><code>assets/crash/knowledge.json</code></td>
+<td>The passages and the public issues. Written by the program, never by hand</td>
+</tr>
+<tr>
+<td><code>tools/crash-finder/update.py</code></td>
+<td>The daily update. Python, no package to install</td>
+</tr>
+<tr>
+<td><code>tools/crash-finder/test_search.js</code></td>
+<td>The 18 test questions</td>
+</tr>
+<tr>
+<td><code>.github/workflows/knowledge.yml</code></td>
+<td>The daily schedule</td>
+</tr>
+</tbody>
+</table></div>
+<p>On your computer: <code>python -m http.server</code>, then open <code>http://localhost:8000/crash-finder.html</code>.</p>
+<h2 id="8-how-to-add-an-error">8. How to add an error</h2>
+<ol>
+<li>In <code>replay.js</code>, add a line in <code>SIGN</code>: the text to look for, cause or effect, the name in simple words, the action, the team, what to save, and the official page.</li>
+<li>In <code>search.js</code>, add its question in <code>ASK</code>.</li>
+<li>Add an example crash in <code>scene</code>, and run the tests again.</li>
+</ol>
+<h2 id="9-privacy">9. Privacy</h2>
+<ul>
+<li>The logs are read in the browser. The page doesn’t send them.</li>
+<li>The prompt hides the IP addresses, the e-mail addresses and the AWS machine numbers. Read it before you send it: the tool can’t recognise every private word.</li>
+</ul>
+<h2 id="10-what-comes-next">10. What comes next</h2>
+<ol>
+<li>Try it on real public crashes with a known cause, and publish the failures too.</li>
+<li>Read the Flight Recorder files of PyTorch directly.</li>
+<li>A small program that collects the evidence on each machine before the reset.</li>
+<li>Compare the crashes over time: the same machine, the same cable, the same firmware version.</li>
+</ol>
+<p>For what happens inside one chip, read the <a href="crash-lab-spec.html">other specification</a>.</p>
+<h2 id="11-sources">11. Sources</h2>
+<ul>
+<li><a href="https://docs.nvidia.com/deploy/xid-errors/archive/index.html">NVIDIA, Xid errors</a> and <a href="https://docs.nvidia.com/deploy/gpu-debug-guidelines/latest/gpu-node-triage.html">GPU debug guidelines</a></li>
+<li><a href="https://rocm.docs.amd.com/projects/amdsmi/en/latest/conceptual/gpu-reset-behavior.html">AMD, GPU reset behavior</a></li>
+<li><a href="https://awsdocs-neuron.readthedocs-hosted.com/en/latest/neuron-runtime/nrt-troubleshoot.html">AWS Neuron, troubleshooting</a></li>
+<li><a href="https://community.intel.com/t5/Intel-Gaudi-AI-Accelerator/Gaudi-2-device-acquisition-failure/td-p/1678208">Intel, Gaudi forum</a></li>
+<li><a href="https://pytorch.org/blog/flight-recorder/">PyTorch, Flight Recorder</a></li>
+<li><a href="https://arxiv.org/pdf/2407.21783">Meta, the Llama 3 report</a></li>
+<li><a href="https://aws.amazon.com/blogs/machine-learning/detecting-and-recovering-from-silent-data-corruption-on-amazon-sagemaker-hyperpod/">AWS, silent data corruption</a></li>
+</ul></article></div></main><footer class="footer"><div class="wrap footer-in"><span>© 2026 Joyce Bessis · <a href="https://github.com/jb6" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:joyce.bessis@gmail.com">Email</a></span><span>AI Product Builder, Computer Engineer</span></div></footer>
+<script src="script.js?v=20261229f"></script></body></html>

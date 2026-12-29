@@ -1,0 +1,8 @@
+// The search must still find the right document after each update. If not, the update is refused.
+const fs=require('fs'),path=require('path'),r=path.resolve(__dirname,'../..');
+const {index,find}=require(path.join(r,'assets/crash/search.js')),I=index(JSON.parse(fs.readFileSync(path.join(r,'assets/crash/knowledge.json'))));
+const Q=[['Xid 79 GPU has fallen off the bus','nv-codes','Xid 79'],['Xid 74 nvlink error','nv-codes','Xid 74'],['Xid 48 double bit ecc','nv-codes','Xid 48'],['Xid 95 uncontained','nv-codes','Xid 95'],['Xid 119','nv-codes','Xid 119'],
+['Uncorrectable memory error is detected, metadata: 0x16','aws-runtime',/sram/i],['Uncorrectable HBM memory error is detected','aws-runtime',/hbm/i],['DMA TX engine 0 is in an abort state','aws-runtime',/dma/i],['suspected hang in collectives operation 0 out of 100','aws-runtime',/collective/i],['execution timeout (30000 ms) on Neuron Device 0','aws-runtime',/hang|compute|timeout/i],
+['which other GPUs are interrupted when one GPU of the XGMI hive is reset','amd-reset'],['amdgpu page fault decode permission faults','amd-debug'],['fatal uncorrectable PCIe error recovery','pcie'],['corrected error pcie aer','pcie'],['flight recorder which rank did not join the collective','pytorch'],['stuck job collective timeout dump','pytorch'],['gaudi device hard reset interface','gaudi'],['malfunction device status','gaudi']];
+let ok=0;for(const[q,s,t]of Q){const f=find(I,q,null,3).map(x=>x.p),hit=f.some(p=>p.s===s&&(!t||(typeof t==='string'?p.t===t:t.test(p.t+' '+p.x))));hit?ok++:console.log('not found:',q,'→',f.map(p=>p.s+'/'+p.t).join(', '))}
+console.log(`${ok} of ${Q.length} questions find the right document in the first 3 results`);if(ok<Q.length*.85)process.exit(1);

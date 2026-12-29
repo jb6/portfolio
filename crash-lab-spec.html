@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Crash Finder, specification</title><meta name="description" content="An AI chip crashed. Crash Finder asks one question at a time, until the cause is proved.">
+<link rel="stylesheet" href="styles.css?v=20261229f"><link rel="stylesheet" href="demo.css?v=20261229f"><link rel="stylesheet" href="assets/crash/crash.css?v=20261229f"><style>.dc{max-width:1000px;margin:0 auto;color:#d3dcf8;font-size:17.5px;line-height:1.62}.dc h1{font-size:clamp(32px,4vw,46px);margin:14px 0 14px}.dc h2{font-size:28px;margin:52px 0 14px;scroll-margin-top:96px}.dc h3{font-size:21px;margin:30px 0 10px}.dc p{margin:0 0 15px}.dc a{color:#b4c4ff;text-underline-offset:3px}.dc ul,.dc ol{margin:0 0 18px;padding-left:24px}.dc li{margin:0 0 7px;padding-left:4px}.dc strong{color:#fff}.dc code{background:#17214d;border-radius:6px;padding:2px 7px;font:.86em ui-monospace,Menlo,Consolas,monospace;color:#e3eaff}.dc img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid rgba(140,164,255,.25);margin:22px 0 26px}.tw{overflow-x:auto;margin:0 0 22px;border:1px solid rgba(140,164,255,.2);border-radius:16px;background:#0e1534}.dc table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}.dc th{text-align:left;color:#fff;padding:13px 16px;border-bottom:1px solid rgba(140,164,255,.3);background:#141d47;vertical-align:bottom}.dc td{padding:12px 16px;border-top:1px solid rgba(140,164,255,.13);vertical-align:top}.dc .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:34px}.dc .top a{text-decoration:none}.toc{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0!important;list-style:none}.toc li{margin:0!important;padding:0!important}.toc a{display:block;border:1px solid rgba(140,164,255,.3);border-radius:11px;padding:8px 14px;text-decoration:none;color:#fff;font-size:15.5px}.toc a:hover{background:rgba(140,164,255,.14)}@media(max-width:620px){.dc{font-size:16.5px}.dc table{min-width:640px}}@media print{body{background:#fff!important}.nav,.footer,.toc,.top{display:none}.dc,.dc h1,.dc h2,.dc h3,.dc strong,.dc th{color:#111!important}.tw,.dc th{background:#fff}}</style></head><body data-page="projects"><header class="nav">
+  <div class="wrap nav-inner">
+    <a class="name brand-lockup" href="index.html"><span class="brand-name">Joyce Bessis</span></a>
+    <nav class="menu" id="primary-menu" aria-label="Primary">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="projects.html" data-nav="projects">Projects</a>
+      <a href="experience.html" data-nav="experience">Background</a>
+    </nav>
+    <div class="nav-right">
+      <button class="mobile-toggle" type="button" aria-label="Open navigation" aria-controls="primary-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="cf"><div class="wide"><article class="dc"><div class="top"><a href="crash-lab.html">← Inside one chip</a><a href="crash-lab-manual.html">User manual</a></div><h1 id="crash-finder-specification">Inside one chip: specification</h1>
+<p>Version 2.0, 29 December 2026. Author: Joyce Bessis. Status: working prototype, on a simulated chip.</p>
+<ul class="toc"><li><a href="#1-purpose">Purpose</a></li><li><a href="#2-what-goes-in-what-comes-out">What goes in, what comes out</a></li><li><a href="#3-how-the-investigation-works">How the investigation works</a></li><li><a href="#4-the-18-causes">The 18 causes</a></li><li><a href="#5-the-15-checks">The 15 checks</a></li><li><a href="#6-the-simulated-chip">The simulated chip</a></li><li><a href="#7-the-14-dangers-in-c-and-c">The 14 dangers in C and C++</a></li><li><a href="#8-results">Results</a></li><li><a href="#9-files">Files</a></li><li><a href="#10-how-to-add-a-cause">How to add a cause</a></li><li><a href="#11-privacy-and-safety">Privacy and safety</a></li><li><a href="#12-what-would-come-next">What would come next</a></li><li><a href="#13-sources">Sources</a></li></ul><h2 id="1-purpose">1. Purpose</h2>
+<p>Find the cause of the crash of an AI accelerator from its log and a few values, with a written reason for each conclusion.</p>
+<p><strong>The problem.</strong> Different causes give the same last line in the log. A reset, often the first reaction, erases the evidence. The bug then goes to the wrong team.</p>
+<p><strong>The users.</strong> Firmware, driver and validation engineers, and the people on call for many machines.</p>
+<p><strong>The goals.</strong></p>
+<ol>
+<li>Name one cause only when it is proved.</li>
+<li>Ask as few questions as possible.</li>
+<li>Only read. Never reset, write or update.</li>
+<li>Say “I don’t know” when the values don’t fit.</li>
+</ol>
+<p><strong>Out of scope.</strong> Connecting to a machine, repairing it, and replacing a compiler or a debugger.</p>
+<h2 id="2-what-goes-in-what-comes-out">2. What goes in, what comes out</h2>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Input</th>
+<th>Format</th>
+<th>Limit</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Log</td>
+<td>Text file, or pasted lines</td>
+<td>50 MB</td>
+</tr>
+<tr>
+<td>Answers to the checks</td>
+<td>One choice in a list, or “I can’t read it”</td>
+<td>15 checks</td>
+</tr>
+<tr>
+<td>Code</td>
+<td>C or C++ text file, or pasted code</td>
+<td>2 MB</td>
+</tr>
+</tbody>
+</table></div>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Output</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Answer</td>
+<td>Proved, not proved, or not a known failure</td>
+</tr>
+<tr>
+<td>Reason</td>
+<td>Each value, in order, with the number of causes that it removed</td>
+</tr>
+<tr>
+<td>Owner</td>
+<td>Silicon, board, firmware, driver or fleet team</td>
+</tr>
+<tr>
+<td>Repair</td>
+<td>One change only</td>
+</tr>
+<tr>
+<td>Tests</td>
+<td>Reproduce it, two tests of the same part, and the old tests again</td>
+</tr>
+<tr>
+<td>Prompt</td>
+<td>A text for an AI assistant, with the log and the proof</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="3-how-the-investigation-works">3. How the investigation works</h2>
+<ol>
+<li><strong>Read the log.</strong> Search the text for the first known sign: timeout, transfer refused, device not found, device lost, memory error, or wrong result. Some logs also give the last step, or the memory that failed.</li>
+<li><strong>Remove.</strong> Each cause has a list of expected values. If one value is different, the cause is removed.</li>
+<li><strong>Choose the next check.</strong> For each check that is still possible, calculate how well it divides the causes that remain (Shannon entropy, with equal chances for each cause). Take the best one.</li>
+<li><strong>Repeat</strong> until one cause is left, no cause is left, or no check can help.</li>
+<li><strong>Ask for the proof.</strong> One cause left isn’t enough. Its own proof must also be read. If not, the answer stays “not proved”.</li>
+</ol>
+<p><strong>Why rules, and not an AI model?</strong> The same values always give the same answer, and each removed cause has a written reason. The AI model comes after, with the proof in its prompt.</p>
+<p><strong>Limit of this method.</strong> It supposes one fault at a time. When a second fault is hidden behind the first, the tool finds it after the first repair.</p>
+<h2 id="4-the-18-causes">4. The 18 causes</h2>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Cause</th>
+<th>Part</th>
+<th>First sign in the log</th>
+<th>The checks that prove it</th>
+<th>Team</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>A power rail is missing</td>
+<td>Power and boot</td>
+<td>The device isn’t found</td>
+<td>The lowest voltage of the chip: no voltage at power-on</td>
+<td>Board</td>
+</tr>
+<tr>
+<td>2</td>
+<td>The firmware didn’t start</td>
+<td>Power and boot</td>
+<td>The device isn’t found</td>
+<td>How far the firmware started: stopped during the start</td>
+<td>Firmware</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The PCIe link never came up</td>
+<td>PCIe link</td>
+<td>The device isn’t found</td>
+<td>The state of the PCIe link: it never came up</td>
+<td>Board</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The voltage fell under load</td>
+<td>Power and boot</td>
+<td>The device disappeared during the work</td>
+<td>The lowest voltage of the chip: good at rest, too low during the calculation</td>
+<td>Board</td>
+</tr>
+<tr>
+<td>5</td>
+<td>The PCIe link broke during the work</td>
+<td>PCIe link</td>
+<td>The device disappeared during the work</td>
+<td>The state of the PCIe link: it was up, then it dropped; The lowest voltage of the chip: always correct</td>
+<td>Board</td>
+</tr>
+<tr>
+<td>6</td>
+<td>The chip never saw the command</td>
+<td>Commands</td>
+<td>The driver waited, then stopped</td>
+<td>Did the chip take the command: no, it never saw it</td>
+<td>Driver</td>
+</tr>
+<tr>
+<td>7</td>
+<td>The chip received a bad memory address</td>
+<td>Data transfer</td>
+<td>A transfer was refused</td>
+<td>The state of the data transfer: it refused the address; The order, as the chip read it: complete</td>
+<td>Driver</td>
+</tr>
+<tr>
+<td>8</td>
+<td>The chip read the order before it was complete</td>
+<td>Data transfer</td>
+<td>A transfer was refused</td>
+<td>The order, as the chip read it: address empty, but marked “ready”</td>
+<td>Driver</td>
+</tr>
+<tr>
+<td>9</td>
+<td>The transfer engine is stuck</td>
+<td>Data transfer</td>
+<td>The driver waited, then stopped</td>
+<td>The state of the data transfer: it started and never ended</td>
+<td>Silicon</td>
+</tr>
+<tr>
+<td>10</td>
+<td>A core stopped in the middle</td>
+<td>Calculation</td>
+<td>The driver waited, then stopped</td>
+<td>Is the calculation moving: no, it’s stopped; Where are the other chips: no other chip stopped first; The memory error counters: no error</td>
+<td>Firmware</td>
+</tr>
+<tr>
+<td>11</td>
+<td>The chip is too hot, so it slowed down</td>
+<td>Calculation</td>
+<td>The driver waited, then stopped</td>
+<td>The temperature: above the limit; Is the calculation moving: yes, slowly</td>
+<td>Board</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Another chip stopped first</td>
+<td>Other chips</td>
+<td>The driver waited, then stopped</td>
+<td>Where are the other chips: another chip stopped first</td>
+<td>Fleet</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Memory error in the fast memory (SRAM)</td>
+<td>Calculation</td>
+<td>The chip reported a memory error</td>
+<td>The memory error counters: error in the fast memory (SRAM)</td>
+<td>Silicon</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Memory error in the big memory (HBM)</td>
+<td>Calculation</td>
+<td>The chip reported a memory error</td>
+<td>The memory error counters: error in the big memory (HBM)</td>
+<td>Silicon</td>
+</tr>
+<tr>
+<td>15</td>
+<td>The “finished” signal was blocked</td>
+<td>Signal</td>
+<td>The driver waited, then stopped</td>
+<td>The “finished” signal: sent, not received</td>
+<td>Driver</td>
+</tr>
+<tr>
+<td>16</td>
+<td>The driver woke up the wrong command</td>
+<td>Driver</td>
+<td>The driver waited, then stopped</td>
+<td>Who was woken up: command 41, the previous one</td>
+<td>Driver</td>
+</tr>
+<tr>
+<td>17</td>
+<td>The CPU read old data</td>
+<td>Driver</td>
+<td>The result is false</td>
+<td>The result that the CPU reads: different: the CPU has old data; The result inside the chip: correct</td>
+<td>Driver</td>
+</tr>
+<tr>
+<td>18</td>
+<td>The chip calculated a false result</td>
+<td>Calculation</td>
+<td>The result is false</td>
+<td>The result inside the chip: false; The result that the CPU reads: the same</td>
+<td>Silicon</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="5-the-15-checks">5. The 15 checks</h2>
+<p>All the checks only read.</p>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Check</th>
+<th>Where to read it</th>
+<th>Possible values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The lowest voltage of the chip</td>
+<td>Board controller (BMC), voltage history</td>
+<td>Always correct / No voltage at power-on / Good at rest, too low during the calculation</td>
+</tr>
+<tr>
+<td>2</td>
+<td>How far the firmware started</td>
+<td>Boot status, read by the board controller</td>
+<td>Started / Stopped during the start / No answer</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The state of the PCIe link</td>
+<td>Link status on the computer’s side</td>
+<td>Up / It never came up / It was up, then it dropped</td>
+</tr>
+<tr>
+<td>4</td>
+<td>The temperature</td>
+<td>Sensor of the board</td>
+<td>Normal / Above the limit</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Did the chip take the command?</td>
+<td>Compare the two indexes of the command queue</td>
+<td>Yes / No, it never saw it / The chip doesn’t answer</td>
+</tr>
+<tr>
+<td>6</td>
+<td>The last step the chip finished</td>
+<td>Status of command 42 in the chip</td>
+<td>None / It read the command / It received the data / It finished the calculation / The chip doesn’t answer</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Is the calculation moving?</td>
+<td>Read the progress counter twice</td>
+<td>Yes, slowly / No, it’s stopped / It’s finished / The chip doesn’t answer</td>
+</tr>
+<tr>
+<td>8</td>
+<td>The memory error counters</td>
+<td>Counters of the two memories in the chip</td>
+<td>No error / Error in the fast memory (SRAM) / Error in the big memory (HBM) / The chip doesn’t answer</td>
+</tr>
+<tr>
+<td>9</td>
+<td>The state of the data transfer</td>
+<td>Status of the DMA engine, which moves the data</td>
+<td>No error / It refused the address / It started and never ended / The chip doesn’t answer</td>
+</tr>
+<tr>
+<td>10</td>
+<td>The order, as the chip read it</td>
+<td>Copy of the descriptor in the chip</td>
+<td>Complete / Address empty, but marked “ready” / Nothing to read</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Where are the other chips?</td>
+<td>Compare the last step of each chip</td>
+<td>No other chip stopped first / Another chip stopped first</td>
+</tr>
+<tr>
+<td>12</td>
+<td>The “finished” signal</td>
+<td>Compare signals sent by the chip and received by the driver</td>
+<td>Not sent / Sent, not received / Received / The chip doesn’t answer</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Who was woken up?</td>
+<td>Number of the command in the driver’s trace</td>
+<td>Nobody / Command 42 / Command 41, the previous one</td>
+</tr>
+<tr>
+<td>14</td>
+<td>The result inside the chip</td>
+<td>Compare it with the same calculation on a CPU</td>
+<td>Correct / False / No result</td>
+</tr>
+<tr>
+<td>15</td>
+<td>The result that the CPU reads</td>
+<td>Compare it with the chip’s memory</td>
+<td>The same / Different: the CPU has old data / No result</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="6-the-simulated-chip">6. The simulated chip</h2>
+<p>The model follows one command, from the driver to the result: power, firmware, PCIe link, queue, transfer, calculation, signal, driver, result.</p>
+<ul>
+<li>A fault changes <strong>one physical property</strong> of the model, for example “the interrupt is closed” or “the voltage falls by 0.16 V under load”.</li>
+<li>The log and the 15 values are consequences of this property. They aren’t written in advance.</li>
+<li>Small random messages are added to the log, such as a corrected PCIe error, to check that the tool isn’t distracted.</li>
+<li>Two faults are <strong>not</strong> in the list of the tool: a clock that is too slow, and a signal that was never sent. The right answer is then “not a known failure”.</li>
+</ul>
+<p>The detective never receives the name of the fault.</p>
+<h2 id="7-the-14-dangers-in-c-and-c">7. The 14 dangers in C and C++</h2>
+<p>The code is read as text, after the comments and the strings are removed. It isn’t compiled.</p>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>#</th>
+<th>Danger</th>
+<th>Level</th>
+<th>The repair</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>The chip can still write in memory that no longer belongs to this function</td>
+<td>Dangerous</td>
+<td>Before “return”, stop the transfer and wait until it has really stopped. Or keep the buffer outside the function.</td>
+</tr>
+<tr>
+<td>2</td>
+<td>This loop can wait forever</td>
+<td>Dangerous</td>
+<td>Put a time limit, and read the error bit too.</td>
+</tr>
+<tr>
+<td>3</td>
+<td>The index goes one step too far</td>
+<td>Dangerous</td>
+<td>Use “&gt;=” or “==” with the size, not “&gt;”.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>“Ready” is accepted before looking for an error</td>
+<td>Dangerous</td>
+<td>Check the error bit first.</td>
+</tr>
+<tr>
+<td>5</td>
+<td>The chip is told “go” before the order is complete</td>
+<td>Dangerous</td>
+<td>Write all the fields, then a memory barrier, then “ready”.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>This line can erase events that nobody has read</td>
+<td>To check</td>
+<td>Write only the bit that you treated. Check the rule of this register in its spec.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>The compiler can ignore this change</td>
+<td>To check</td>
+<td>In C, use an atomic variable. “volatile” alone isn’t enough between two threads.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>This function can sleep inside an interrupt</td>
+<td>Dangerous</td>
+<td>Only save the event, and do the work later in a thread.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Two places change the same counter</td>
+<td>To check</td>
+<td>Use an atomic operation, or block the interrupt during the change.</td>
+</tr>
+<tr>
+<td>10</td>
+<td>This time limit fails when the clock goes back to zero</td>
+<td>To check</td>
+<td>Write “now - start &gt; limit”, with unsigned numbers.</td>
+</tr>
+<tr>
+<td>11</td>
+<td>The memory is given back while the chip can use it</td>
+<td>Dangerous</td>
+<td>Stop the transfer, wait for its end, then free.</td>
+</tr>
+<tr>
+<td>12</td>
+<td>This address is dead when the function ends</td>
+<td>Dangerous</td>
+<td>Let the caller give the memory, or allocate it.</td>
+</tr>
+<tr>
+<td>13</td>
+<td>A length that comes from the device is used without a check</td>
+<td>Dangerous</td>
+<td>Compare the length with the size of the buffer before the copy.</td>
+</tr>
+<tr>
+<td>14</td>
+<td>The memory is used without checking that it exists</td>
+<td>To check</td>
+<td>Check for NULL before the first use.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The three examples were compiled with GCC 13.3, <code>-std=c11 -Wall -Wextra</code>, with no warning. They were run with a simulated device, before and after the repair. In two of them, the option <code>-O2</code> hides the mistake.</p>
+<h2 id="8-results">8. Results</h2>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>Test</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18 causes × 30 runs, all the values available</td>
+<td>540 found out of 540, with 2.1 checks on average</td>
+</tr>
+<tr>
+<td>The same, with one value in ten missing</td>
+<td>463 found, 77 “not proved”, 0 wrong accusation</td>
+</tr>
+<tr>
+<td>The two unknown faults</td>
+<td>“Not a known failure”</td>
+</tr>
+<tr>
+<td>14 code rules, on one bad and one good example each</td>
+<td>14 dangers found, no false alarm on the good code</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>How to read these numbers.</strong> The model and the detective were written from the same knowledge. The numbers prove that the reasoning is correct. They don’t prove that it finds the cause on a real accelerator. For this, it must be tried on real logs with a known cause.</p>
+<h2 id="9-files">9. Files</h2>
+<div class="tw" tabindex="0"><table>
+<thead>
+<tr>
+<th>File</th>
+<th>Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>crash-lab.html</code></td>
+<td>The page</td>
+</tr>
+<tr>
+<td><code>assets/crash/crash.css</code></td>
+<td>The design</td>
+</tr>
+<tr>
+<td><code>assets/crash/lab.js</code></td>
+<td>The screens, the files, the tests and the prompt</td>
+</tr>
+<tr>
+<td><code>assets/crash/detective.js</code></td>
+<td>The causes, the checks and the reasoning</td>
+</tr>
+<tr>
+<td><code>assets/crash/sim.js</code></td>
+<td>The simulated chip</td>
+</tr>
+<tr>
+<td><code>assets/crash/codecheck.js</code></td>
+<td>The 14 rules for C and C++</td>
+</tr>
+<tr>
+<td><code>assets/crash/examples.js</code></td>
+<td>The three examples, with their real results</td>
+</tr>
+<tr>
+<td><code>assets/crash/data.js</code>, <code>finder.js</code>, <code>crash-list.html</code></td>
+<td>The longer list of 46 failures</td>
+</tr>
+</tbody>
+</table></div>
+<p>No framework, no server, no external library. To run it on your computer: download the repository, and open <code>crash-lab.html</code>.</p>
+<h2 id="10-how-to-add-a-cause">10. How to add a cause</h2>
+<ol>
+<li>In <code>detective.js</code>, add a line in <code>CAUSE</code>: name, part of the machine, first sign, expected value of each check, proof, team, explanation, repair, test, source.</li>
+<li>In <code>sim.js</code>, add the fault in <code>FAULT</code>. Change one property only.</li>
+<li>Open the page. The exam runs again by itself: the new cause must be found, and the wrong accusations must stay at 0.</li>
+<li>If two causes always have the same values, add a check that separates them.</li>
+</ol>
+<h2 id="11-privacy-and-safety">11. Privacy and safety</h2>
+<ul>
+<li>Files are read in the browser. The page doesn’t send them.</li>
+<li>The prompt hides IP addresses, e-mail addresses and machine numbers that start with <code>i-</code>.</li>
+<li>The prompt forbids the AI assistant to invent a register or a delay, and to reset or write without approval.</li>
+</ul>
+<h2 id="12-what-would-come-next">12. What would come next</h2>
+<ol>
+<li>Try it on real public crashes with a known cause, and publish the failures too.</li>
+<li>Replace the general checks by the real registers of one chip, with its list of known mistakes (errata).</li>
+<li>Read the values automatically, before the reset.</li>
+<li>Group the crashes of many machines, to see if they share a board or a firmware version.</li>
+</ol>
+<h2 id="13-sources">13. Sources</h2>
+<ul>
+<li><a href="https://awsdocs-neuron.readthedocs-hosted.com/en/latest/neuron-runtime/nrt-troubleshoot.html">AWS Neuron, troubleshooting</a></li>
+<li><a href="https://docs.kernel.org/PCI/pcieaer-howto.html">Linux, PCIe error reporting</a></li>
+<li><a href="https://docs.kernel.org/PCI/pci-error-recovery.html">Linux, PCI error recovery</a></li>
+<li><a href="https://docs.kernel.org/core-api/dma-api-howto.html">Linux, DMA guide</a></li>
+<li><a href="https://docs.kernel.org/driver-api/device-io.html">Linux, device registers</a></li>
+<li><a href="https://docs.kernel.org/watchdog/watchdog-api.html">Linux, watchdog</a></li>
+<li><a href="https://docs.kernel.org/core-api/genericirq.html">Linux, interrupts</a></li>
+<li>General engineering knowledge, where no public source is given</li>
+</ul></article></div></main><footer class="footer"><div class="wrap footer-in"><span>© 2026 Joyce Bessis · <a href="https://github.com/jb6" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:joyce.bessis@gmail.com">Email</a></span><span>AI Product Builder, Computer Engineer</span></div></footer>
+<script src="script.js?v=20261229f"></script></body></html>

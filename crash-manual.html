@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Crash Finder: user manual</title><meta name="description" content="An AI chip crashed. Crash Finder asks one question at a time, until the cause is proved.">
+<link rel="stylesheet" href="styles.css?v=20261229f"><link rel="stylesheet" href="demo.css?v=20261229f"><link rel="stylesheet" href="assets/crash/crash.css?v=20261229f"><style>.dc{max-width:1000px;margin:0 auto;color:#d3dcf8;font-size:17.5px;line-height:1.62}.dc h1{font-size:clamp(32px,4vw,46px);margin:14px 0 14px}.dc h2{font-size:28px;margin:52px 0 14px;scroll-margin-top:96px}.dc h3{font-size:21px;margin:30px 0 10px}.dc p{margin:0 0 15px}.dc a{color:#b4c4ff;text-underline-offset:3px}.dc ul,.dc ol{margin:0 0 18px;padding-left:24px}.dc li{margin:0 0 7px;padding-left:4px}.dc strong{color:#fff}.dc code{background:#17214d;border-radius:6px;padding:2px 7px;font:.86em ui-monospace,Menlo,Consolas,monospace;color:#e3eaff}.dc img{display:block;width:100%;height:auto;border-radius:18px;border:1px solid rgba(140,164,255,.25);margin:22px 0 26px}.tw{overflow-x:auto;margin:0 0 22px;border:1px solid rgba(140,164,255,.2);border-radius:16px;background:#0e1534}.dc table{border-collapse:collapse;width:100%;font-size:16px;line-height:1.45}.dc th{text-align:left;color:#fff;padding:13px 16px;border-bottom:1px solid rgba(140,164,255,.3);background:#141d47;vertical-align:bottom}.dc td{padding:12px 16px;border-top:1px solid rgba(140,164,255,.13);vertical-align:top}.dc .top{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:34px}.dc .top a{text-decoration:none}.toc{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 0;padding:0!important;list-style:none}.toc li{margin:0!important;padding:0!important}.toc a{display:block;border:1px solid rgba(140,164,255,.3);border-radius:11px;padding:8px 14px;text-decoration:none;color:#fff;font-size:15.5px}.toc a:hover{background:rgba(140,164,255,.14)}@media(max-width:620px){.dc{font-size:16.5px}.dc table{min-width:640px}}@media print{body{background:#fff!important}.nav,.footer,.toc,.top{display:none}.dc,.dc h1,.dc h2,.dc h3,.dc strong,.dc th{color:#111!important}.tw,.dc th{background:#fff}}</style></head><body data-page="projects"><header class="nav">
+  <div class="wrap nav-inner">
+    <a class="name brand-lockup" href="index.html"><span class="brand-name">Joyce Bessis</span></a>
+    <nav class="menu" id="primary-menu" aria-label="Primary">
+      <a href="index.html" data-nav="home">Home</a>
+      <a href="projects.html" data-nav="projects">Projects</a>
+      <a href="experience.html" data-nav="experience">Background</a>
+    </nav>
+    <div class="nav-right">
+      <button class="mobile-toggle" type="button" aria-label="Open navigation" aria-controls="primary-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+</header>
+<main class="cf"><div class="wide"><article class="dc"><div class="top"><a href="crash-finder.html">← Crash Finder</a><a href="crash-spec.html">Specification</a></div><h1 id="crash-finder-user-manual">Crash Finder: user manual</h1>
+<p>AI chips work together, by hundreds or by thousands. When one chip fails, all the others wait for it, then they all complain. You get thousands of error messages, and almost all of them come from chips that have no problem.</p>
+<p>Crash Finder reads the logs of all the machines, and finds <strong>the first chip that failed</strong>.</p>
+<p>It runs in your browser. There is nothing to install, and your files are not sent anywhere.</p>
+<h2 id="in-one-minute">In one minute</h2>
+<ol>
+<li>Open <a href="crash-finder.html">Crash Finder</a>. An example starts by itself.</li>
+<li>Look at the wall of chips. Each square is one chip.</li>
+<li>One square becomes red: this chip failed first. The others stop, then they complain.</li>
+<li>Read the box on the right: which chip, why, how we know, and what to do.</li>
+</ol>
+<p><img alt="The wall of chips, with the first failure in red" src="assets/crash/wall-answer.webp" /></p>
+<h2 id="the-colors">The colors</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Color</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blue</td>
+<td>The chip works</td>
+</tr>
+<tr>
+<td>Dark blue</td>
+<td>It waits for another chip</td>
+</tr>
+<tr>
+<td>Pale blue</td>
+<td>It complains. It writes an error, but it isn’t the cause</td>
+</tr>
+<tr>
+<td><strong>Red</strong></td>
+<td>It failed first</td>
+</tr>
+</tbody>
+</table></div>
+<p>Move the slider to go back in time. <strong>0 s</strong> is the moment of the first failure.</p>
+<h2 id="the-six-examples">The six examples</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Example</th>
+<th>What happens</th>
+<th>What you learn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>A chip disappears</strong></td>
+<td>The computer can’t reach one chip any more</td>
+<td>63 chips complain, and only one has a problem</td>
+</tr>
+<tr>
+<td><strong>A memory error</strong></td>
+<td>The memory inside one chip gives a bad value</td>
+<td>The machine must be replaced</td>
+</tr>
+<tr>
+<td><strong>One reset disturbs its neighbours</strong></td>
+<td>One chip is reset, and the chips connected to it stop too</td>
+<td>The second error is only a consequence</td>
+</tr>
+<tr>
+<td><strong>The hardware is innocent</strong></td>
+<td>One program is stuck, and its chip is good</td>
+<td>Don’t replace the chip</td>
+</tr>
+<tr>
+<td><strong>A false result, no error</strong></td>
+<td>One chip calculates wrong, and says nothing</td>
+<td>Compare the results of all the chips</td>
+</tr>
+<tr>
+<td><strong>A machine gives no log</strong></td>
+<td>The guilty machine is silent</td>
+<td>The tool says which log to look for</td>
+</tr>
+</tbody>
+</table></div>
+<p>Press <strong>1,024 chips</strong> to see the same crash in a big group.</p>
+<h2 id="use-your-own-logs">Use your own logs</h2>
+<ol>
+<li>Collect the log of <strong>each</strong> machine. Include the kernel log: <code>journalctl -k -o short-iso-precise &gt; node01.log</code></li>
+<li>Press <strong>Upload my logs</strong>, and choose all the files together. You can also drop them on the page.</li>
+<li>Read the answer.</li>
+</ol>
+<p>For a better answer:</p>
+<ul>
+<li>One file for each machine, with the name of the machine.</li>
+<li>Start ten minutes before the crash.</li>
+<li>Add the log of the training job. The tool uses its steps to correct the clocks, because the clocks of the machines are never exactly the same.</li>
+</ul>
+<h2 id="watch-in-real-time">Watch in real time</h2>
+<p>With Chrome or Edge on a computer:</p>
+<ol>
+<li>Press <strong>Watch a folder, live</strong>, and choose the folder where your logs arrive.</li>
+<li>Leave the page open. It reads the folder again every 2 seconds.</li>
+<li>When a chip fails, the answer appears by itself.</li>
+</ol>
+<p>The button isn’t there in the other browsers.</p>
+<h2 id="how-to-read-the-answer">How to read the answer</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>What you see</th>
+<th>What it means</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Found</strong></td>
+<td>At least two facts agree. For example: the first error, and the only chip that never complained</td>
+</tr>
+<tr>
+<td><strong>Likely, not proved</strong></td>
+<td>The tool has an idea, but a proof is missing. It says which one</td>
+</tr>
+<tr>
+<td><strong>Found, and it isn’t the hardware</strong></td>
+<td>The chip is good. Look at the program</td>
+</tr>
+<tr>
+<td><strong>Not found yet</strong></td>
+<td>A log is missing. The tool says which one</td>
+</tr>
+</tbody>
+</table></div>
+<p>Always look at <strong>Save before a reset</strong> first. A reset erases the evidence.</p>
+<h2 id="what-the-makers-say">What the makers say</h2>
+<p>Under the answer, the tool shows what it found for this crash:</p>
+<ul>
+<li><strong>Official documents:</strong> the closest passages, with their link and the date of the last reading.</li>
+<li><strong>Same problem elsewhere:</strong> public reports from people who had a similar error. This isn’t a proof.</li>
+<li><strong>Prompt for an AI:</strong> a text to copy into your AI assistant. The facts and the documents are already inside, and the AI must give its sources.</li>
+<li><strong>The log:</strong> the important line, and the lines around it.</li>
+</ul>
+<p>The documents are read again every day. The date is next to the green point.</p>
+<h2 id="go-deeper">Go deeper</h2>
+<p>When you know which chip failed, open <a href="crash-lab.html">Inside one chip</a> to find which part of it. It has its own <a href="crash-lab-manual.html">manual</a>.</p>
+<h2 id="the-words">The words</h2>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Simple meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Machine, or node</strong></td>
+<td>One computer, often with 8 AI chips</td>
+</tr>
+<tr>
+<td><strong>Rank</strong></td>
+<td>The number of a chip in the whole group</td>
+</tr>
+<tr>
+<td><strong>Kernel log</strong></td>
+<td>The diary of Linux. The hardware errors are there</td>
+</tr>
+<tr>
+<td><strong>Driver</strong></td>
+<td>The program in Linux that talks to the chip</td>
+</tr>
+<tr>
+<td><strong>PCIe</strong></td>
+<td>The connection between the computer and the chip</td>
+</tr>
+<tr>
+<td><strong>NVLink, XGMI</strong></td>
+<td>The fast connections between the chips</td>
+</tr>
+<tr>
+<td><strong>Collective</strong></td>
+<td>The moment when all the chips exchange their results. All of them must be there</td>
+</tr>
+<tr>
+<td><strong>Xid</strong></td>
+<td>The error number of NVIDIA</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="what-it-cant-do">What it can’t do</h2>
+<ul>
+<li>It hasn’t been tried on a real cluster. The example crashes are invented, with real error messages.</li>
+<li>It knows the main messages of NVIDIA, AMD, AWS and Intel, and not all of them.</li>
+<li>It doesn’t repair and doesn’t reset anything.</li>
+</ul>
+<p>For the technical details, read the <a href="crash-spec.html">specification</a>.</p></article></div></main><footer class="footer"><div class="wrap footer-in"><span>© 2026 Joyce Bessis · <a href="https://github.com/jb6" target="_blank" rel="noopener">GitHub</a> · <a href="mailto:joyce.bessis@gmail.com">Email</a></span><span>AI Product Builder, Computer Engineer</span></div></footer>
+<script src="script.js?v=20261229f"></script></body></html>
