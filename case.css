@@ -29,7 +29,7 @@ main h1{font-size:clamp(38px,3.6vw,52px)!important}
 
 /* every project page: one sentence, 30 seconds, the demo, how it works, the proof */
 .top0{padding-top:34px}.top0 h1{margin:12px 0 10px!important}.pit{margin:0;max-width:30em!important;font-size:clamp(21px,2vw,27px)!important;line-height:1.35!important;color:#e6ecff!important;text-wrap:balance}
-.s30 .ipr{margin:34px 0 10px!important;gap:20px!important}.s30 .ipr p{background:#2a3f94;border:1px solid #6580e6;border-radius:18px;padding:20px 22px 22px!important;font-size:18px!important;line-height:1.5!important;color:#d3dcf8}.s30 .ipr p:last-child{background:#4a63e0;border-color:#a3b5ff;color:#fff}.s30 .ipr b{font-size:20px!important;margin-bottom:6px!important}
+.s30 .ipr{margin:34px 0 10px!important;gap:20px!important}.s30 .ipr p{background:#2a3f94;border:1px solid #6580e6;border-radius:18px;padding:20px 22px 22px!important;font-size:18px!important;line-height:1.5!important;color:#d3dcf8}.s30 .ipr b{font-size:20px!important;margin-bottom:6px!important}
 .tryl{padding-top:44px!important}.try{font-size:clamp(28px,3vw,38px);letter-spacing:-.03em;color:#fff;margin:0 0 6px}.tryl p{margin:0 0 20px;font-size:19px!important;color:#c3cff6;max-width:none!important}.dm-top.tryl p{margin-bottom:0}
 .flow.big li{font-size:17px;padding:20px 18px 22px}.flow.big li b{font-size:20px}
 .prf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}.cs .prf p{margin:0;border-top:3px solid #6f8cff;padding-top:14px;font-size:18px;line-height:1.4}.cs .prf b{display:block;font-size:clamp(40px,4.4vw,62px);line-height:1.05;letter-spacing:-.04em;margin-bottom:6px}.cs .lim{margin:22px 0 0;color:#c3cff6}
