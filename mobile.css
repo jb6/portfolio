@@ -34,5 +34,5 @@
   .sng::before{content:"Touch a picture to see it larger.";grid-column:1/-1;flex:0 0 100%;text-align:center;color:#a9b9ec;font-size:15px}
 }
 /* on a computer the picture element must not change anything */
-.gc .art.win picture,.pjp picture{display:contents}
+.gc .art.win picture{display:contents}
 @media (max-width:760px){.gc .art.win picture,.pjp picture{display:block}}

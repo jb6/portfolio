@@ -1676,3 +1676,7 @@ body::before{content:"";position:fixed;z-index:-1;inset:auto 0 0;height:min(46vh
 body:has(.hp-home)::before,body:has(#work)::before,body:has(.ct)::before{display:none}
 .wide .wide{width:100%}
 @media(min-width:861px){.ct::after{background:linear-gradient(90deg,#03040f 0 49%,transparent 70%)}}
+/* projects page: the whole picture of the tool, centred in its card */
+.pjp picture{display:block}.pjp picture img{position:static!important;display:block;width:100%!important;max-width:100%;height:auto;margin:0}.pjp{display:block;width:100%}.pjp .ph{position:absolute!important;top:auto!important;right:18px!important;bottom:-18px!important;width:19%!important}
+.pj:hover .pjp picture img{transform:translateY(-4px)}
+@media(max-width:760px){.pjp .ph{display:none!important}}
