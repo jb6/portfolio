@@ -1683,3 +1683,11 @@ body:has(.hp-home)::before,body:has(#work)::before,body:has(.ct)::before{display
 /* Shami: the client's phone and the appraiser's phone, next to the office */
 .pjp .ph.app{right:14px!important;width:18%!important}.pjp .ph.two{right:calc(18% + 26px)!important;width:18%!important}
 .gc .art.win .phn.app{right:40px;width:19%}.gc .art.win .phn.two{right:calc(19% + 40px);width:19%}
+
+/* one calm background under every page, except the home page */
+body:not([data-page="home"])::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(120deg,#13214f 0,#0b1230 40%,#090e22 100%)}
+@media print{body::after{display:none!important}}
+.hx .two .lin{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1.5px solid #a9bcff;color:#fff;transition:background .2s,color .2s}.lin svg{width:21px;height:21px}.hx .two .lin:hover{background:#fff;color:#1c3187}.lin:focus-visible{outline:3px solid #fff;outline-offset:3px}
+/* home cards: clearly lighter than the page */
+.gc{background:#1b2a6b;border-color:#5670d6}.gc::before{background:linear-gradient(#263a8c,#1b2a6b 170px)}
+.gc .tx{background:none!important}

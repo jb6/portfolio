@@ -5,8 +5,8 @@
   <meta name="description" content="Write to Joyce Bessis: a project, a job, or a research question.">
   <meta name="robots" content="noindex,nofollow">
   <meta name="theme-color" content="#070913">
-  <title>Contact · Joyce Bessis</title><link rel="stylesheet" href="styles.css?v=20261231c">
-  <link rel="stylesheet" href="mobile.css?v=20261231c">
+  <title>Contact · Joyce Bessis</title><link rel="stylesheet" href="styles.css?v=20261231k">
+  <link rel="stylesheet" href="mobile.css?v=20261231k">
 </head>
 <body data-page="contact">
 <header class="nav">
@@ -28,8 +28,8 @@
 <main>
 <section class="ct"><div class="wrap">
   <form id="ct" novalidate>
-    <h1>Contact me</h1>
-    <p class="cti">A project, a role or a question: write to me, and I will answer you.</p>
+    <h1>Contact</h1>
+    <p class="cti">A project, a role or a question: write here, and you will get an answer.</p>
     <div class="cf2"><p><label for="cn">Name</label><input id="cn" name="name" autocomplete="name" maxlength="80" required></p><p><label for="ce">Email</label><input id="ce" name="email" type="email" autocomplete="email" maxlength="120" required></p></div>
     <p><label for="cs">Subject</label><select id="cs" name="topic"><option>A project</option><option>A role</option><option>A research question</option><option>Something else</option></select></p>
     <p><label for="cm">Message</label><textarea id="cm" name="message" rows="6" maxlength="3000" required></textarea></p>
@@ -44,8 +44,8 @@
   <span>© 2026 Joyce Bessis</span>
   <span>AI Product Engineer, Computer Engineer</span>
 </div></footer>
-<script src="lines.js?v=20261231c"></script>
-<script src="script.js?v=20261231c"></script>
+<script src="lines.js?v=20261231k"></script>
+<script src="script.js?v=20261231k"></script>
 <script>
 {
 // The public code of the form service. It hides the real address, and can only send mail to its owner.
@@ -66,11 +66,11 @@ f.onsubmit=async e=>{
     const d=Object.fromEntries(new FormData(f));d.access_key=CODE;d.subject='joycebessis.com: '+d.topic;d.from_name=d.name;
     const r=await fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d)}),j=await r.json();
     if(!r.ok||!j.success)throw 0;
-    await light();f.reset();say('Your message has arrived. I will answer you soon.','ok');
+    await light();f.reset();say('Your message has arrived. You will get an answer soon.','ok');
   }catch(_){say('The message didn’t leave. Your text is still here: please try again in a minute.','no')}
   b.disabled=false;
 };
 }
 </script>
-<script src="pick.js?v=20261231c"></script>
+<script src="pick.js?v=20261231k"></script>
 </body></html>

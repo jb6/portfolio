@@ -3256,4 +3256,4 @@ main.shell>section:not(.hide){flex:1;min-height:0;overflow-y:auto;overscroll-beh
 @media(max-width:560px){#fullBtn{display:none!important}}
 
 .card.home-top,.hero-banner{border-radius:28px!important}.world.shut{opacity:.55;filter:grayscale(1)}.world.shut::after{content:"🔒";position:absolute;font-size:20px;right:-2px;top:-4px}#countryChip{display:none!important}
-.world.read::after{content:"📖";position:absolute;font-size:20px;right:-2px;top:-4px}#start.lk{background:#6b7280!important;box-shadow:none!important}
+.world.read::after{content:"📖";position:absolute;font-size:20px;right:-2px;top:-4px}#start.lk{background:#5b6472!important;color:#fff!important;box-shadow:none!important}
