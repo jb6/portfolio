@@ -1,0 +1,10 @@
+/* Crash Finder: the first blue colors, in a solid window of its own */
+.cf .cfa{background:#0a0e22;border:0;border-radius:16px;overflow:hidden;box-shadow:0 50px 130px #000d,0 0 0 1px #8fa5ff5c}
+.cf .cft{height:44px;border:0;background-color:#c9d2ee;background-image:radial-gradient(circle at 22px 22px,#ff5f57 6px,#0000 6.5px),radial-gradient(circle at 42px 22px,#febc2e 6px,#0000 6.5px),radial-gradient(circle at 62px 22px,#28c840 6px,#0000 6.5px);display:flex;align-items:center;justify-content:center}
+.cf .cft::before{content:"Crash Finder";position:static;color:#141b3d;font-size:15px;font-weight:650;letter-spacing:-.01em;background:none}
+.cf .cfb{background:#101841;padding:13px 20px;gap:26px}.cf .cfb strong{display:flex;align-items:center;gap:11px;font-size:20px;letter-spacing:-.02em}.cf .cfb strong svg{width:34px;height:34px;flex:none}.cf .cfb .hlp{color:#dbe3ff;font-size:15.5px;font-weight:600;text-underline-offset:4px}
+.cf .inc{background:#0b1026}.cf .wallb{background:#0a0e22}.cf .cfm .ans{background:#0c1230}
+.cf .cfa .rn{background:#4a6bf0;color:#fff;border:0;border-radius:10px;font-weight:700;min-height:44px;padding:9px 18px;width:auto!important;max-width:max-content;align-self:flex-start;justify-self:start}
+.cf .cfm .feed{-webkit-mask-image:none;mask-image:none}.cf .cfa .feed .x{background:#4a1220;box-shadow:inset 3px 0 #ff4d6d}.cf .cfa .feed .x :is(span,b,time){color:#ffd0d8}
+.cf .cfa .gu{background:#b3173b}.cf .cfa .gu :is(h2,p,b){color:#fff}.cf .cfa .gu small{color:#ffe0e6}.cf .cfa .gu.no{background:#6b4a08}.cf .cfa .gu.no small{color:#ffecc2}.cf .cfa .gu.so{background:#1b3fae}.cf .cfa .gu.so small{color:#dbe5ff}
+.cf .cfm .wall.big{align-content:space-evenly}

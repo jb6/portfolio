@@ -38,13 +38,13 @@ Move the slider to go back in time.
 Open an incident in the list on the left.  
 You can also change the chips of the cluster: NVIDIA, AMD or AWS Trainium.
 
-| Incident | What happens | What you learn |
+| The AI program that stopped | What really happened | What the tool concludes |
 |---|---|---|
-| **Language model** | One chip doesn’t answer any more | 63 chips complain, and only one has a problem |
-| **Image model** | The memory of one chip gives a bad value | Each maker writes it differently, but it is the same problem |
-| **Weather forecast** | One chip calculates wrong, and says nothing | Compare the results of all the chips |
-| **Video model** | One program is stuck, and its chip is good | Don’t replace the chip |
-| **Protein search** | The guilty machine is silent | The tool says which log to look for |
+| **Language model** | One chip doesn’t answer any more | 63 chips complain, but only this one failed |
+| **Image model** | The memory of one chip gives a bad value | The memory failed. NVIDIA, AMD and AWS write it differently |
+| **Weather forecast** | One chip calculates wrong, and says nothing | One result is different from all the others: this chip is wrong |
+| **Video model** | One program is stuck, and its chip is good | The chip is good: look at the program |
+| **Protein search** | The guilty machine is silent | Not proved: the log of this machine is missing |
 
 With AMD, the reset of one chip also stops the chips connected to it.  
 The second error is only a consequence.
@@ -111,7 +111,7 @@ The date is next to the green point.
 
 ## Go deeper
 
-When you know which chip failed, open [Inside one chip](https://joycebessis.com/crash-lab.html) to find which part of it.  
+When you know which chip failed, open [Inside one chip](https://joycebessis.com/crash-finder-one-chip.html) to find which part of it.  
 It has its own [manual](LAB_MANUAL.md).
 
 ## The words

@@ -1648,3 +1648,31 @@ body::before{content:"";position:fixed;z-index:-1;inset:auto 0 0;height:min(46vh
 #ct .pick>button{font-weight:500;font-size:18px;line-height:1.5;border-radius:12px;padding-block:13px;background-color:rgba(10,17,48,.86)}
 #fi .pick>button{min-height:44px;padding-block:9px;font-size:16px;font-weight:550;border:1px solid #cfd5dc;border-radius:10px;background-color:#fff;color:#17212b}#fi .pick>button:hover{border-color:#0b7a68}#fi .pick>button:is(:focus-visible,[aria-expanded=true]){border-color:#0b7a68;box-shadow:0 0 0 3px rgba(11,122,104,.18)}#fi .pick ul{background:#fff;border-color:#cfd5dc;box-shadow:0 16px 36px rgba(20,30,40,.25);top:auto;bottom:calc(100% + 6px)}#fi .pick li{color:#17212b;font-size:16px}#fi .pick li.on{background-color:#e1f3ef}#fi .pick li[aria-selected=true]{color:#0b665b}
 #fi .pick>button{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9' fill='none' stroke='%230b7a68' stroke-width='2.4'%3E%3Cpath d='m1 1.500 6 6 6-6'/%3E%3C/svg%3E")}#fi .pick li[aria-selected=true]{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='12' fill='none' stroke='%230b7a68' stroke-width='2.6'%3E%3Cpath d='m1.500 6.200 4 4 8-8.700'/%3E%3C/svg%3E")}
+
+/* home: who I am, in one look */
+.hx .rl{font-size:18px;font-weight:650;color:#b4c4ff;margin:0 0 14px}.hx .two .hp-link{font-weight:650;text-underline-offset:4px;text-decoration:underline}
+.wk4{list-style:none;margin:56px 0 0;padding:20px 0 0;border-top:1px solid #ffffff38;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;color:#c6d2f3;font-size:16px;line-height:1.4}.wk4 li{margin:0}.wk4 b{display:block;color:#fff;font-size:21px;letter-spacing:-.02em}
+.gc .tg{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px!important;color:#a9bbff!important;margin:0 0 8px!important}.gc .tg span+span{color:#8ff0c0}.gc h3 a{color:#fff;text-decoration:none}.gc h3 a::after{content:"";position:absolute;inset:0;z-index:1}.gc .ln2{display:flex;gap:10px 26px;flex-wrap:wrap;margin-top:16px;position:relative;z-index:2;font-size:17px;font-weight:650}.gc .ln2 a{color:#fff;text-underline-offset:5px;padding:4px 0}.gc .tx{position:static!important}.gc .ln2 a:last-child{color:#b4c4ff}
+@media(max-width:860px){.wk4{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:34px}.wk4 b{font-size:19px}}
+
+/* projects: four big pictures */
+.pjs{padding:56px 0 110px}.pjs h1{font-size:clamp(40px,5vw,64px);letter-spacing:-.04em;color:#fff;margin:0 0 34px}
+.pj{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:20px 52px;align-items:center;margin:0 0 30px;padding:0 0 0 44px;border-radius:28px;overflow:hidden;background:linear-gradient(100deg,#0d1638,#16245c 62%,#2743a8);border:1px solid #2c3f82;min-height:470px}
+.pjt{padding:44px 0}.pjt h2{font-size:clamp(34px,3.4vw,48px);letter-spacing:-.035em;line-height:1.05;margin:0 0 14px}.pjt h2 a{color:#fff;text-decoration:none}.pjt .pl{font-size:21px;line-height:1.42;color:#e6ecff;margin:0 0 22px}.pjt .pf{font-size:16.5px;line-height:1.5;color:#b9c7f3;margin:0 0 28px}.pjt .pf b{display:block;color:#fff;font-weight:650}.pjt .lks{margin:0}
+.pjp{position:relative;display:block;align-self:stretch;min-height:400px}.pjp img{position:absolute;left:0;top:46px;width:calc(100% + 90px);max-width:none;height:auto;border-radius:16px;box-shadow:0 26px 60px #030718b0,0 0 0 1px #ffffff1f;transition:transform .35s}.pj:hover .pjp img:first-child{transform:translateY(-6px)}.pjp .ph{left:auto;right:26px;top:auto;bottom:-34px;width:178px;border-radius:26px}
+@media(max-width:900px){.pj{grid-template-columns:minmax(0,1fr);padding:0;min-height:0;gap:0}.pjt{padding:30px 24px 22px}.pjt .pl{font-size:19px}.pjp{min-height:0;height:250px;margin-left:24px}.pjp img{top:0;width:128%}.pjp .ph{width:104px;right:14px;bottom:-20px;top:auto}.pjs{padding-top:34px}}
+@media(prefers-reduced-motion:reduce){.pjp img{transition:none}.pj:hover .pjp img:first-child{transform:none}}
+.hx .two{align-items:center}.hx .two .hp-link{margin:0!important}
+
+/* every project is shown as what it is: its own program, in its own window */
+.gc .art.win{display:block;height:auto;aspect-ratio:1.62;padding:30px 30px 0;overflow:hidden!important}.gc .art.win img{width:100%;border-radius:12px 12px 0 0;box-shadow:0 24px 60px #000a!important}.gc .art.win .phn{position:absolute!important;right:44px;bottom:-26px;width:21%;border-radius:20px}.gc:has(.win)::before{top:150px}.gc .tx{background:#070a1b!important;position:relative!important}.gc h3 a::after{inset:-1000px -10px -200px}.gc{isolation:isolate}
+.pjp img:first-child{border-radius:14px!important;box-shadow:0 30px 70px #020616d0!important}
+@media(max-width:860px){.gc .art.win{padding:18px 16px 0}.gc .art.win .phn{right:24px;bottom:-14px;border-radius:14px}}
+/* Projects: the whole window is visible, nothing is cut */
+.pj{padding:44px;gap:20px 48px;min-height:0;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr)}.pjt{padding:0}.pjp{align-self:center;min-height:0;height:auto}.pjp img:first-child{position:static;display:block;width:100%}.pjp .ph{position:absolute;right:26px;bottom:-24px;width:19%;border-radius:22px}
+@media(max-width:900px){.pj{padding:26px 20px;gap:26px;grid-template-columns:minmax(0,1fr)}.pjp{height:auto;margin:0}.pjp img:first-child{width:100%}.pjp .ph{right:14px;bottom:-12px;width:20%;border-radius:12px}}
+.gc .art.win>img:first-child{outline:1px solid #9db0ff59}
+/* one line on the left for every page, one size for every project title */
+body:has(.hp-home)::before,body:has(#work)::before,body:has(.ct)::before{display:none}
+.wide .wide{width:100%}
+@media(min-width:861px){.ct::after{background:linear-gradient(90deg,#03040f 0 49%,transparent 70%)}}

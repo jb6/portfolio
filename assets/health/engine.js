@@ -51,17 +51,26 @@
   const calm = (t) => (t === t.toUpperCase() ? t[0] + t.slice(1).toLowerCase() : t); // old titles are often in capital letters
   const HARD = /suicid|self-harm/i; // never shown without being asked
   const one = (r) => ({ t: calm(plain(r.title).replace(/\.$/, '')), y: +r.publication_year || 0, c: +r.cited_by_count || 0, u: doi(r.doi) });
+  // how well does a study answer the question of an ordinary person? The title, the conclusion, and who was studied. Weak or negative results are never pushed down
+  const FEW = /patients (with|undergoing|after|on)|in patients|people with (hiv|cancer|multiple|type 1)|\bhiv\b|cancer|tumou?r|stroke|sclerosis|arthroplasty|surg(ery|ical)|preterm|dialysis|bronchoscopy|transplant|chemotherapy|parkinson|schizophreni|epilep|small.vessel|copd|pulmonary rehabilitation|transcranial|\b(rats?|mice|mouse|animal model)\b|biomarker|irisin|gene expression|polymorphism/i;
+  function match(r, q) {
+    const G = groups(q), has = (t, g) => g.some((w) => t.toLowerCase().includes(w.toLowerCase())), title = r.t, all = (t) => G.filter((g) => has(t, g)).length / G.length;
+    let s = 3 * all(title) + 2 * all(r.x) + (G.some((g) => title.toLowerCase().includes(g[0].toLowerCase())) ? 2 : 0) + (r.k === 'meta' ? 1.5 : r.k === 'review' ? 1 : 0.5);
+    if (FEW.test(title) && !FEW.test(clean(q))) s -= 4; if (/\bwe (also )?recommend\b.*(assessment|survey)/i.test(r.x)) s -= 1;
+    return s - Math.min(2, Math.max(0, (Date.now() - new Date(r.d)) / 3.156e10));
+  }
+  const rank = (l, q) => l.map((r) => [match(r, q), r]).sort((a, b) => b[0] - a[0] || (a[1].d < b[1].d ? 1 : -1)).map((x) => x[1]);
   // the two libraries are independent. If one doesn't answer, the other part is still given, and "no" says what is missing
   async function load(q, place, get, skip) {
     const pick = '&select=title,publication_year,cited_by_count,doi', all = (l) => Promise.all(l.map(get)).catch((e) => e), rest = (ms) => new Promise((ok) => setTimeout(ok, ms));
     // a search with many names is heavy for OpenAlex: one per second, and one more try if it asks to wait
     const calmly = async (l) => { const o = []; try { for (const u of l) { if (o.length) await rest(1150); o.push(await get(u).catch(async (e) => { if (!/429/.test(e.message)) throw e; await rest(1800); return get(u); })); } return o; } catch (e) { return e; } };
-    const [A, B] = await Promise.all([skip ? new Error('not asked today') : calmly([alex(q, place, '&group_by=publication_year', 1), alex(q, place, '&sort=cited_by_count:desc&per_page=50' + pick), alex(q, place, ',cited_by_count:>9&sort=publication_date&per_page=10' + pick)]), all([pmc(q, place, 25), pmc(q, place, 1)])]);
+    const [A, B] = await Promise.all([skip ? new Error('not asked today') : calmly([alex(q, place, '&group_by=publication_year', 1), alex(q, place, '&sort=cited_by_count:desc&per_page=50' + pick), alex(q, place, ',cited_by_count:>9&sort=publication_date&per_page=10' + pick)]), all([pmc(q, place, 100), pmc(q, place, 1)])]);
     const a = A instanceof Error, b = B instanceof Error; if (a && b) throw B;
     const [years, top, first] = a ? [{}, {}, {}] : A, [strong, any] = b ? [{}, {}] : B;
     const Y = (years.group_by || []).map((g) => [+g.key, g.count]).filter((g) => g[0] >= 1900).sort((a, b) => a[0] - b[0]);
     const old = (first.results || []).map(one).filter((t) => !HARD.test(t.t))[0] || null;
-    const list = ((strong.resultList || {}).result || []).map((r) => ({ t: plain(r.title).replace(/\.$/, ''), d: r.firstPublicationDate || '', j: ((r.journalInfo || {}).journal || {}).title || '', p: land(r.affiliation), k: KIND((r.pubTypeList || {}).pubType), x: conclusion(r.abstractText), u: r.doi ? doi(r.doi) : 'https://europepmc.org/article/MED/' + encodeURIComponent(r.id) })).filter((r) => r.x && r.d <= today() && !HARD.test(r.t) && !/protocol/i.test(r.t) && !/^(the )?(objective|aim)s?\b|\bwill (provide|assess|evaluate|examine|determine|help|be)\b/i.test(r.x) && !MORE.test(r.x)).slice(0, 5);
+    const list = rank(((strong.resultList || {}).result || []).map((r) => ({ t: plain(r.title).replace(/\.$/, ''), d: r.firstPublicationDate || '', j: ((r.journalInfo || {}).journal || {}).title || '', p: land(r.affiliation), k: KIND((r.pubTypeList || {}).pubType), x: conclusion(r.abstractText), u: r.doi ? doi(r.doi) : 'https://europepmc.org/article/MED/' + encodeURIComponent(r.id) })).filter((r) => r.x && r.d <= today() && !HARD.test(r.t) && !/protocol/i.test(r.t) && !/^(the )?(objective|aim)s?\b|\bwill (provide|assess|evaluate|examine|determine|help|be)\b/i.test(r.x) && !MORE.test(r.x)), q).slice(0, 5);
     return { q: clean(q), place, at: new Date().toISOString(), n: Y.reduce((a, g) => a + g[1], 0), Y, first: old, turn: turns((top.results || []).map(one).filter((t) => !HARD.test(t.t)), old), strong: any.hitCount || 0, all: strong.hitCount || 0, list, ...(a ? { no: 'years' } : b ? { no: 'studies' } : {}) };
   }
   function merge(r, old) {
@@ -73,5 +82,5 @@
     const o = []; for (const t of T) { if (!t.u || t.c < 20 || (first && t.u === first.u) || o.some((x) => Math.abs(x.y - t.y) < 5)) continue; o.push(t); if (o.length === 5) break; }
     return o.sort((a, b) => a.y - b.y);
   }
-  return { SECTIONS, PLACES, load, merge, clean, conclusion, turns, land };
+  return { SECTIONS, PLACES, load, merge, rank, clean, conclusion, turns, land };
 });

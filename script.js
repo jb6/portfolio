@@ -59,3 +59,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 });
+
+// on a phone, a table becomes cards: each value needs the name of its column
+document.querySelectorAll('.tw table,.tb0 table').forEach(t=>{const h=[...t.querySelectorAll('thead th')].map(x=>x.textContent.trim());if(!h.length)return;t.classList.add('tcard');t.querySelectorAll('tbody tr').forEach(r=>[...r.children].forEach((c,i)=>{if(i)c.dataset.th=h[i]||''}))});

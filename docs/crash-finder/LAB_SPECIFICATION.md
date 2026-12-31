@@ -171,17 +171,17 @@ For this, it must be tried on real logs with a known cause.
 
 | File | Role |
 |---|---|
-| `crash-lab.html` | The page |
+| `crash-finder-one-chip.html` | The page |
 | `assets/crash/crash.css` | The design |
 | `assets/crash/lab.js` | The screens, the files, the tests and the prompt |
 | `assets/crash/detective.js` | The causes, the checks and the reasoning |
 | `assets/crash/sim.js` | The simulated chip |
 | `assets/crash/codecheck.js` | The 14 rules for C and C++ |
 | `assets/crash/examples.js` | The three examples, with their real results |
-| `assets/crash/data.js`, `finder.js`, `crash-list.html` | The longer list of 46 failures |
+| `assets/crash/data.js`, `finder.js`, `crash-finder-known-failures.html` | The longer list of 46 failures |
 
 No framework, no server, no external library.  
-To run it on your computer: download the repository, and open `crash-lab.html`.
+To run it on your computer: download the repository, and open `crash-finder-one-chip.html`.
 
 ## 10. How to add a cause
 

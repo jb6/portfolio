@@ -9,7 +9,7 @@ There is nothing to install, and your files are not sent anywhere.
 
 ## In one minute
 
-1. Open [Crash Finder](https://joycebessis.com/crash-lab.html).
+1. Open [Crash Finder](https://joycebessis.com/crash-finder-one-chip.html).
 2. Press **Find the cause**.
 3. Look at the drawing of the machine.  
    The blue parts are still possible.  
