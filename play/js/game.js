@@ -226,7 +226,7 @@ const CALM = matchMedia("(prefers-reduced-motion:reduce)"),
       top = $("gl").firstChild ? 0 : (H - h) / 2,
       at = SP[kind()] || [0.5, 0.1],
       hangs = at[1] < 0.26,
-      buttons = document.querySelector("#s1 .top .ex2").getBoundingClientRect().right + 14,
+      buttons = document.querySelector("#s1 .top .hm").getBoundingClientRect().right + 14,
       room = hangs ? W - 2 * buttons : W * 0.93;
     e.style.fontSize = Math.max(26, Math.min(66, w * (hangs ? 0.047 : 0.0345))) * (at[2] || 1) + "px";
     if (e.offsetWidth > room) e.style.fontSize = (parseFloat(e.style.fontSize) * room) / e.offsetWidth + "px";
@@ -537,9 +537,7 @@ function map() {
         ? "Bravo! You won this part of the demo."
         : "The 12 kingdoms are free!"
       : `You won ${KD[lw]}! Next: ${KD[nx]}.`
-    : OPEN
-      ? `Open in this demo: ${names.slice(0, -1).join(", ")} and ${names.at(-1)}.`
-      : "Start with number 1, or choose any kingdom.";
+    : "";
   const a0 = S().at,
     to = nx >= 0 ? nx : OPEN ? (a0 ?? 0) : 11;
   boat(a0 == null ? 0 : MP.s[a0]);
