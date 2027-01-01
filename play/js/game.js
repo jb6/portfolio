@@ -265,8 +265,16 @@ const CALM = matchMedia("(prefers-reduced-motion:reduce)"),
     rd.n++;
     document.querySelectorAll(".sc").forEach((s, i) => s.classList.toggle("on", i == n));
     $("s1").classList.remove("in");
-    if (n == 4) map();
+    if (n == HOME) home();
+    if (n == 4) {
+      map();
+      // the pictures of the open kingdoms are loaded while the child looks at the map
+      (OPEN ? OPEN[F] : [...FD[F].id.keys()]).forEach((k) =>
+        loaded(small() ? `img/v_${PIC[F][k]}${F == "en" && !k ? "_" + H : ""}.jpg` : pic(F, k, 1)),
+      );
+    }
     if (n == 1) {
+      pictureFirst($("s1"), [small() ? scenePicture() : pic(F, K, 1), "img/sign.webp"]);
       $("bb").src = $("pb").src = pic(F, K, 1);
       $("kg").src = small() ? scenePicture() : pic(F, K, 1);
       $("s1").style.setProperty("--tall", `url(../${scenePicture()})`);
@@ -274,6 +282,18 @@ const CALM = matchMedia("(prefers-reduced-motion:reduce)"),
       gateScene();
     }
   };
+// the wooden sign, the hero and the picture appear together: never the sign alone
+const loaded = (u) =>
+  new Promise((ok) => {
+    const i = new Image();
+    i.onload = i.onerror = ok;
+    i.src = u;
+  });
+function pictureFirst(box, urls) {
+  const turn = (box.turn = {});
+  box.classList.add("wait");
+  Promise.all(urls.map(loaded)).then(() => box.turn == turn && box.classList.remove("wait"));
+}
 $("hs").innerHTML = Object.entries(T)
   .map(
     ([k, v]) =>
@@ -290,14 +310,35 @@ addEventListener("load", () => {
   );
   PIC.en.slice(1).forEach((n) => p(`img/k_${n}.webp`));
 });
+let chosen = 0; // the child has a hero: Home says "Continue"
+function setHero(h) {
+  H = h;
+  chosen = 1;
+  const r = document.documentElement.style;
+  ["k", "l", "d"].forEach((x) => r.setProperty("--" + x, T[H][x]));
+  $("he").src = `img/h_${H}.webp`;
+}
+// ---------- Home: one big button to play, then the hero and the parents
+const HOME = 6;
+function home() {
+  const s = $("s6");
+  s.classList.toggle("one", !!chosen);
+  $("hb").src = `img/bm_${H}.jpg`;
+  $("hh").innerHTML = (chosen ? [H] : Object.keys(T)).map((h) => `<img src="img/h_${h}.webp" alt="${T[h].n}">`).join("");
+  $("hp").innerHTML =
+    `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.500v15l12.500-7.500z" fill="currentColor"/></svg>${chosen ? "Continue" : "Play"}`;
+  $("hc").hidden = !chosen;
+  $("hc").innerHTML = `<img src="img/p_${H}.webp" alt="">Change hero`;
+}
+$("cu").innerHTML = `<i aria-hidden="true">${CURRICULA[CUR].flag}</i>${CURRICULA[CUR].name}`;
+$("cu").onclick = chooseProgramme;
+$("hp").onclick = () => go(chosen ? 4 : 0);
+$("hc").onclick = () => go(0);
 document.querySelectorAll("[data-h]").forEach(
   (b) =>
     (b.onclick = () => {
-      H = b.dataset.h;
       have = new Set();
-      const r = document.documentElement.style;
-      ["k", "l", "d"].forEach((x) => r.setProperty("--" + x, T[H][x]));
-      $("he").src = `img/h_${H}.webp`;
+      setHero(b.dataset.h);
       ding([392, 523, 659]);
       go(4);
     }),
@@ -760,7 +801,7 @@ function leave() {
   $("stay").focus();
   $("stay").onclick = shut;
   $("quit").onclick = () => {
-    go(0);
+    go(HOME);
     if (parent !== window) {
       shut();
       try {
@@ -775,7 +816,7 @@ function leave() {
   };
 }
 // the small skill of a question
-const skey = (q) => F + "|" + (q.w || kind()) + "|" + q.k;
+const skey = (q) => F + "|" + (q.w || kind()) + "|" + skillOf(q);
 // the same idea in another question
 const like = (q) => {
   const used = new Set(Q.map(key)),
@@ -784,13 +825,23 @@ const like = (q) => {
     );
   return A.length ? one(A) : q;
 };
+const newRecord = (q) => ({
+  l: (F == "en" ? "📘 " : "🔢 ") + cap(FD[F].k[FD[F].id.indexOf(q.w || kind())].toLowerCase()) + " · " + skillOf(q),
+  ok: 0,
+  ko: 0,
+  run: 0,
+  id: lessonId(q.w || kind(), q.from ?? q.ln ?? 0), // its lesson, for the official code
+  last: [], // the ten last answers
+});
 function mark(q, ok) {
-  const r = (P.sk[skey(q)] = P.sk[skey(q)] || {
-    l: (F == "en" ? "📘 " : "🔢 ") + cap(FD[F].k[FD[F].id.indexOf(q.w || kind())].toLowerCase()) + " · " + q.k,
-    ok: 0,
-    ko: 0,
-    run: 0,
-  });
+  const r = (P.sk[skey(q)] = P.sk[skey(q)] || newRecord(q)),
+    train = MD.t == "train";
+  // in a practice, only the answers of the practice count
+  if (train || !r.open) r.last = [...(r.last || []), ok ? 1 : 0].slice(-LAST);
+  if (train) {
+    r.n++;
+    document.querySelector(".td").outerHTML = dots();
+  } else if (!ok) r.ok4 = 0;
   if (ok) {
     r.ok++;
     r.run++;
@@ -810,7 +861,7 @@ function tell() {
           name: "",
           right: S.reduce((a, r) => a + r.ok, 0),
           all: S.reduce((a, r) => a + r.ok + r.ko, 0),
-          skills: S.map((r) => ({ ...r, weak: r.run < 3 && r.ko > 0 })),
+          skills: S.map((r) => ({ ...r, weak: toWork(r) })),
         },
         location.origin,
       );
@@ -839,7 +890,7 @@ function rest2(auto, then) {
   const A = BREAKS,
     b = A[bri++ % A.length],
     o = $("ov2");
-  o.innerHTML = `<div class="pp" role="dialog" aria-label="Calm break"><h2>${auto ? every + " minutes of great work! Calm break" : "Calm break"}</h2><div class="tk"><img src="img/h_${H}.webp" alt=""><div><p class="ru">${b[0]}</p>${b[1]
+  o.innerHTML = `<div class="pp" role="dialog" aria-label="Calm break"><h2>${auto ? every + " minutes of great work! Calm break" : "Calm break"}</h2><div class="tk"><div class="bz" role="img" aria-label="${b[0]}">${breakScene(b[0])}</div><div><p class="ru">${b[0]}</p>${b[1]
     .split(/(?<=[.!?…]) +/)
     .map((x) => `<p class="bs">${x}</p>`)
     .join(
@@ -854,6 +905,22 @@ function rest2(auto, then) {
     t0 = Date.now();
     then && then();
   };
+}
+// what the child has to work on, and what is learned: the parent reads the skill, not a percentage
+const toWork = (r) => r.ko > 0 && !r.ok4 && !isLearned(r);
+function progress() {
+  const all = Object.entries(P.sk),
+    bar = ([id, r]) => {
+      const [f, k, name] = id.split("|"),
+        l = (r.last || []).length ? r.last : [1],
+        miss = P[f].mk.flatMap((m) => [...m.values()]).find((q) => skillOf(q) == name);
+      return `<li><b>${cap(name)}</b><small>${r.ok} right, ${r.ko} wrong</small>${f == "en" && official(k, r.id) ? `<small class="of2">${official(k, r.id)}</small>` : ""}<i><u style="width:${Math.round((l.reduce((a, x) => a + x, 0) / l.length) * 100)}%"></u></i>${toWork(r) && miss ? `<em>${miss.s || miss.l}</em>` : ""}</li>`;
+    },
+    work = all.filter(([, r]) => toWork(r)).sort((a, b) => b[1].ko - a[1].ko),
+    done = all.filter(([, r]) => r.ok4 || isLearned(r)),
+    now = all.filter(([, r]) => !r.ko && !r.ok4 && !isLearned(r)),
+    part = (t, a) => (a.length ? `<p class="pl">${t}</p><ul class="pg">${a.slice(0, 8).map(bar).join("")}</ul>` : "");
+  return `<p class="ru">Progress</p>${all.length ? part("To work on", work) + part("Learned", done) + part("Started, no mistake yet", now) : '<p class="bs">Nothing yet: the child hasn’t played.</p>'}`;
 }
 function parents() {
   const a = (6 + Math.random() * 4) | 0,
@@ -870,7 +937,7 @@ function parents() {
       $("gm").textContent = "That is not the answer. Please ask a grown-up.";
       return $("gi").select();
     }
-    o.firstChild.innerHTML = `<h2>For parents</h2><p class="ru">Calm break every</p><div class="mn">${PM.map((m) => `<button data-m="${m}" aria-pressed="${m == every}">${m ? m + " min" : "Never"}</button>`).join("")}</div><p class="bs">Only the time spent on questions counts.</p><p class="bs">The break comes between two questions, never in the middle.</p><p class="bs">There are ${BREAKS.length} different breaks, in turn.</p><p class="ru">The record</p><p class="bs" id="rt">The stars and the mistakes to fix are saved on this device.</p><div class="mn"><button id="rz">Start again from zero</button></div><div class="ft"><button class="pw" id="tb" style="padding-left:18px">See a break</button><button class="go" id="gx">Done</button></div>`;
+    o.firstChild.innerHTML = `<h2>For parents</h2>${progress()}<p class="ru">Calm break every</p><div class="mn">${PM.map((m) => `<button data-m="${m}" aria-pressed="${m == every}">${m ? m + " min" : "Never"}</button>`).join("")}</div><p class="bs">Only the time spent on questions counts.</p><p class="bs">The break comes between two questions, never in the middle.</p><p class="bs">There are ${BREAKS.length} different breaks, in turn.</p><p class="ru">The record</p><p class="bs" id="rt">The stars and the mistakes to fix are saved on this device.</p><div class="mn"><button id="rz">Start again from zero</button></div><div class="ft"><button class="pw" id="tb" style="padding-left:18px">See a break</button><button class="go" id="gx">Done</button></div>`;
     $("gx").onclick = shut;
     $("tb").onclick = () => rest2(0);
     let sure = 0;
@@ -898,7 +965,7 @@ function parents() {
   };
 }
 $("par").onclick = parents;
-document.querySelectorAll(".hm").forEach((b) => (b.onclick = () => go(0)));
+document.querySelectorAll(".hm").forEach((b) => (b.onclick = () => go(HOME)));
 document.querySelectorAll(".ex2").forEach((b) => (b.onclick = leave));
 
 const CHR = [
@@ -967,7 +1034,7 @@ const topb = (x = "") =>
   };
 function card(ask, body, read) {
   $("pp").innerHTML =
-    `${topb(`${good} / ${NQ} completed`)}<div class="qh"><img src="img/p_${H}.webp" alt=""><b>${MD.t == "game" ? `${lessonsOf(kind())[MD.ln].n}<small>Level ${MD.level}</small>` : KN()}</b></div><div class="pb"><i style="width:${(good / NQ) * 100}%"></i></div><p class="qq">${ask}</p><button class="gb" id="qs">🔊 Read it to me</button>${body}<div id="ms" aria-live="polite"></div><div class="qf"><button class="gb" id="pv" ${hist.length ? "" : "disabled"}>← Previous</button><button class="gr" id="ck" disabled>Check ✓</button></div>`;
+    `${topb(MD.t == "train" ? `Exercise ${qi + 1}` : `${good} / ${NQ} completed`)}<div class="qh"><img src="img/p_${H}.webp" alt=""><b>${MD.t == "game" ? `${lessonsOf(kind())[MD.ln].n}<small>Level ${MD.level}</small>` : MD.t == "train" ? Cap(TR.s.name) + (Q[qi].fresh ? "<small>New sentence</small>" : "") : KN()}</b></div>${MD.t == "train" ? dots() : `<div class="pb"><i style="width:${(good / NQ) * 100}%"></i></div>`}<p class="qq">${ask}</p><button class="gb" id="qs">🔊 Read it to me</button>${body}<div id="ms" aria-live="polite"></div><div class="qf"><button class="gb" id="pv" ${hist.length ? "" : "disabled"}>← Previous</button><button class="gr" id="ck" disabled>Check ✓</button></div>`;
   topq();
   $("qs").onclick = () => rd(read);
   $("pv").onclick = () => prev(hist.length - 1);
@@ -1038,7 +1105,7 @@ function book() {
           list = () => {
             const [title, all] = read(() => [KN(), lessonsOf(kind())]);
             show(
-              `<h2 class="bt2">${title}</h2><div class="le ll${all.length > 8 ? " many" : ""}">${all.map((l, n) => `<button data-bl="${n}"><i>${n + 1}</i><span><b>${l.n}</b><small>${l.d}</small></span></button>`).join("")}</div>`,
+              `<h2 class="bt2">${title}</h2><div class="le ll${all.length > 8 ? " many" : ""}">${all.map((l, n) => `${l.part ? `<h3>${l.part}</h3>` : ""}<button data-bl="${n}"><i>${n + 1}</i><span><b>${l.n}</b><small>${l.d}</small></span></button>`).join("")}</div>`,
               "All my lessons",
               book,
             );
@@ -1052,7 +1119,7 @@ $("bk").onclick = book;
 function fiche() {
   const o = $("ov2"),
     n = lessonNow();
-  o.innerHTML = `<div class="pp fi" role="dialog" aria-label="Lesson">${lessonTitle(n)}${page(n)}<div class="ft"><span></span><button class="go" id="bd">Back</button></div></div>`;
+  o.innerHTML = `<div class="pp fi one" role="dialog" aria-label="Lesson">${lessonTitle(n)}${page(n)}<div class="ft"><button class="go" id="bd">Back</button></div></div>`;
   o.hidden = false;
   o.scrollTop = 0;
   onFamilies(fiche);
@@ -1068,42 +1135,34 @@ const ql = (a) => {
       .map((x) => `<p>${x}</p>`)
       .join("");
 const key = (q) => [q.k, q.s, q.x, q.c, q.g, q.g === undefined ? "" : q.rd || q.a, q.b && q.a].map((x) => x || "").join("|");
-// a missed question comes back at the end, and it waits in "Fix my mistakes" until it is known
+// a missed question comes back at the end, and its skill waits in "Fix my mistakes" until it is learned
 function next() {
-  const q = Q[qi];
+  const q = Q[qi],
+    train = MD.t == "train";
   if (miss) {
-    mistakes().set(key(q), { ...q, again: 0 });
-    Q.push({ ...(MD.t == "fix" ? q : like(q)), again: 1 });
+    if (!q.fresh) mistakes().set(key(q), { ...q, said });
+    if (!train) Q.push({ ...like(q), again: 1 });
   } else {
     good++;
     if (!q.again) first++;
-    if (MD.t == "fix") mistakes().delete(key(q));
   }
   save();
   qi++;
   played += Math.min(Date.now() - t0, 180000);
   t0 = Date.now();
   const f = () => {
+    if (train) return trainNext();
     if (good < NQ) return ask();
     ding([523, 659, 784, 1047]);
-    if (MD.t == "game") return gameWon(MD.ln, MD.game, MD.level);
-    fixDone();
+    gameWon(MD.ln, MD.game, MD.level);
   };
   every && played >= every * 6e4 ? rest2(1, f) : f();
-}
-function fixDone() {
-  back(() => go(4));
-  const m = mistakes().size;
-  $("pp").innerHTML =
-    `${topb(KN())}<h2>Fix my mistakes</h2><p class="ru">${m ? "Some questions are still to learn." : "All your mistakes are fixed!"}</p><p class="bs">${first} of ${NQ} right the first time.</p>${m ? `<p class="bs">${m} to fix.</p>` : ""}<div class="ft"><span></span><button class="go" id="nx">Next</button></div>`;
-  topq();
-  $("nx").onclick = levels;
-  m || (cheer(), fireworks());
 }
 function ask() {
   hush();
   const q = Q[qi];
   miss = done = 0;
+  said = "";
   scene();
   $("s2").scrollTop = 0;
   prev.now = null;
@@ -1128,7 +1187,8 @@ function right(t) {
   save0();
 }
 // the fairy explains in writing, she never speaks
-let nt = 0;
+let nt = 0,
+  said = ""; // what the child answered, for the next exercises
 const NEXT = [
   "You’ll get it next time!",
   "We will practice this again.",
@@ -1175,13 +1235,20 @@ function choice(q) {
       }),
   );
   chk = () => {
-    const ok = picked.textContent == q.a;
+    said = picked.textContent;
+    const ok = said == q.a;
     picked.className = "no";
     answers.find((b) => b.textContent == q.a).className = "ok";
     if (ok) return right(esc(q.l));
+    // “Which word is the noun?”: the fairy says what the chosen word is, in this sentence
+    const here = /^(choosing|writing) the (noun|verb|adjective|adverb)/.test(q.k)
+      ? inThisSentence(q.x.split("<br>")[0], [said]) + " "
+      : "";
     wrongAnswer(
       `The answer is “${esc(q.a)}”.`,
-      q.why ? esc(q.l) + " " + q.why : q.l.replace(/^[^:]*: ?/, "").replace(/^./, (x) => x.toUpperCase()),
+      q.why
+        ? esc(q.l).replace(/([^.!?”])$/, "$1.") + " " + here + q.why
+        : q.l.replace(/^[^:]*: ?/, "").replace(/^./, (x) => x.toUpperCase()),
     );
   };
 }
@@ -1239,9 +1306,14 @@ function tapq(q) {
         : [];
     wrongAnswer(
       [...say(missed, ""), ...say(extra.slice(0, 2), "not ")].join(", and ") + ".",
-      missed.length && meaning(missed[0])
-        ? missed.map((i) => `“${cl(words[i])}” is ${meaning(i)[1]}`).join(", ") + "."
-        : q.why || KIND_RULE[type] || KIND_RULE.noun,
+      inThisSentence(
+        q.s,
+        extra.slice(0, 2).map((i) => cl(words[i])),
+      ) +
+        " " +
+        (missed.length && meaning(missed[0])
+          ? missed.map((i) => `“${cl(words[i])}” is ${meaning(i)[1]}`).join(", ") + "."
+          : q.why || KIND_RULE[type] || KIND_RULE.noun),
     );
   };
 }
@@ -1281,7 +1353,8 @@ function writeq(q) {
     if (!$("ck").disabled) $("ck").click();
   };
   chk = () => {
-    const ok = good.includes(same(input.value));
+    said = input.value.trim().slice(0, 40);
+    const ok = good.includes(same(said));
     input.value = q.a;
     input.className = "ok";
     input.readOnly = true;
@@ -1329,8 +1402,9 @@ function buildq(q) {
   dr();
   chk = () => {
     const t = P0.map((i) => W[i]).join(" ") + end;
-    $("ln").classList.add(t == q.a ? "ok" : "no");
-    if (t == q.a) return right(q.l);
+    const ok = t == q.a || (q.alt || []).includes(t);
+    $("ln").classList.add(ok ? "ok" : "no");
+    if (ok) return right(t);
     wrongAnswer(q.l, q.why);
   };
 }
@@ -1679,6 +1753,17 @@ function shrink(e, W, H, lo) {
   e.style.marginBottom = e.offsetHeight * (z - 1) + "px";
   return z;
 }
+// a short lesson takes the free space: bigger words, bigger drawings
+function grow(e, W, H) {
+  let z = 1.4;
+  for (; z > 1; z -= 0.03) {
+    e.style.width = W / z + "px";
+    if (e.offsetHeight * z <= H && e.scrollWidth <= e.clientWidth + 1) break;
+  }
+  if (z <= 1) return (e.style.cssText = "");
+  e.style.transform = `scale(${z})`;
+  e.style.marginBottom = e.offsetHeight * (z - 1) + "px";
+}
 function fitl() {
   if (innerWidth < 821) return;
   const l = document.querySelector("#s2.on.lx .ls"),
@@ -1696,11 +1781,12 @@ function fitl() {
     const e = f.querySelector(".le"),
       o = $("ov2"),
       c = getComputedStyle(o);
-    f.style.cssText = "width:min(980px,96vw);max-width:none";
+    f.style.cssText = "width:min(1180px,96vw);max-width:none";
     e.style.cssText = "";
     const rest = f.offsetHeight - e.offsetHeight,
       H = o.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - rest - 4;
-    shrink(e, e.offsetWidth, H, 0.6);
+    if (e.offsetHeight < H * 0.97 && !e.classList.contains("ll")) grow(e, e.offsetWidth, H);
+    else shrink(e, e.offsetWidth, H, 0.6);
   }
 }
 let fq = 0;

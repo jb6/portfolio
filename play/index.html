@@ -4,14 +4,14 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <title>Magic Quest: play the new version</title>
-    <link rel="stylesheet" href="css/game.css?v=20270101h" />
+    <link rel="stylesheet" href="css/game.css?v=20270101t" />
     <link rel="manifest" href="app.webmanifest" />
     <link rel="apple-touch-icon" href="img/app-192.png" />
     <meta name="theme-color" content="#0a1030" />
   </head>
   <body>
-    <section class="sc on" id="s0">
-      <div class="top">
+    <section class="sc" id="s0">
+      <div class="top"><button data-g="6">← Back</button><i></i>
         <button class="ex2" aria-label="Exit the game">
           <svg viewBox="0 0 24 24" aria-hidden="true">
             <path
@@ -23,7 +23,7 @@
               stroke-linejoin="round"
             /></svg
           ><b>Exit</b></button
-        ><i></i><button id="par">Parents</button>
+        >
       </div>
       <h1>Who will you be today?</h1>
       <div class="hs" id="hs"></div>
@@ -198,17 +198,43 @@
       </div>
       <div class="pp" id="pq"></div>
     </section>
-    <script src="js/config.js?v=20270101h"></script>
-    <script src="js/content-words.js?v=20270101h"></script>
-    <script src="js/content-lessons.js?v=20270101h"></script>
-    <script src="js/content-kingdoms.js?v=20270101h"></script>
-    <script src="js/content-math.js?v=20270101h"></script>
-    <script src="js/content-verbs.js?v=20270101h"></script>
-    <script src="js/content-nouns.js?v=20270101h"></script>
-    <script src="js/games.js?v=20270101h"></script>
-    <script src="js/game.js?v=20270101h"></script>
-    <script src="js/lesson-page.js?v=20270101h"></script>
-    <script src="js/save.js?v=20270101h"></script>
-    <script src="js/start.js?v=20270101h"></script>
+    <section class="sc on" id="s6">
+      <img class="bg" id="hb" alt="" />
+      <div class="top"><i></i><button class="ex2" aria-label="Exit the game">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              d="M6 6l12 12M18 6 6 18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            /></svg
+          ><b>Exit</b></button
+        ></div>
+      <h1><b>Magic Quest</b></h1>
+      <div class="hh" id="hh"></div>
+      <div class="hn">
+        <button class="go" id="hp"></button>
+        <div><button id="hc" hidden></button><button id="cu"></button><button id="par">Parents</button></div>
+      </div>
+    </section>
+    <script src="js/config.js?v=20270101t"></script>
+    <script src="js/curriculum.js?v=20270101t"></script>
+    <script src="js/content-words.js?v=20270101t"></script>
+    <script src="js/content-lessons.js?v=20270101t"></script>
+    <script src="js/content-kingdoms.js?v=20270101t"></script>
+    <script src="js/content-math.js?v=20270101t"></script>
+    <script src="js/content-verbs.js?v=20270101t"></script>
+    <script src="js/content-nouns.js?v=20270101t"></script>
+    <script src="js/content-parts.js?v=20270101t"></script>
+    <script src="js/content-grammar.js?v=20270101t"></script>
+    <script src="js/games.js?v=20270101t"></script>
+    <script src="js/breaks.js?v=20270101t"></script>
+    <script src="js/game.js?v=20270101t"></script>
+    <script src="js/lesson-page.js?v=20270101t"></script>
+    <script src="js/practice.js?v=20270101t"></script>
+    <script src="js/save.js?v=20270101t"></script>
+    <script src="js/start.js?v=20270101t"></script>
   </body>
 </html>

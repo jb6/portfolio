@@ -19,7 +19,7 @@ const lessonNow = () => LN ?? ($("s2").classList.contains("on") && $("ck") && Q[
 const mistakes = () => S().mk[K];
 
 // ---------- what the child has done
-const doneOf = (n) => S().ld[K + "." + n] || {}; // the level won in each game
+const doneOf = (n) => S().ld[K + "." + lessonId(kind(), n)] || {}; // the level won in each game
 const gamesOf = (n) => GAMES.filter(([g]) => BANK[kind()][n][g]);
 const familyOf = (n) => lessonsOf(kind())[n].fam;
 const wordKey = (w) => K + " " + w;
@@ -102,13 +102,15 @@ function frame(title, body, foot) {
   $("pp").innerHTML =
     `<div class="l2"><div class="lp" style="--tall:url(../${scenePicture()});--wide:url(../${pic(F, K, 1)})"><b class="wsg">${KN()}</b><img src="img/h_${H}.webp" alt=""></div><div class="rc">${title}<div class="ls" tabindex="0" role="region" aria-label="Lesson">${body}</div><div class="rf">${foot}</div></div></div>`;
   $("s2").scrollTop = 0;
+  pictureFirst(document.querySelector(".lp"), [scenePicture(), pic(F, K, 1), "img/sign.webp"]);
   lessonSign();
 }
 const fixButton = () => {
-  const m = mistakes().size;
-  return `<button class="gb" id="xm" ${m ? "" : "disabled"}>🔧 Fix my mistakes${m ? ` (${m})` : ""}</button>`;
+  const list = toPractice(),
+    check = list.length && list.every((s) => s.check);
+  return `<button class="gb" id="xm" ${list.length ? "" : "disabled"}>${check ? "💡 Do I still remember?" : `🔧 Fix my mistakes${list.length ? ` (${list.length})` : ""}`}</button>`;
 };
-const onFix = () => ($("xm").onclick = () => start(sh([...mistakes().values()]).slice(0, 15), { t: "fix" }));
+const onFix = () => ($("xm").onclick = practice);
 
 function lessonList() {
   back(() => go(4));
@@ -120,11 +122,12 @@ function lessonList() {
     `<div class="le ll${all.length + more.length > 8 ? " many" : ""}">${all
       .map(
         (l, n) =>
-          `<button data-ln="${n}" class="${n == next ? "now" : ""}"><i>${lessonWon(n) ? "⭐" : n + 1}</i><span><b>${l.n}</b><small>${l.d}</small></span></button>`,
+          `${l.part ? `<h3>${l.part}</h3>` : ""}<button data-ln="${n}" class="${n == next ? "now" : ""}"><i>${lessonWon(n) ? "⭐" : n + 1}</i><span><b>${l.n}</b><small>${l.d}</small></span></button>`,
       )
       .join("")}${more
       .map(
-        (name) => `<button disabled class="lk"><i>🔒</i><span><b>${name}</b><small>In the full version</small></span></button>`,
+        (l) =>
+          `${l.part ? `<h3>${l.part}</h3>` : ""}<button disabled class="lk"><i>🔒</i><span><b>${l.n}</b><small>In the full version</small></span></button>`,
       )
       .join("")}</div>`,
     `<button class="go" id="nx">${next < 0 ? "Play again" : next ? "Lesson " + (next + 1) : "Let’s start!"}</button>${fixButton()}`,
@@ -143,12 +146,13 @@ function lesson() {
     LN = null;
     levels();
   });
-  const won = doneOf(LN),
+  const fixHere = !many() || toPractice().length > 0,
+    won = doneOf(LN),
     games = gamesOf(LN),
     next = games.reduce((a, [g], i) => ((won[g] || 0) < (won[games[a][0]] || 0) ? i : a), 0);
   frame(
-    // the lists of lessons have this button: a kingdom with one lesson has it here
-    lessonTitle(LN, many() ? "" : fixButton()),
+    // the lists of lessons have this button: here, only when there is something to practice
+    lessonTitle(LN, fixHere ? fixButton() : ""),
     page(LN),
     `<div class="x3">${games
       .map(([g, name, icon], i) => {
@@ -157,7 +161,7 @@ function lesson() {
       })
       .join("")}</div>`,
   );
-  if (!many()) onFix();
+  if (fixHere) onFix();
   onFamilies(levels);
   document.querySelectorAll("[data-x]").forEach((b) => (b.onclick = () => play(b.dataset.x)));
 }
@@ -190,7 +194,7 @@ function play(game) {
 }
 // a game is won: a star. The last lesson won frees the kingdom
 function gameWon(ln, game, level) {
-  const id = K + "." + ln,
+  const id = K + "." + lessonId(kind(), ln),
     d = (S().ld[id] = doneOf(ln));
   d[game] = Math.max(d[game] || 0, level);
   save();

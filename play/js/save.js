@@ -6,7 +6,7 @@ const SETS = ["won", "kn", "ok", "over"];
 function save() {
   const pack = (s) => ({ ...s, ...Object.fromEntries(SETS.map((k) => [k, [...s[k]]])), mk: s.mk.map((m) => [...m]) });
   try {
-    localStorage.setItem(SAVE, JSON.stringify({ v: 1, en: pack(P.en), math: pack(P.math), sk: P.sk }));
+    localStorage.setItem(SAVE, JSON.stringify({ v: 1, en: pack(P.en), math: pack(P.math), sk: P.sk, hero: chosen ? H : "" }));
   } catch (e) {} // a private window can refuse: the game still works, without a record
 }
 
@@ -20,8 +20,21 @@ function load() {
       o.mk = Array.from({ length: 12 }, (_, i) => new Map(s.mk[i]));
       return o;
     };
-    P = { en: open(d.en), math: open(d.math), sk: d.sk || {} };
+    P = { en: open(d.en), math: open(d.math), sk: merged(d.sk || {}) };
+    if (T[d.hero]) setHero(d.hero);
   } catch (e) {}
+}
+
+// an older record had one line for each game: touch, choose, write. Now a skill has one line
+function merged(sk) {
+  const out = {};
+  for (const [id, r] of Object.entries(sk)) {
+    const cut = (t) => t.replace(/ \((touch|choose|write|order)\)$/, ""),
+      o = out[cut(id)];
+    if (o) ["ok", "ko", "run"].forEach((n) => (o[n] += r[n]));
+    else out[cut(id)] = { last: [], ...r, l: cut(r.l) };
+  }
+  return out;
 }
 
 // a phone can close the page at any moment

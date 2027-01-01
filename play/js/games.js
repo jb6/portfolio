@@ -103,6 +103,8 @@ function withMore(k, src) {
   const have = new Set(src.filter((q) => q.g !== undefined).map((q) => (q.c || q.g) + q.a));
   return [...src, ...more.filter((q) => !have.has((q.c || q.g) + q.a))];
 }
+// the same first letter, big or small: it must not be a clue
+const likeIt = (w, a) => (w == "I" ? w : a[0] == a[0].toUpperCase() ? cap(w) : w.toLowerCase());
 const KINDS = ["noun", "verb", "adjective", "adverb"];
 const aKind = (x) => (/^[aeiou]/.test(x) ? "an " : "a ") + x;
 
@@ -128,7 +130,7 @@ function kingdomGames(k) {
         x: q.cs ? q.a + "|" : [q.c, line].filter(Boolean).join("<br>") || q.g,
         ...(q.cs ? { bare: 1 } : {}),
         ask: q.cs ? "Which sentence is right?" : q.ask.replace(/^Write|^Type/, "Choose"),
-        o: turn([q.a, ...o.slice(0, q.cs ? 2 : 3)], i),
+        o: turn([q.a, ...o.slice(0, q.cs ? 2 : 3).map((x) => (k == "pronoun" ? likeIt(x, q.a) : x))], i),
         a: q.a,
         l: q.l,
         why: q.why,
@@ -195,7 +197,7 @@ function kingdomGames(k) {
           o = [a, b].map((x) => `${word} is ${aKind(x)}`);
         return {
           x: q.x || q.c,
-          ask: "Touch the right answer.",
+          ask: `What is ${word} in this sentence?`,
           o: turn(o, i),
           a: o[0],
           l: q.l,
@@ -227,8 +229,8 @@ function kingdomGames(k) {
           : {
               x: q.c,
               ask: "Touch the sentence that comes next.",
-              o: turn([say + ".", say.slice(0, at) + wrong + say.slice(at + q.a.length) + "."], i),
-              a: say + ".",
+              o: turn([q.l, q.l.slice(0, at) + likeIt(wrong, q.a) + q.l.slice(at + q.a.length)], i),
+              a: q.l,
               l: q.l,
               why: q.why,
               rd: q.c,
@@ -339,7 +341,7 @@ const POPS = {
       t: "Pop the right verbs in the past!",
       w: "is not a right past.",
       g: list("played, jumped, cooked, danced, smiled, stopped, clapped, planned, cried, tried, studied, carried"),
-      b: list("plaied, jumpt, cookd, danceed, smileed, stoped, claped, planed, cryed, tryed, studyed, carryed"),
+      b: list("plaied, jumpt, cookd, danceed, smileed, stoped, claped, planid, cryed, tryed, studyed, carryed"),
     },
     {
       t: "Pop the right verbs in the past!",
@@ -415,7 +417,7 @@ const POPS = {
 };
 // the game of the open lesson
 function popSet(k, n) {
-  const p = POPS[k] && POPS[k]()[n];
+  const p = popOf(k, n);
   if (!p) return null;
   return p.c ? p : { t: p.t, u: "right balloons", g: () => [one(p.g)], b: () => [one(p.b), p.w] };
 }
@@ -454,9 +456,8 @@ function subjectFirst(games) {
   });
 }
 function buildBanks() {
-  if (LX.verb) BANK.verb = lessonBank();
-  if (LX.noun) BANK.noun = nounBank();
-  if (BANK.noun?.[9]) subjectFirst(BANK.noun[9]);
+  if (LX.verb) BANK.verb = verbLessons();
+  if (LX.noun) BANK.noun = nounLessons();
   const isFinal = (k) => k == "eib" || k == "final",
     all = [...FD.en.id, ...FD.math.id];
   for (const k of [...all.filter((k) => !isFinal(k)), "eib", "final"]) {
