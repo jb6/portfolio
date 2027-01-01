@@ -125,17 +125,16 @@ Each crash was invented by the program, with a random chip and clocks up to 35 s
 
 | Test | Crashes | Right chip | Right machine only | Likely, not proved | Accused by mistake |
 |---|---|---|---|---|---|
-| Five problems, three makers, 64 to 256 chips | 1,800 | 1,440, and the missing log named 360 times | 0 | 0 | 0 |
-| One line in five lost | 600 | 446 | 67 | 87 | 0 |
+| Five problems, three makers, 64 chips | 1,800 | 1,440, and the missing log named 360 times | 0 | 0 | 0 |
+| One line in five lost | 600 | 427 | 59 | 114 | 0 |
 | No kernel log at all | 600 | 200 | 0 | 400 | 0 |
 | Kernel log of the guilty machine missing | 600 | 0 | 0 | 600 | 0 |
 | Clocks that can’t be corrected | 600 | 0 | 0 | 600 | 0 |
-| Two machines without log | 200 | 0 | 0 | 200 | 0 |
+| Two machines without log | 201 | 0 | 0 | 201 | 0 |
 
-The first line was measured again on 29 December 2026, with three makers.  
-The other lines come from the first version of the examples.
+All the lines were measured again on 30 December 2026, with three makers: 4,401 crashes.
 
-- Without the correction of the clocks, the first line in the logs shows the wrong chip in 87 crashes of 600.
+- Without the correction of the clocks, the first line in the logs shows the wrong chip in 96 crashes of 600.
 - 1,024 chips and 660 KB of logs are read in less than 0.1 second.
 - Search: 18 questions of 18 find the right document in the first 3 results.
 
@@ -187,7 +186,7 @@ For what happens inside one chip, read the [other specification](LAB_SPECIFICATI
 - [NVIDIA, Xid errors](https://docs.nvidia.com/deploy/xid-errors/archive/index.html) and [GPU debug guidelines](https://docs.nvidia.com/deploy/gpu-debug-guidelines/latest/gpu-node-triage.html)
 - [AMD, GPU reset behavior](https://rocm.docs.amd.com/projects/amdsmi/en/latest/conceptual/gpu-reset-behavior.html)
 - [AWS Neuron, troubleshooting](https://awsdocs-neuron.readthedocs-hosted.com/en/latest/neuron-runtime/nrt-troubleshoot.html)
-- [Intel, Gaudi forum](https://community.intel.com/t5/Intel-Gaudi-AI-Accelerator/Gaudi-2-device-acquisition-failure/td-p/1678208)
+- [Intel, Gaudi troubleshooting](https://docs.habana.ai/en/latest/PyTorch/Reference/Debugging_Guide/Model_Troubleshooting.html)
 - [PyTorch, Flight Recorder](https://pytorch.org/blog/flight-recorder/)
 - [Meta, the Llama 3 report](https://arxiv.org/pdf/2407.21783)
 - [AWS, silent data corruption](https://aws.amazon.com/blogs/machine-learning/detecting-and-recovering-from-silent-data-corruption-on-amazon-sagemaker-hyperpod/)

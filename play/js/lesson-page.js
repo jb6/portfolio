@@ -193,6 +193,7 @@ function gameWon(ln, game, level) {
   const id = K + "." + ln,
     d = (S().ld[id] = doneOf(ln));
   d[game] = Math.max(d[game] || 0, level);
+  save();
   const fam = familyOf(ln);
   if (fam && known(fam, FM) == fam.f[FM][1].length) {
     const n = fam.f.findIndex((x, i) => known(fam, i) < x[1].length);
@@ -200,12 +201,14 @@ function gameWon(ln, game, level) {
   }
   if (S().over.has(id) || !lessonWon(ln)) return levels();
   S().over.add(id);
+  save();
   fireworks();
   if (S().won.has(K) || !lessonsOf(kind()).every((x, n) => lessonWon(n))) {
     LN = null;
     return levels();
   }
   S().won.add(K);
+  save();
   go(4);
   if (S().won.size > 11 && !S().done) treasure();
 }

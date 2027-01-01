@@ -1691,3 +1691,6 @@ body:not([data-page="home"])::after{content:"";position:fixed;inset:0;z-index:-1
 /* home cards: clearly lighter than the page */
 .gc{background:#1b2a6b;border-color:#5670d6}.gc::before{background:linear-gradient(#263a8c,#1b2a6b 170px)}
 .gc .tx{background:none!important}
+
+/* home: the greeting */
+.hx .hi{font-size:clamp(25px,2.3vw,32px);font-weight:600;letter-spacing:-.02em;color:#9fb6ff;margin:0 0 8px;line-height:1.2}.hx .rl{margin-bottom:20px;color:#dfe8fb;font-weight:500}

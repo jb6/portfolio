@@ -4079,3 +4079,14 @@ span.qb {
     max-width: 70vw;
   }
 }
+/* parents: the record */
+#rz {
+  grid-column: span 2;
+}
+#ov2 .pp > .ru:nth-of-type(n + 2) {
+  margin-top: 14px;
+}
+#ov2 .pp .mn + .bs,
+#ov2 .pp .bs + .bs {
+  margin-top: 4px;
+}

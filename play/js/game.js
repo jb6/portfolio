@@ -870,9 +870,20 @@ function parents() {
       $("gm").textContent = "That is not the answer. Please ask a grown-up.";
       return $("gi").select();
     }
-    o.firstChild.innerHTML = `<h2>For parents</h2><p class="ru">Calm break every</p><div class="mn">${PM.map((m) => `<button data-m="${m}" aria-pressed="${m == every}">${m ? m + " min" : "Never"}</button>`).join("")}</div><p class="bs">Only the time spent on questions counts.</p><p class="bs">The break comes between two questions, never in the middle.</p><p class="bs">There are ${BREAKS.length} different breaks, in turn.</p><div class="ft"><button class="pw" id="tb" style="padding-left:18px">See a break</button><button class="go" id="gx">Done</button></div>`;
+    o.firstChild.innerHTML = `<h2>For parents</h2><p class="ru">Calm break every</p><div class="mn">${PM.map((m) => `<button data-m="${m}" aria-pressed="${m == every}">${m ? m + " min" : "Never"}</button>`).join("")}</div><p class="bs">Only the time spent on questions counts.</p><p class="bs">The break comes between two questions, never in the middle.</p><p class="bs">There are ${BREAKS.length} different breaks, in turn.</p><p class="ru">The record</p><p class="bs" id="rt">The stars and the mistakes to fix are saved on this device.</p><div class="mn"><button id="rz">Start again from zero</button></div><div class="ft"><button class="pw" id="tb" style="padding-left:18px">See a break</button><button class="go" id="gx">Done</button></div>`;
     $("gx").onclick = shut;
     $("tb").onclick = () => rest2(0);
+    let sure = 0;
+    $("rz").onclick = () => {
+      if (!sure++) {
+        $("rt").textContent = "All the stars will be lost. Press again to confirm.";
+        return;
+      }
+      P = fresh();
+      save();
+      $("rt").textContent = "Done. The child starts again from zero.";
+      $("rz").disabled = true;
+    };
     o.querySelectorAll("[data-m]").forEach(
       (x) =>
         (x.onclick = () => {
@@ -1068,6 +1079,7 @@ function next() {
     if (!q.again) first++;
     if (MD.t == "fix") mistakes().delete(key(q));
   }
+  save();
   qi++;
   played += Math.min(Date.now() - t0, 180000);
   t0 = Date.now();
@@ -1830,6 +1842,7 @@ $("kp").onclick = () => {
   $("bt").innerHTML = '<button class="go" id="ag">' + "Play with another hero" + "</button>";
   $("ag").onclick = () => {
     P = fresh();
+    save();
     go(0);
   };
 };

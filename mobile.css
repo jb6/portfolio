@@ -36,3 +36,6 @@
 /* on a computer the picture element must not change anything */
 .gc .art.win picture{display:contents}
 @media (max-width:760px){.gc .art.win picture,.pjp picture{display:block}}
+
+/* links easy to touch on a phone */
+@media(max-width:860px){main :is(p,li,dd,small,td,cite) a,.rd a,.mc a,main a.bk{display:inline-block;padding-block:5px}.hd nav a{display:inline-block;padding-block:8px}.op{min-height:28px}}

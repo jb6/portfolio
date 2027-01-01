@@ -25,7 +25,8 @@ Crash Finder reads the logs of all the machines, corrects their clocks, and find
 - It knows the main error messages of NVIDIA, AMD, AWS Trainium, Intel Gaudi and PyTorch.
 - It can watch a folder of logs in real time.
 - Every day, it reads the official documents and the public issues again, and shows the right passage with its source.
-- On 1,200 invented crashes, it names the right chip, or the log that is missing.  
+- On 4,401 simulated crashes, it never accuses the wrong chip.  
+  When a proof is missing, it says so.  
   It hasn't been tried on a real cluster yet.
 
 ## Run it on your computer

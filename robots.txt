@@ -1,2 +1,11 @@
+# The services that draw the preview of a link, when somebody shares it
+User-agent: LinkedInBot
+User-agent: facebookexternalhit
+User-agent: WhatsApp
+User-agent: Twitterbot
+User-agent: Slackbot
+Allow: /
+
+# Search engines: not for now
 User-agent: *
 Disallow: /
