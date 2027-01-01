@@ -29,3 +29,18 @@
 .rgn{margin:16px 0 0;font-size:16px;line-height:1.5;color:#c3cff6}
 @media(max-width:1000px){.cs .lane{grid-template-columns:minmax(0,1fr);gap:24px}.cs .lane li:not(:last-child)::after{width:24px}}
 @media(max-width:860px){.cs .tri,.hai .tri3,.exm ol{grid-template-columns:minmax(0,1fr);gap:24px}.exm ol{gap:16px}.hai{padding-top:60px}.rgm{grid-template-columns:minmax(0,1fr)}.rgm nav{border-right:0;border-bottom:1px solid #28366c;max-height:270px;overflow:auto}.rgm nav button{min-height:44px}.rgm section{padding:20px 16px}}
+/* my approach to AI engineering */
+.apr{padding:0 0 110px}.apr h2{font-size:clamp(32px,3.4vw,44px);line-height:1.1;letter-spacing:-.035em;color:#fff;margin:0}.apr .ap0{margin:14px 0 34px;font-size:20px;line-height:1.5;color:#b9c8f5}
+.ap2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.apc{border-radius:24px;padding:30px 32px 20px;border:1px solid #5670d6;background:linear-gradient(160deg,#2a3f9c,#16235c)}.apc.p{border-color:#9a7bf0;background:linear-gradient(160deg,#5a3cc4,#241a5e)}
+.apr svg{width:34px;height:34px;fill:none;stroke:#fff;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}.apr h3{font-size:25px;letter-spacing:-.025em;color:#fff;margin:14px 0 12px}
+.apc ul{list-style:none;margin:0;padding:0}.apc li{display:flex;justify-content:space-between;align-items:baseline;gap:18px;padding:13px 0;border-top:1px solid #ffffff26}.apc b{font-size:17.5px;font-weight:600;color:#fff;line-height:1.35}.apc span{font-size:15px;color:#ccd6ff;white-space:nowrap}
+.apo{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:26px;align-items:center;margin-top:24px;border-radius:24px;padding:26px 32px;border:1px solid #4fc0c9;background:linear-gradient(120deg,#0f4a55,#0a1f3c)}.apo svg{width:44px;height:44px}.apo h3{margin:0 0 4px}.apo p{margin:0;font-size:17.5px;line-height:1.45;color:#e2f6f8;max-width:30em}
+.apo ol{list-style:none;display:flex;gap:26px;margin:0;padding:0}.apo li{position:relative;font-size:15.5px;font-weight:600;color:#fff}.apo li+li::before{content:"";position:absolute;left:-18px;top:50%;width:10px;border-top:2px solid #6fd5dc}
+@media(max-width:1000px){.apo{grid-template-columns:auto minmax(0,1fr)}.apo ol{grid-column:1/-1;flex-wrap:wrap;gap:10px 26px}}
+@media(max-width:860px){.apr{padding-top:60px}.ap2{grid-template-columns:minmax(0,1fr)}.apc{padding:24px 22px 14px}.apc li{display:block}.apc span{display:block;margin-top:2px}.apo{padding:22px;gap:16px;align-items:start}.apo svg{width:34px;height:34px}}
+@media(max-width:860px){.apo ol{flex-wrap:nowrap;justify-content:space-between;gap:0}.apo li{font-size:13.5px}.apo li+li::before{content:none}}
+.apc .rmap span{border:1.5px dashed #c9b8ff;border-radius:999px;padding:2px 11px;color:#efe8ff}
+/* the planned agent: dashed, because it isn't built */
+.lane.plan li{background:none!important;border:1.5px dashed #93a7f5!important}.lane.plan em{color:#a9bbff!important}
+.cs .rls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 36px;margin-top:26px}.cs .rls p{margin:0;font-size:16.5px;line-height:1.45}.cs .rls b{display:block;font-size:17.5px;margin-bottom:3px}
+@media(max-width:860px){.apc .rmap span{width:fit-content;margin-top:5px}.apo ol{display:grid!important;grid-template-columns:repeat(3,auto);gap:8px 12px!important}.apo li{font-size:14.5px!important}.cs .rls{grid-template-columns:minmax(0,1fr)}.apr{padding-bottom:70px}}
