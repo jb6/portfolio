@@ -10,6 +10,7 @@ HTML, CSS and JavaScript, no framework and no build step.
 | Project | What it is | Tech |
 | --- | --- | --- |
 | **[Crash Finder](https://joycebessis.com/crash-finder.html)** | 1,000 AI chips stop together.<br>It finds the one that failed first, and shows the proof.<br>[User manual](docs/crash-finder/USER_MANUAL.md), [specification](docs/crash-finder/SPECIFICATION.md) | JavaScript, Python, RAG updated every day |
+| **[Multilingual RAG](https://joycebessis.com/multilingual-rag.html)** | Answers from a company's documents in Hebrew, French and English, and shows the source.<br>[Code](https://github.com/jb6/multilingual-rag) | Python, FastAPI, search, LLM with checked sources |
 | **Shami** | A car accident becomes a clear case, from the WhatsApp message to the receipt.<br>[Demo](https://joycebessis.com/shami.html), [how it’s built](https://joycebessis.com/shami.html#how-its-built), private code | Python, FastAPI, PostgreSQL, LLM with structured output |
 | **[Health Research](https://joycebessis.com/health-research.html)** | Shows what the strongest health studies conclude, in three languages, with the link of each study. | JavaScript, Node.js, updated every day |
 | **Magic Quest** | The school program becomes a game that finds each child's weak points.<br>[Demo](https://joycebessis.com/magic-quest.html), private code | JavaScript, no server |
