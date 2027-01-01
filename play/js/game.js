@@ -776,22 +776,7 @@ function leave() {
     }
   };
 }
-// past, present or future
-const tq = ([x, a, lv]) => ({
-  x,
-  a,
-  o: ["Past", "Present", "Future"],
-  ask: "When does it happen: past, present or future?",
-  h: "Look at the verb.",
-  cl: a == "Past" ? "Did it already happen?" : a == "Present" ? "Does it happen now, or every day?" : "Look for the word “will”.",
-  ex: "I jumped: past. I jump: present. I will jump: future.",
-  l:
-    a == "Past"
-      ? "It is the past: it already happened, before now."
-      : a == "Present"
-        ? "It is the present: it happens now, or every day."
-        : "It is the future: “will” + a verb means it will happen later.",
-});
+// the small skill of a question
 const skey = (q) => F + "|" + (q.w || kind()) + "|" + q.k;
 // the same idea in another question
 const like = (q) => {

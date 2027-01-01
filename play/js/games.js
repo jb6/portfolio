@@ -415,11 +415,27 @@ const POPS = {
 };
 // the game of the open lesson
 function popSet(k, n) {
-  if (LESSONS?.[k]) n = LESSONS[k][n];
   const p = POPS[k] && POPS[k]()[n];
   if (!p) return null;
   return p.c ? p : { t: p.t, u: "right balloons", g: () => [one(p.g)], b: () => [one(p.b), p.w] };
 }
+
+// a question on past, present or future
+const tq = ([x, a, lv]) => ({
+  x,
+  a,
+  o: ["Past", "Present", "Future"],
+  ask: "When does it happen: past, present or future?",
+  h: "Look at the verb.",
+  cl: a == "Past" ? "Did it already happen?" : a == "Present" ? "Does it happen now, or every day?" : "Look for the word “will”.",
+  ex: "I jumped: past. I jump: present. I will jump: future.",
+  l:
+    a == "Past"
+      ? "It is the past: it already happened, before now."
+      : a == "Present"
+        ? "It is the present: it happens now, or every day."
+        : "It is the future: “will” + a verb means it will happen later.",
+});
 
 // ---------- the banks: BANK[kingdom][lesson][game]
 const BANK = {};
@@ -440,11 +456,7 @@ function subjectFirst(games) {
 function buildBanks() {
   if (LX.verb) BANK.verb = lessonBank();
   if (LX.noun) BANK.noun = nounBank();
-  if (BANK.noun) subjectFirst(BANK.noun[9]);
-  for (const k in LESSONS || {}) {
-    BANK[k] = LESSONS[k].map((n) => BANK[k][n]);
-    LX[k] = LESSONS[k].map((n) => LX[k][n]);
-  }
+  if (BANK.noun?.[9]) subjectFirst(BANK.noun[9]);
   const isFinal = (k) => k == "eib" || k == "final",
     all = [...FD.en.id, ...FD.math.id];
   for (const k of [...all.filter((k) => !isFinal(k)), "eib", "final"]) {

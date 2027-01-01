@@ -113,13 +113,18 @@ const onFix = () => ($("xm").onclick = () => start(sh([...mistakes().values()]).
 function lessonList() {
   back(() => go(4));
   const all = lessonsOf(kind()),
+    more = MORE[kind()] || [],
     next = all.findIndex((x, n) => !lessonWon(n));
   frame(
     "",
-    `<div class="le ll${all.length > 8 ? " many" : ""}">${all
+    `<div class="le ll${all.length + more.length > 8 ? " many" : ""}">${all
       .map(
         (l, n) =>
           `<button data-ln="${n}" class="${n == next ? "now" : ""}"><i>${lessonWon(n) ? "⭐" : n + 1}</i><span><b>${l.n}</b><small>${l.d}</small></span></button>`,
+      )
+      .join("")}${more
+      .map(
+        (name) => `<button disabled class="lk"><i>🔒</i><span><b>${name}</b><small>In the full version</small></span></button>`,
       )
       .join("")}</div>`,
     `<button class="go" id="nx">${next < 0 ? "Play again" : next ? "Lesson " + (next + 1) : "Let’s start!"}</button>${fixButton()}`,
