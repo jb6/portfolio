@@ -1,0 +1,1 @@
+const LESSON = {"pv":{"r":"The value of a digit depends on its place: ones, tens, hundreds.","x":[["💎","You have 345 gems","3 big chests, 4 bags and 5 gems"],["🧰","3 chests of 100","The *3* is worth *300*."],["👝","4 bags of 10","The *4* is worth *40*."],["✨","5 gems alone","The *5* is worth *5*."]],"w":"A 0 holds a place: in 305, there are 0 tens."}};
