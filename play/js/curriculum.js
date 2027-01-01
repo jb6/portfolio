@@ -2,7 +2,10 @@
 // This file holds what changes: the spelling, the words of grammar, the extra lessons, and the official codes.
 const CURRICULA = {
   us: { flag: "🇺🇸", name: "American English", who: "United States, Grade 3", text: "Common Core" },
-  uk: { flag: "🇬🇧", name: "British English", who: "England, Years 3 and 4", text: "National Curriculum" },
+  uk: { flag: "🇬🇧", name: "British English", who: "England, Year 4", text: "National Curriculum" },
+  ...(typeof MORE_SUBJECTS != "undefined"
+    ? { fr: { flag: "🇫🇷", name: "Français", who: "France, CE2", text: "Exercices en français" } }
+    : {}),
 };
 const CUR = (() => {
   try {
@@ -59,9 +62,27 @@ const OFFICIAL = {
 };
 // the record keeps a lesson by its name, so it stays the same when a programme adds a lesson
 const lessonId = (k, n) => LESSON_AT[k]?.[n] ?? n;
+// Coding: [CSTA 2026, Grade 3; England, computing, key stage 2]. France has no such programme in CE2, except the paths
+const CODING_OFFICIAL = {
+  cdalgo: ["E3-ALG-PS-01", "sequence"],
+  cdmove: ["E3-ALG-PS-01", "solve a problem by cutting it into parts"],
+  cdbug: ["E3-PRO-TR-08", "find and correct errors"],
+  cdloop: ["E3-PRO-PD-04", "repetition"],
+  cdif: ["E3-PRO-PD-04", "selection"],
+  cdevent: ["E3-PRO-PD-04", "input and output"],
+  cdvar: ["E3-PRO-VD-06", "variables"],
+  cdfun: ["E3-PRO-RD-07", "cut a program into parts"],
+  cdsmart: ["E3-ALG-ML-02", "input and output"],
+  cdfinal: ["E3-PRO-PD-04", "design, write and debug programs"],
+};
 function official(k, id) {
+  if (k.startsWith("cd")) {
+    const o = CODING_OFFICIAL[k];
+    if (CUR == "fr") return k == "cdmove" ? "Cycle 2, mathématiques : coder des déplacements" : "";
+    return !o ? "Extra" : CUR == "uk" ? `Computing, Key Stage 2: ${o[1]}` : `CSTA, Grade 3: ${o[0]}`;
+  }
   const o = OFFICIAL[k]?.[id];
-  return o ? `${CURRICULA[CUR].text}: ${o[CUR == "us" ? 0 : 1]}` : "";
+  return o ? `${CURRICULA[CUR == "uk" ? "uk" : "us"].text}: ${o[CUR == "uk" ? 1 : 0]}` : "";
 }
 
 // ---------- British spelling and British words of grammar
@@ -90,28 +111,28 @@ function localAll(x) {
   return x;
 }
 
-// the page where the programme is chosen: the game starts again with the new one
-function chooseProgramme() {
-  const o = $("ov2");
-  o.innerHTML = `<div class="pp pr" role="dialog" aria-label="English programme"><h2>Which English do you learn?</h2><div class="pr2c">${Object.entries(
-    CURRICULA,
-  )
+// ---------- the class of the child. The class says the country: one list is enough
+const CLASSES = [
+  ["fr", "CE2", "France"],
+  ["us", "Grade 3", "United States"],
+  ["uk", "Year 4", "England"],
+];
+function classList() {
+  const box = $("cu"),
+    ready = CLASSES.filter(([id]) => CURRICULA[id]);
+  box.innerHTML = `<span>${CUR == "fr" ? "Ma classe" : "My class"}</span><select id="cl" aria-label="${CUR == "fr" ? "Ma classe" : "My class"}">${ready
     .map(
-      ([id, c]) =>
-        `<button data-cu="${id}" aria-pressed="${id == CUR}"><i aria-hidden="true">${c.flag}</i><b>${c.name}</b><span>${c.who}<br>${c.text}</span></button>`,
+      ([id, name, country]) =>
+        `<option value="${id}"${id == CUR ? " selected" : ""}>${CURRICULA[id].flag} ${name} (${country})</option>`,
     )
-    .join("")}</div><div class="ft"><span></span><button class="gb" id="cx">Close</button></div></div>`;
-  o.hidden = false;
-  $("cx").onclick = () => (o.hidden = true);
-  o.querySelectorAll("[data-cu]").forEach(
-    (b) =>
-      (b.onclick = () => {
-        if (b.dataset.cu == CUR) return (o.hidden = true);
-        save();
-        try {
-          localStorage.setItem("mq-curriculum", b.dataset.cu);
-        } catch (e) {}
-        location.reload();
-      }),
-  );
+    .join("")}</select>`;
+  // the game starts again with the programme of this class
+  $("cl").onchange = () => {
+    if (typeof keepName == "function") keepName();
+    save();
+    try {
+      localStorage.setItem("mq-curriculum", $("cl").value);
+    } catch (e) {}
+    location.reload();
+  };
 }

@@ -2,11 +2,23 @@
 // Rules choose the skill and say when to stop. A writer (an LLM) only writes the sentences,
 // and the code checks each one before the child sees it. Without a writer, the exercises
 // come from the banks of the game.
-const RIGHT = 9, // right answers needed…
-  LAST = 10, // …in the last ten
+// right answers needed: 9, or 10 when the parents choose 100%
+let RIGHT = 9;
+try {
+  if (localStorage.getItem("mq-goal") == 10) RIGHT = 10;
+} catch (e) {}
+const setGoal = (n) => {
+  RIGHT = n;
+  try {
+    localStorage.setItem("mq-goal", n);
+  } catch (e) {}
+};
+const LAST = 10, // …in the last ten
   DAY = 30, // exercises in one day: after that, a good night is better
   LATER = 3 * 864e5, // the second check comes three days later
   CHECK = 5;
+
+const checkGoal = () => (RIGHT == 10 ? CHECK : CHECK - 1);
 
 const WRITER = { ask: null }; // async (text) => [{ word, sentence }]
 
@@ -335,7 +347,7 @@ function run(list) {
 const dots = () => {
   const l = TR.r.last,
     n = TR.s.check ? CHECK : LAST;
-  return `<div class="td" role="img" aria-label="${scoreOf(TR.r)} right in the last ${l.length} answers"><span>${Array.from({ length: n }, (_, i) => `<i class="${l[i] === undefined ? "" : l[i] ? "y" : "n"}"></i>`).join("")}</span><b>${TR.s.check ? `${CHECK - 1} right out of ${CHECK}` : `Goal: ${RIGHT} right out of ${LAST}`}</b></div>`;
+  return `<div class="td" role="img" aria-label="${scoreOf(TR.r)} right in the last ${l.length} answers"><span>${Array.from({ length: n }, (_, i) => `<i class="${l[i] === undefined ? "" : l[i] ? "y" : "n"}"></i>`).join("")}</span><b>${TR.s.check ? `${checkGoal()} right out of ${CHECK}` : `Goal: ${RIGHT} right out of ${LAST}`}</b></div>`;
 };
 // after each answer: learned, enough for today, the lesson again, or the next exercise
 function trainNext() {
@@ -344,7 +356,7 @@ function trainNext() {
   save();
   if (s.check) {
     if (n < CHECK) return ask();
-    if (scoreOf(r) >= CHECK - 1) return learned();
+    if (scoreOf(r) >= checkGoal()) return learned();
     r.later = 0;
     s.check = 0;
     return again();

@@ -6,7 +6,17 @@ const SETS = ["won", "kn", "ok", "over"];
 function save() {
   const pack = (s) => ({ ...s, ...Object.fromEntries(SETS.map((k) => [k, [...s[k]]])), mk: s.mk.map((m) => [...m]) });
   try {
-    localStorage.setItem(SAVE, JSON.stringify({ v: 1, en: pack(P.en), math: pack(P.math), sk: P.sk, hero: chosen ? H : "" }));
+    localStorage.setItem(
+      SAVE,
+      JSON.stringify({
+        v: 1,
+        ...Object.fromEntries(Object.keys(FD).map((f) => [f, pack(P[f])])),
+        sk: P.sk,
+        name: P.name,
+        pts: P.pts,
+        hero: chosen ? H : "",
+      }),
+    );
   } catch (e) {} // a private window can refuse: the game still works, without a record
 }
 
@@ -20,7 +30,12 @@ function load() {
       o.mk = Array.from({ length: 12 }, (_, i) => new Map(s.mk[i]));
       return o;
     };
-    P = { en: open(d.en), math: open(d.math), sk: merged(d.sk || {}) };
+    P = {
+      ...Object.fromEntries(Object.keys(FD).map((f) => [f, d[f] ? open(d[f]) : sub()])),
+      sk: merged(d.sk || {}),
+      name: d.name,
+      pts: d.pts,
+    };
     if (T[d.hero]) setHero(d.hero);
   } catch (e) {}
 }

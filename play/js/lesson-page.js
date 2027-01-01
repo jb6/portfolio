@@ -7,7 +7,7 @@ const sen = (t) =>
       .map(esc)
       .join("<br>"),
   // words in capital letters are in color
-  cpw = (t) => sen(t).replace(/(^|[^A-Z])([A-Z]{3,})(?![a-z])/g, "$1<b>$2</b>"),
+  cpw = (t) => sen(t).replace(/(^|[^A-ZÀ-ÞŒ])([A-ZÀ-ÞŒ]{3,})(?![a-zà-ÿœ])/g, "$1<b>$2</b>"),
   em2 = (t) => t.replace(/\*([^*]+)\*/g, "<mark>$1</mark>");
 
 const cap = (t) => t[0].toUpperCase() + t.slice(1);
@@ -43,6 +43,11 @@ const twoTables = (head, rows) => {
         : "";
   return `<div class="ir2">${one(rows.slice(0, h))}${one(rows.slice(h))}</div>`;
 };
+// the six persons of a French verb, in one column
+const sixPersons = (t) =>
+  `<div class="cj4 c6 n${t.length}">${t
+    .map(([v, f]) => `<table><tr><th>${v}</th></tr>${f.map((x) => `<tr><td>${em2(x)}</td></tr>`).join("")}</table>`)
+    .join("")}</div>`;
 const verbTables = (t) =>
   `<div class="cj4">${t
     .map(
@@ -72,10 +77,20 @@ const onFamilies = (again) =>
         again();
       }),
   );
-const examples = (x) =>
-  `<h3>Examples</h3><ul>${x
-    .map((e) => `<li><i aria-hidden="true">${e[0]}</i><div><small>${e[1]}</small><p>${em2(esc(e[2]))}</p></div></li>`)
-    .join("")}</ul>`;
+const examples = (x, code) =>
+  x[0][0][0] == "~"
+    ? programPage(x[0])
+    : `<h3>Examples</h3><ul>${x
+        .map(
+          (e) =>
+            `<li><i aria-hidden="true">${e[0]}</i><div><small>${e[1]}</small>${code ? `<span class="cde">${esc(e[2]).replace(/§/g, "\n")}</span>` : `<p>${(kind() == "frmfra" ? fraction : (t) => t)(em2(esc(e[2])))}</p>`}</div></li>`,
+        )
+        .join("")}</ul>`;
+// a lesson with a program: the child can run it on the page
+const programPage = ([view, label, src]) => {
+  const t = src.replace(/§/g, "\n");
+  return `<h3>${label}</h3><div class="pgp">${view == "~py" ? toBlocks(t) : ""}${stage(t, view.slice(1), TRACE[t] ? t : t + "\n> Mia")}</div><button class="gb" id="rp">▶ Run</button>`;
+};
 const box = (title, html) => `<div class="tp"><b>${title}</b><p>${html}</p></div>`;
 
 function page(n) {
@@ -83,7 +98,15 @@ function page(n) {
     l = lessonsOf(k)[n],
     rule = (r) => `<h3>The rule</h3><p class="rl">${cpw(r)}</p>`;
   if (!l.one) {
-    const body = l.t ? verbTables(l.t) : l.fam ? families(l.fam) : l.tb ? twoTables(l.tb.h, l.tb.r) : examples(l.x);
+    const body = l.t6
+      ? sixPersons(l.t6)
+      : l.t
+        ? verbTables(l.t)
+        : l.fam
+          ? families(l.fam)
+          : l.tb
+            ? twoTables(l.tb.h, l.tb.r)
+            : examples(l.x, l.n == "C++");
     return `<div class="le">${rule(l.r)}${body}${l.w ? box(l.wt || "Watch out", em2(sen(l.w))) : ""}</div>`;
   }
   if (F == "math" && MV[k])
@@ -116,7 +139,7 @@ function lessonList() {
   back(() => go(4));
   const all = lessonsOf(kind()),
     more = MORE[kind()] || [],
-    next = all.findIndex((x, n) => !lessonWon(n));
+    next = all.findIndex((x, n) => !x.bonus && !lessonWon(n));
   frame(
     "",
     `<div class="le ll${all.length + more.length > 8 ? " many" : ""}">${all
@@ -163,6 +186,7 @@ function lesson() {
   );
   if (fixHere) onFix();
   onFamilies(levels);
+  if ($("rp")) $("rp").onclick = () => runProgram();
   document.querySelectorAll("[data-x]").forEach((b) => (b.onclick = () => play(b.dataset.x)));
 }
 function levels() {
@@ -207,18 +231,18 @@ function gameWon(ln, game, level) {
   S().over.add(id);
   save();
   fireworks();
-  if (S().won.has(K) || !lessonsOf(kind()).every((x, n) => lessonWon(n))) {
+  if (S().won.has(K) || !lessonsOf(kind()).every((x, n) => x.bonus || lessonWon(n))) {
     LN = null;
     return levels();
   }
   S().won.add(K);
   save();
   go(4);
-  if (S().won.size > 11 && !S().done) treasure();
+  if (S().won.size > LAST_K() && !S().done) treasure();
 }
 function treasure() {
   S().done = 1;
-  $("ml").textContent = "The 12 kingdoms are free. The secret appears!";
+  $("ml").textContent = `The ${FD[F].id.length} kingdoms are free. The secret appears!`;
   const h = H;
   setTimeout(() => {
     if (h != H || !$("s4").classList.contains("on")) return;

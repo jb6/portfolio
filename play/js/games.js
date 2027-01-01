@@ -417,9 +417,9 @@ const POPS = {
 };
 // the game of the open lesson
 function popSet(k, n) {
-  const p = popOf(k, n);
+  const p = (typeof morePop == "function" && morePop(k, n)) || popOf(k, n);
   if (!p) return null;
-  return p.c ? p : { t: p.t, u: "right balloons", g: () => [one(p.g)], b: () => [one(p.b), p.w] };
+  return p.c ? p : { t: p.t, u: CUR == "fr" ? "bons ballons" : "right balloons", g: () => [one(p.g)], b: () => [one(p.b), p.w] };
 }
 
 // a question on past, present or future
@@ -458,11 +458,12 @@ function subjectFirst(games) {
 function buildBanks() {
   if (LX.verb) BANK.verb = verbLessons();
   if (LX.noun) BANK.noun = nounLessons();
-  const isFinal = (k) => k == "eib" || k == "final",
-    all = [...FD.en.id, ...FD.math.id];
-  for (const k of [...all.filter((k) => !isFinal(k)), "eib", "final"]) {
+  const isFinal = (k) => ["eib", "final", "frfinal", "frmfinal", "cdfinal"].includes(k),
+    all = Object.values(FD).flatMap((d) => d.id);
+  for (const k of [...all.filter((k) => !isFinal(k)), "eib", "final", "frfinal", "frmfinal", "cdfinal"]) {
     // the demo has only the content of its open kingdoms
     if (!Object.entries(FD).some(([f, d]) => d.id.includes(k) && isOpen(d.id.indexOf(k), f))) continue;
+    if (!BANK[k] && typeof MORE_PAGES != "undefined" && MORE_PAGES[k]) BANK[k] = moreBanks(k);
     if (!BANK[k]) BANK[k] = [isFinal(k) ? finalGames(k) : kingdomGames(k)];
     BANK[k].forEach((games, n) => {
       if (k != "noun" || !games.order) games.pop = 1;
@@ -476,13 +477,17 @@ function buildBanks() {
 }
 function finalGames(t) {
   const bank = { touch: {}, choose: {}, write: {} },
-    ids = FD[t == "eib" ? "en" : "math"].id.slice(0, 11);
+    ids = Object.values(FD)
+      .find((d) => d.id.includes(t))
+      .id.slice(0, -1);
   for (const l of [1, 2, 3])
     for (const g in bank)
       // the same number of questions from each kingdom
       bank[g][l] = ids
         .flatMap((k) => {
-          const all = BANK[k].flatMap((lesson) => (Array.isArray(lesson[g]) ? lesson[g] : lesson[g]?.[l] || []));
+          const all = BANK[k]
+            .filter((x, n) => typeof MORE_PAGES == "undefined" || !MORE_PAGES[k]?.[n]?.bonus)
+            .flatMap((lesson) => (Array.isArray(lesson[g]) ? lesson[g] : lesson[g]?.[l] || []));
           return near(all, l, Math.min(12, all.length)).map((q) => ({ ...q, w: k }));
         })
         .filter((q, i, a) => a.findIndex((x) => key(x) == key(q)) == i);

@@ -134,7 +134,17 @@ const FD = {
     math: ["mpv", "mexpand", "mcompare", "mround", "madd", "msub", "mword", "mgroups", "mt1", "mt2", "mt3", "final"],
   },
   pic = (f, k, big) => `img/${big ? "g" : "k"}_${PIC[f][k]}${f == "en" && !k ? "_" + H : ""}.${big ? "jpg" : "webp"}`;
-let F = "en",
+// Français and Coding are in the full game
+if (typeof MORE_SUBJECTS != "undefined")
+  for (const [f, { pic: p, ...d }] of Object.entries(MORE_SUBJECTS)) {
+    FD[f] = d;
+    PIC[f] = p;
+  }
+const LAST_K = () => FD[F].id.length - 1; // the last kingdom of the subject
+// each class has its own subjects, in its own language and with its own programme. Coding is for everybody
+const shown = () =>
+  (CUR == "fr" ? ["fr", "frmath", "coding"] : ["en", "math", "coding"]).filter((f) => FD[f]).map((f) => [f, FD[f]]);
+let F = CUR == "fr" ? "fr" : "en",
   P;
 const sub = () => ({
     won: new Set(),
@@ -145,17 +155,18 @@ const sub = () => ({
     ok: new Set(),
     over: new Set(),
   }),
-  fresh = () => ({ en: sub(), math: sub(), sk: {} }),
+  fresh = () => ({ ...Object.fromEntries(Object.keys(FD).map((f) => [f, sub()])), sk: {} }),
   S = () => P[F],
   KN = () => FD[F].k[K];
 P = fresh();
+const small = () => innerWidth <= 820;
 const snd = () => {
-  $("mu").textContent = mute ? "Sound off" : "Sound on";
+  $("mu").textContent = small() ? (mute ? "🔇" : "🔊") : mute ? "Sound off" : "Sound on";
+  $("mu").setAttribute("aria-label", mute ? "Sound off" : "Sound on");
   $("mu").setAttribute("aria-pressed", mute);
 };
-const small = () => innerWidth <= 820;
-const isOpen = (k, f = F) => !OPEN || OPEN[f].includes(k);
-const openIn = (f) => (OPEN ? OPEN[f].length : 12);
+const isOpen = (k, f = F) => !OPEN || !!OPEN[f]?.includes(k);
+const openIn = (f) => (OPEN ? (OPEN[f] || []).length : FD[f].id.length);
 const CALM = matchMedia("(prefers-reduced-motion:reduce)"),
   RACE = `<b style="background-image:url(img/g_race.jpg)"></b><b class="rt"><b style="background-image:url(img/turtle.webp)"></b></b><b class="rr"><b style="background-image:url(img/rabbit.webp)"></b></b>`,
   SP = {
@@ -185,7 +196,7 @@ const CALM = matchMedia("(prefers-reduced-motion:reduce)"),
     t3: [0.5, 0.1],
   },
   gold = () => {
-    $("kt").innerHTML = "<b>" + (K == 11 ? KN().replace(" ", "<br>") : KN()) + "</b>";
+    $("kt").innerHTML = "<b>" + (K == 11 && F != "coding" ? KN().replace(" ", "<br>") : KN()) + "</b>";
     $("kt").className = F == "math" && K == 5 ? "bare" : "";
   },
   // where the wooden sign hangs in the tall picture of a lesson page
@@ -314,13 +325,18 @@ let chosen = 0; // the child has a hero: Home says "Continue"
 function setHero(h) {
   H = h;
   chosen = 1;
+  document.documentElement.dataset.hero = h;
   const r = document.documentElement.style;
   ["k", "l", "d"].forEach((x) => r.setProperty("--" + x, T[H][x]));
   $("he").src = `img/h_${H}.webp`;
+  who();
 }
 // ---------- Home: one big button to play, then the hero and the parents
 const HOME = 6;
 function home() {
+  if (typeof inFrench == "function")
+    setTimeout(() => document.querySelectorAll("#s6, .top, #en, #s0").forEach((b) => inFrench(b)));
+  homeName();
   const s = $("s6");
   s.classList.toggle("one", !!chosen);
   $("hb").src = `img/bm_${H}.jpg`;
@@ -330,9 +346,11 @@ function home() {
   $("hc").hidden = !chosen;
   $("hc").innerHTML = `<img src="img/p_${H}.webp" alt="">Change hero`;
 }
-$("cu").innerHTML = `<i aria-hidden="true">${CURRICULA[CUR].flag}</i>${CURRICULA[CUR].name}`;
-$("cu").onclick = chooseProgramme;
-$("hp").onclick = () => go(chosen ? 4 : 0);
+classList();
+$("hp").onclick = () => {
+  keepName();
+  go(chosen ? 4 : 0);
+};
 $("hc").onclick = () => go(0);
 document.querySelectorAll("[data-h]").forEach(
   (b) =>
@@ -569,18 +587,18 @@ function map() {
     `</div>`;
   tabs();
   $("mb").src = `img/bm_${H}.jpg`;
-  const names = Object.entries(FD).flatMap(([f, d]) =>
+  const names = shown().flatMap(([f, d]) =>
     d.k.filter((n, k) => isOpen(k, f)).map((n) => cap(n.toLowerCase()) + (f == "math" ? " (Math)" : "")),
   );
   $("ml").textContent = won.size
     ? nx < 0
       ? OPEN
         ? "Bravo! You won this part of the demo."
-        : "The 12 kingdoms are free!"
+        : `The ${KD.length} kingdoms are free!`
       : `You won ${KD[lw]}! Next: ${KD[nx]}.`
     : "";
   const a0 = S().at,
-    to = nx >= 0 ? nx : OPEN ? (a0 ?? 0) : 11;
+    to = nx >= 0 ? nx : OPEN ? (a0 ?? 0) : LAST_K();
   boat(a0 == null ? 0 : MP.s[a0]);
   if (a0 !== to)
     setTimeout(() => {
@@ -600,7 +618,7 @@ function map() {
   );
 }
 function tabs() {
-  $("fs").innerHTML = Object.entries(FD)
+  $("fs").innerHTML = shown()
     .map(([f, d]) => `<button data-f="${f}" aria-pressed="${f == F}">${d.n} ${P[f].won.size}/${openIn(f)}</button>`)
     .join("");
   document.querySelectorAll("[data-f]").forEach(
@@ -826,7 +844,11 @@ const like = (q) => {
   return A.length ? one(A) : q;
 };
 const newRecord = (q) => ({
-  l: (F == "en" ? "📘 " : "🔢 ") + cap(FD[F].k[FD[F].id.indexOf(q.w || kind())].toLowerCase()) + " · " + skillOf(q),
+  l:
+    { en: "📘 ", math: "🔢 ", fr: "📗 ", frmath: "🔢 ", coding: "🤖 " }[F] +
+    cap(FD[F].k[FD[F].id.indexOf(q.w || kind())].toLowerCase()) +
+    " · " +
+    skillOf(q),
   ok: 0,
   ko: 0,
   run: 0,
@@ -889,8 +911,9 @@ try {
 function rest2(auto, then) {
   const A = BREAKS,
     b = A[bri++ % A.length],
+    c = CUR == "fr" ? BREAKS_FR[A.indexOf(b)] : b, // the words
     o = $("ov2");
-  o.innerHTML = `<div class="pp" role="dialog" aria-label="Calm break"><h2>${auto ? every + " minutes of great work! Calm break" : "Calm break"}</h2><div class="tk"><div class="bz" role="img" aria-label="${b[0]}">${breakScene(b[0])}</div><div><p class="ru">${b[0]}</p>${b[1]
+  o.innerHTML = `<div class="pp" role="dialog" aria-label="Calm break"><h2>${auto ? every + " minutes of great work! Calm break" : "Calm break"}</h2><div class="tk"><div class="bz" role="img" aria-label="${c[0]}">${breakScene(b[0])}</div><div><p class="ru">${c[0]}</p>${c[1]
     .split(/(?<=[.!?…]) +/)
     .map((x) => `<p class="bs">${x}</p>`)
     .join(
@@ -909,7 +932,7 @@ function rest2(auto, then) {
 // what the child has to work on, and what is learned: the parent reads the skill, not a percentage
 const toWork = (r) => r.ko > 0 && !r.ok4 && !isLearned(r);
 function progress() {
-  const all = Object.entries(P.sk),
+  const all = Object.entries(P.sk).filter(([id]) => shown().some(([f]) => f == id.split("|")[0])),
     bar = ([id, r]) => {
       const [f, k, name] = id.split("|"),
         l = (r.last || []).length ? r.last : [1],
@@ -937,7 +960,7 @@ function parents() {
       $("gm").textContent = "That is not the answer. Please ask a grown-up.";
       return $("gi").select();
     }
-    o.firstChild.innerHTML = `<h2>For parents</h2>${progress()}<p class="ru">Calm break every</p><div class="mn">${PM.map((m) => `<button data-m="${m}" aria-pressed="${m == every}">${m ? m + " min" : "Never"}</button>`).join("")}</div><p class="bs">Only the time spent on questions counts.</p><p class="bs">The break comes between two questions, never in the middle.</p><p class="bs">There are ${BREAKS.length} different breaks, in turn.</p><p class="ru">The record</p><p class="bs" id="rt">The stars and the mistakes to fix are saved on this device.</p><div class="mn"><button id="rz">Start again from zero</button></div><div class="ft"><button class="pw" id="tb" style="padding-left:18px">See a break</button><button class="go" id="gx">Done</button></div>`;
+    o.firstChild.innerHTML = `<h2>For parents</h2>${progress()}<p class="ru">Calm break every</p><div class="mn">${PM.map((m) => `<button data-m="${m}" aria-pressed="${m == every}">${m ? m + " min" : "Never"}</button>`).join("")}</div><p class="bs">Only the time spent on questions counts.</p><p class="bs">The break comes between two questions, never in the middle.</p><p class="bs">There are ${BREAKS.length} different breaks, in turn.</p><p class="ru">A skill is mastered when</p><div class="mn">${[9, 10].map((n) => `<button data-go="${n}" aria-pressed="${n == RIGHT}">${n * 10}% is right</button>`).join("")}</div><p class="bs">It counts on the last ten exercises, and it is checked again three days later.</p><p class="ru">The record</p><p class="bs" id="rt">The stars and the mistakes to fix are saved on this device.</p><div class="mn"><button id="rz">Start again from zero</button></div><div class="ft"><button class="pw" id="tb" style="padding-left:18px">See a break</button><button class="go" id="gx">Done</button></div>`;
     $("gx").onclick = shut;
     $("tb").onclick = () => rest2(0);
     let sure = 0;
@@ -946,11 +969,19 @@ function parents() {
         $("rt").textContent = "All the stars will be lost. Press again to confirm.";
         return;
       }
-      P = fresh();
+      P = { ...fresh(), name: P.name };
       save();
+      who();
       $("rt").textContent = "Done. The child starts again from zero.";
       $("rz").disabled = true;
     };
+    o.querySelectorAll("[data-go]").forEach(
+      (x) =>
+        (x.onclick = () => {
+          setGoal(+x.dataset.go);
+          o.querySelectorAll("[data-go]").forEach((y) => y.setAttribute("aria-pressed", y == x));
+        }),
+    );
     o.querySelectorAll("[data-m]").forEach(
       (x) =>
         (x.onclick = () => {
@@ -971,7 +1002,7 @@ document.querySelectorAll(".ex2").forEach((b) => (b.onclick = leave));
 const CHR = [
   "🌟 You spotted it!",
   "🚀 Excellent thinking!",
-  "🧠 Your grammar powers are growing!",
+  "🧠 Your powers are growing!",
   "🎯 Great focus!",
   "✨ Nice work! Keep exploring!",
   "🏅 You solved that challenge!",
@@ -999,7 +1030,7 @@ const hint = (t) => {
         try {
           speechSynthesis.cancel();
           const u = new SpeechSynthesisUtterance(t);
-          u.lang = "en-US";
+          u.lang = CUR == "fr" ? "fr-FR" : "en-US";
           u.rate = 0.85;
           speechSynthesis.speak(u);
         } catch (e) {}
@@ -1034,7 +1065,7 @@ const topb = (x = "") =>
   };
 function card(ask, body, read) {
   $("pp").innerHTML =
-    `${topb(MD.t == "train" ? `Exercise ${qi + 1}` : `${good} / ${NQ} completed`)}<div class="qh"><img src="img/p_${H}.webp" alt=""><b>${MD.t == "game" ? `${lessonsOf(kind())[MD.ln].n}<small>Level ${MD.level}</small>` : MD.t == "train" ? Cap(TR.s.name) + (Q[qi].fresh ? "<small>New sentence</small>" : "") : KN()}</b></div>${MD.t == "train" ? dots() : `<div class="pb"><i style="width:${(good / NQ) * 100}%"></i></div>`}<p class="qq">${ask}</p><button class="gb" id="qs">🔊 Read it to me</button>${body}<div id="ms" aria-live="polite"></div><div class="qf"><button class="gb" id="pv" ${hist.length ? "" : "disabled"}>← Previous</button><button class="gr" id="ck" disabled>Check ✓</button></div>`;
+    `${topb(MD.t == "train" ? `Exercise ${qi + 1}` : `${good} / ${NQ} completed`)}<div class="qh"><img src="img/p_${H}.webp" alt=""><b>${MD.t == "game" ? `${lessonsOf(kind())[MD.ln].n}<small>Level ${MD.level}</small>` : MD.t == "train" ? Cap(TR.s.name) + (Q[qi].fresh ? "<small>New sentence</small>" : "") : KN()}</b></div>${MD.t == "train" ? dots() : `<div class="pb"><i style="width:${(good / NQ) * 100}%"></i></div>`}<p class="qq">${ask}</p><button class="gb" id="qs" aria-label="${CUR == "fr" ? "Écouter" : "Listen"}">🔊</button>${body}<div id="ms" aria-live="polite"></div><div class="qf"><button class="gb" id="pv" ${hist.length ? "" : "disabled"}>← Previous</button><button class="gr" id="ck" disabled>Check ✓</button></div>`;
   topq();
   $("qs").onclick = () => rd(read);
   $("pv").onclick = () => prev(hist.length - 1);
@@ -1058,15 +1089,14 @@ function prev(i) {
 }
 function book() {
   const o = $("ov2"),
-    n = P.en.won.size + P.math.won.size;
-  o.innerHTML = `<div class="pp bk" role="dialog" aria-label="My lessons"><div class="bh"><div><h2>My lessons: 3rd grade</h2><p>${n == openIn("en") + openIn("math") ? "You learned the whole book. Bravo!" : `Learned: ${n} of ${openIn("en") + openIn("math")}. Win a kingdom to learn its lessons.`}</p></div><button class="gb" id="bd">Close</button></div>${Object.entries(
-    FD,
-  )
+    n = shown().reduce((a, [f]) => a + P[f].won.size, 0),
+    all = shown().reduce((a, [f]) => a + openIn(f), 0);
+  o.innerHTML = `<div class="pp bk" role="dialog" aria-label="My lessons"><div class="bh"><div><h2>My lessons</h2><p>${n == all ? "You learned the whole book. Bravo!" : `Learned: ${n} of ${all}. Win a kingdom to learn its lessons.`}</p></div><button class="gb" id="bd">Close</button></div>${shown()
     .map(
       ([f, d]) =>
-        `<h3>${d.n}</h3><div class="bg2">${d.k.map((t, k) => `<button data-b="${f}${k}" ${isOpen(k, f) ? "" : "disabled"} class="${P[f].won.has(k) ? "w" : ""}"><img src="${pic(f, k)}" alt=""><span><b>${t}</b>${!isOpen(k, f) ? "🔒 Full version" : P[f].won.has(k) ? "⭐ Learned" : "Read it"}</span></button>`).join("")}</div>`,
+        `<h3>${d.n}</h3><div class="bg2">${d.k.map((t, k) => `<button data-b="${f}${k}" ${isOpen(k, f) ? "" : "disabled"} class="${P[f].won.has(k) ? "w" : ""}"><img src="${pic(f, k)}" alt=""><span><b>${t}</b>${!isOpen(k, f) ? "🔒 Full version" : P[f].won.has(k) ? "⭐ Learned" : ""}</span></button>`).join("")}</div>`,
     )
-    .join("")}<p class="cu">This prototype covers English grammar and a part of the math of 3rd grade.</p></div>`;
+    .join("")}<p class="cu">This prototype covers a part of each programme.</p></div>`;
   o.hidden = false;
   o.scrollTop = 0;
   $("bd").onclick = () => {
@@ -1167,13 +1197,15 @@ function ask() {
   $("s2").scrollTop = 0;
   prev.now = null;
   if (!qi) hist = [];
-  q.s ? tapq(q) : q.b ? buildq(q) : q.x ? choice(q) : writeq(q);
+  q.make && !q.made ? makeq(q) : q.grid ? gridq(q) : q.s ? tapq(q) : q.b ? buildq(q) : q.x ? choice(q) : writeq(q);
+  if (q.say) rd(q.rd);
 }
 let row = 0;
 function right(t) {
   done = 1;
   const q0 = Q[qi];
   S().ok.add(key(q0));
+  addPoints();
   if (q0.vb) S().kn.add(wordKey(q0.vb));
   if (q0.s && q0.why) t += " " + q0.why;
   confetti(++row % 3 ? 24 : 44);
@@ -1215,8 +1247,15 @@ const save0 = () => {
   $("ck").scrollIntoView({ block: "nearest" });
 };
 // touch or choose one answer. q.bare: the answers are whole sentences, nothing is written above them
+// Coding: the program runs after the answer
+const runHere = () => typeof runProgram == "function" && runProgram();
 function choice(q) {
-  const list = q.o.map((o) => `<button>${esc(o)}</button>`).join("");
+  const list = q.o
+    .map(
+      (o, i) =>
+        `<button data-o="${i}"${q.oh ? ' class="bko"' : q.code ? ' class="cdb"' : ""}>${q.oh ? q.oh[i] : esc(o)}</button>`,
+    )
+    .join("");
   card(
     q.ask,
     `${q.bare ? "" : `<p class="wc">${q.x}</p>`}<div class="vn ${q.tc ? "nc tc" : "n" + q.o.length}${q.o.some((t) => t.length > 6) ? " long" : ""}">${list}</div>`,
@@ -1235,11 +1274,13 @@ function choice(q) {
       }),
   );
   chk = () => {
-    said = picked.textContent;
+    said = q.o[picked.dataset.o];
     const ok = said == q.a;
     picked.className = "no";
-    answers.find((b) => b.textContent == q.a).className = "ok";
+    answers.find((b) => q.o[b.dataset.o] == q.a).className = "ok";
+    runHere();
     if (ok) return right(esc(q.l));
+    if (q.code || q.oh) return wrongAnswer(esc(q.l), q.why);
     // “Which word is the noun?”: the fairy says what the chosen word is, in this sentence
     const here = /^(choosing|writing) the (noun|verb|adjective|adverb)/.test(q.k)
       ? inThisSentence(q.x.split("<br>")[0], [said]) + " "
@@ -1267,9 +1308,11 @@ function tapq(q) {
     meaning = (i) => q.t && NT[q.t[q.v.indexOf(i)]],
     names = (list) => ql(list.map((i) => cl(words[i])));
   card(
-    q.cp
-      ? "Tap all the words that need a CAPITAL letter, then press Check."
-      : `Tap all the ${NAME}S in the sentence, then press Check.`,
+    q.ask
+      ? q.ask
+      : q.cp
+        ? "Tap all the words that need a CAPITAL letter, then press Check."
+        : `Tap all the ${NAME}S in the sentence, then press Check.`,
     `<div class="ws">${words.map((w) => `<button aria-pressed="false">${w}</button>`).join("")}</div><p class="se0" id="sn0">0 selected</p>`,
     q.s,
   );
@@ -1289,6 +1332,7 @@ function tapq(q) {
     const missed = q.v.filter((i) => !picked.has(i)),
       extra = [...picked].filter((i) => !q.v.includes(i));
     buttons.forEach((b, i) => (b.className = q.v.includes(i) ? (picked.has(i) ? "ok" : "ms") : picked.has(i) ? "no" : "of"));
+    if (q.fr) return !missed.length && !extra.length ? right(q.l) : wrongAnswer(q.l, q.why);
     if (!missed.length && !extra.length) {
       const found = q.v.map(
         (i) => cl(words[i]) + (meaning(i) ? ` (${meaning(i)[0]} ${meaning(i)[1].replace(/^an? /, "")})` : ""),
@@ -1325,7 +1369,7 @@ function writeq(q) {
       : "";
   card(
     q.ask,
-    `${sum}${q.c ? `<p class="${q.c.length > 60 ? "wc st1" : "wc"}">${q.c}</p>` : ""}${q.g == "___" ? "" : `<p class="wg">${before}<u id="wu">?</u>${after}</p>`}<form class="wr" id="wr"><input id="wi" aria-label="Your answer" placeholder="Write here" autocomplete="off" autocapitalize="off" spellcheck="false" ${q.num ? 'inputmode="numeric"' : ""}></form>`,
+    `${sum}${q.c ? `<p class="${q.c.length > 60 ? "wc st1" : "wc"}">${q.c}</p>` : ""}${q.g == "___" ? "" : `<p class="wg">${before}<u id="wu">?</u>${after}</p>`}<form class="wr" id="wr"><input id="wi" aria-label="Your answer" placeholder="${CUR == "fr" ? "Écris ici" : "Write here"}" autocomplete="off" autocapitalize="off" spellcheck="false" ${q.num ? 'inputmode="numeric"' : ""}></form>`,
     q.rd || q.c || q.g.replace("___", "…").replace(/\(.*/, ""),
   );
   const input = $("wi"),
@@ -1354,10 +1398,11 @@ function writeq(q) {
   };
   chk = () => {
     said = input.value.trim().slice(0, 40);
-    const ok = good.includes(same(said));
+    const ok = good.includes(same(input.value)) || !!(q.has && new RegExp(q.has, "i").test(said) && !/\b(pas|ni)\b/i.test(said));
     input.value = q.a;
     input.className = "ok";
     input.readOnly = true;
+    runHere();
     if (ok) return right(q.l);
     wrongAnswer(
       q.num ? `The answer is ${q.a}.` : q.cs ? q.l : `The answer is “${q.a}”.`,
@@ -1371,14 +1416,15 @@ function buildq(q) {
     P0 = [];
   card(
     q.ask,
-    `<div class="ln" id="ln" aria-live="polite"></div><div class="ws" id="wb">${W.map((w, i) => `<button data-w="${i}">${esc(w)}</button>`).join("")}</div>`,
+    `<div class="ln${q.steps ? " st" : ""}${q.code ? " cdl" : ""}" id="ln" aria-live="polite"></div><div class="ws${q.steps ? " st" : ""}${q.code ? " cdl" : ""}" id="wb">${W.map((w, i) => `<button data-w="${i}">${esc(w)}</button>`).join("")}</div>`,
     W.join(", "),
   );
   const end = q.a.slice(-1),
     dr = () => {
       $("ln").innerHTML = P0.length
-        ? P0.map((i) => `<button data-r="${i}">${esc(W[i])}</button>`).join("") + (P0.length == W.length ? `<b>${end}</b>` : "")
-        : "<span>Your sentence</span>";
+        ? P0.map((i) => `<button data-r="${i}">${esc(W[i])}</button>`).join("") +
+          (P0.length == W.length && !q.steps ? `<b>${end}</b>` : "")
+        : `<span>${q.steps ? "Your answer" : "Your sentence"}</span>`;
       document.querySelectorAll("[data-w]").forEach((b) => (b.disabled = P0.includes(+b.dataset.w)));
       document.querySelectorAll("[data-r]").forEach(
         (b) =>
@@ -1404,7 +1450,7 @@ function buildq(q) {
     const t = P0.map((i) => W[i]).join(" ") + end;
     const ok = t == q.a || (q.alt || []).includes(t);
     $("ln").classList.add(ok ? "ok" : "no");
-    if (ok) return right(t);
+    if (ok) return right(q.steps ? q.l : t);
     wrongAnswer(q.l, q.why);
   };
 }
@@ -1436,13 +1482,15 @@ function PG() {
       },
     };
   if (p) {
-    const w = {
-      plural: "is not a correct plural.",
-      pronoun: "is not a pronoun.",
-      conjunction: "is not a conjunction.",
-      punctuation: "is not a question word.",
-      capital: "does not need a capital letter.",
-    }[k];
+    const w =
+      p.w ||
+      {
+        plural: "is not a correct plural.",
+        pronoun: "is not a pronoun.",
+        conjunction: "is not a conjunction.",
+        punctuation: "is not a question word.",
+        capital: "does not need a capital letter.",
+      }[k];
     return { t: p.t, u: "right words", g: () => [one(p.g)], b: () => [one(p.b), w] };
   }
   const N = (t, g, b) => ({ t, u: "right numbers", g, b });
@@ -1799,12 +1847,16 @@ const refit = () => {
 };
 addEventListener("load", () => {
   new MutationObserver(() => {
+    if (typeof inFrench == "function") inFrench($("pp"));
     fit();
     refit();
   }).observe($("pp"), { childList: true, subtree: true, characterData: true });
   new MutationObserver(refit).observe($("s2"), { attributes: true, attributeFilter: ["class"] });
   new ResizeObserver(refit).observe($("s2"));
-  new MutationObserver(refit).observe($("ov2"), { childList: true, attributes: true });
+  new MutationObserver(() => {
+    if (typeof inFrench == "function") inFrench($("ov2"));
+    refit();
+  }).observe($("ov2"), { childList: true, attributes: true });
   addEventListener("resize", () => {
     refit();
     sign();
@@ -1871,6 +1923,21 @@ const TRS = {
   moss: ["I missed. I tried again. I did it.\nI am stronger than I thought.", "12 kingdoms won. You never gave up."],
   ember: ["When I fall, I rise.\nAnd each time, my light grows.", "12 kingdoms won. Nobody can put out your light."],
 };
+const TRS_FR = {
+  nova: ["La magie n’était pas dans ma main.\nElle était en moi.", "12 royaumes gagnés. Personne ne l’a fait à ta place."],
+  luna: [
+    "Je ne savais pas. J’ai essayé. Maintenant, je sais.\nJe peux tout apprendre.",
+    "12 royaumes gagnés. Ce pouvoir est à toi pour la vie.",
+  ],
+  moss: [
+    "J’ai raté. J’ai recommencé. J’ai réussi.\nJe suis plus fort que je ne le croyais.",
+    "12 royaumes gagnés. Tu n’as jamais abandonné.",
+  ],
+  ember: [
+    "Quand je tombe, je me relève.\nEt chaque fois, ma lumière grandit.",
+    "12 royaumes gagnés. Personne ne peut éteindre ta lumière.",
+  ],
+};
 function puzzle(nw) {
   const full = have.size == 12;
   let d = "",
@@ -1912,7 +1979,7 @@ function rest() {
 $("ch").onclick = () => {
   clearTimeout(chT);
   {
-    const t = TRS[H];
+    const t = (CUR == "fr" ? TRS_FR : TRS)[H];
     $("se").innerHTML = t[0].replace("\n", "<br>") + `<small>${t[1]}</small>`;
   }
   $("rm").classList.add("op");
@@ -1927,8 +1994,9 @@ $("kp").onclick = () => {
   $("hi").textContent = "The sentence is in your bag. It comes back when a question is hard.";
   $("bt").innerHTML = '<button class="go" id="ag">' + "Play with another hero" + "</button>";
   $("ag").onclick = () => {
-    P = fresh();
+    P = { ...fresh(), name: P.name };
     save();
+    who();
     go(0);
   };
 };
