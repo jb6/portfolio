@@ -28,7 +28,7 @@ main h1{font-size:clamp(38px,3.6vw,52px)!important}
 @media(max-width:1180px){.cs.in1{width:calc(100% - 36px)}}@media(max-width:800px){.cs.in1{width:calc(100% - 28px)}}
 
 /* every project page: one sentence, 30 seconds, the demo, how it works, the proof */
-.top0{padding-top:34px}.top0 h1{margin:12px 0 10px!important}.pit{margin:0;max-width:30em!important;font-size:clamp(21px,2vw,27px)!important;line-height:1.35!important;color:#e6ecff!important;text-wrap:balance}
+.top0{padding-top:34px}.top0 h1{margin:12px 0 10px!important}.pit{margin:0;max-width:30em!important;font-size:clamp(18px,1.6vw,20px)!important;line-height:1.35!important;color:#e6ecff!important;text-wrap:balance}
 
 .tryl{padding-top:44px!important}.try{font-size:clamp(28px,3vw,38px);letter-spacing:-.03em;color:#fff;margin:0 0 6px}.tryl p{margin:0 0 20px;font-size:19px!important;color:#c3cff6;max-width:none!important}.dm-top.tryl p{margin-bottom:0}
 .flow.big li{font-size:17px;padding:20px 18px 22px}.flow.big li b{font-size:20px}
@@ -43,4 +43,4 @@ main h1{font-size:clamp(38px,3.6vw,52px)!important}
 
 .ways .wl{white-space:nowrap;max-width:none!important}
 .top0{padding-top:44px!important}.top0 :is(.bk,.lab-back){display:inline-block;font-size:16px!important;color:#b9c8f5!important;margin:0 0 18px!important}.top0 h1{margin:0 0 12px!important}
-.in3{margin-top:44px!important;margin-bottom:64px!important}.in3 dl{margin:0;border-top:1px solid #5f78d066}.in3 dl div{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:baseline;padding:22px 0;border-bottom:1px solid #5f78d066}.in3 dt{font-size:19px;font-weight:600;color:#93adff}.in3 dd{margin:0;font-size:22px;line-height:1.45;color:#fff;letter-spacing:-.005em}@media(max-width:860px){.in3{margin-top:28px!important;margin-bottom:44px!important}.in3 dl div{grid-template-columns:minmax(0,1fr);gap:5px;padding:17px 0}.in3 dt{font-size:16px}.in3 dd{font-size:18.5px}}
+.in3{margin-top:44px!important;margin-bottom:64px!important}.in3 dl{margin:0;border-top:1px solid #5f78d066}.in3 dl div{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:baseline;padding:15px 0;border-bottom:1px solid #5f78d066}.in3 dt{font-size:15px;font-weight:600;color:#93adff}.in3 dd{margin:0;font-size:17px;line-height:1.45;color:#fff;letter-spacing:-.005em}@media(max-width:860px){.in3{margin-top:28px!important;margin-bottom:44px!important}.in3 dl div{grid-template-columns:minmax(0,1fr);gap:5px;padding:17px 0}.in3 dt{font-size:14.5px}.in3 dd{font-size:16.5px}}
