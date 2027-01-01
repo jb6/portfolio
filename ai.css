@@ -44,3 +44,5 @@
 .lane.plan li{background:none!important;border:1.5px dashed #93a7f5!important}.lane.plan em{color:#a9bbff!important}
 .cs .rls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 36px;margin-top:26px}.cs .rls p{margin:0;font-size:16.5px;line-height:1.45}.cs .rls b{display:block;font-size:17.5px;margin-bottom:3px}
 @media(max-width:860px){.apc .rmap span{width:fit-content;margin-top:5px}.apo ol{display:grid!important;grid-template-columns:repeat(3,auto);gap:8px 12px!important}.apo li{font-size:14.5px!important}.cs .rls{grid-template-columns:minmax(0,1fr)}.apr{padding-bottom:70px}}
+@media(min-width:861px){.two2{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+.hb+p{margin-top:0}
