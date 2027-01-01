@@ -1,0 +1,19 @@
+# Opens every link to another site, every day, after the two updates. It turns red if a link is broken.
+# It can only read this repository.
+name: Check the links
+on:
+  schedule:
+    - cron: "37 5 * * *"
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - run: node tools/links/check.js
