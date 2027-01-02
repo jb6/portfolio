@@ -1,6 +1,7 @@
 # Crash Finder: specification
 
-Version 3.0, 29 December 2026. Author: Joyce Bessis.  
+Version 1.0, 29 December 2026.  
+Author: Joyce Bessis.  
 Status: working prototype.  
 Real error messages and real documents, invented crashes.
 
